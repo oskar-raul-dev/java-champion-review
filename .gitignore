@@ -1,0 +1,168 @@
+# ==========================================================================
+# .gitignore del ecosistema Java/JVM: Java, Kotlin, Groovy, Scala, Maven,
+# Gradle, Ant, IDEs (IntelliJ, Eclipse, NetBeans, VS Code) y artefactos de
+# diagnóstico de la JVM.
+# ==========================================================================
+
+# --- Sistema operativo ---
+.DS_Store
+**/.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*~
+.directory
+.nfs*
+
+# --- Java: compilados y empaquetados ---
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+*.jmod
+*.ctxt
+.mtj.tmp/
+# Los wrappers sí se versionan
+!**/gradle/wrapper/gradle-wrapper.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# --- JVM: diagnósticos, dumps y logs ---
+hs_err_pid*
+replay_pid*
+*.hprof
+*.hprof.gz
+*.jfr
+*.phd
+*.trc
+javacore.*.txt
+# Core dumps (archivos); los directorios llamados core, como 05-metaprogramming/core, sí se versionan
+core
+core.[0-9]*
+!core/
+*.log
+*.log.[0-9]*
+gc*.log*
+*.exec
+*.ec
+jcstress-results-*.bin.gz
+
+# --- Maven ---
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.flattened-pom.xml
+.mvn/timing.properties
+.mvn/.develocity/
+.mvn/.gradle-enterprise/
+
+# --- Gradle ---
+.gradle/
+build/
+!**/src/**/build/
+.gradletasknamecache
+gradle-app.setting
+.kotlin/
+local.properties
+
+# --- Ant / Ivy ---
+dist/
+ivy-cache/
+.ant-targets-build.xml
+
+# --- Kotlin / Groovy / Scala ---
+*.kotlin_module
+.bsp/
+.bloop/
+.metals/
+metals.sbt
+project/target/
+project/project/
+
+# --- IntelliJ IDEA ---
+# Se versiona la configuración compartida de .idea/; lo personal se ignora aquí y en .idea/.gitignore
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/dictionaries/
+.idea/shelf/
+.idea/httpRequests/
+.idea/dataSources/
+.idea/dataSources.local.xml
+.idea/sqldialects.xml
+.idea/libraries/
+.idea/artifacts/
+.idea/caches/
+.idea/modules/
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/sonarlint/
+.idea/copilot/
+*.iml
+*.ipr
+*.iws
+out/
+.idea_modules/
+atlassian-ide-plugin.xml
+cmake-build-*/
+
+# --- Eclipse ---
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.apt_generated_tests/
+.metadata/
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+.loadpath
+.recommenders/
+.externalToolBuilders/
+*.launch
+
+# --- NetBeans ---
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# --- VS Code ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+.history/
+
+# --- Datos locales de los labs ---
+*.db
+*.sqlite
+*.mv.db
+*.trace.db
+12-data/docker/data/
+24-ci/jenkins/jenkins_home/
+
+# --- Secretos ---
+.env
+.env.*
+*.pem
+*.p12
+*.jks
+*.keystore
+!**/src/test/resources/**/*.p12
+!**/src/test/resources/**/*.jks
