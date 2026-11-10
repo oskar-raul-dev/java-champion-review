@@ -1,0 +1,2 @@
+# Esta sección usa Java 25 (radar de 22 a 25). Con SDKMAN: `sdk env` dentro de 26-java25/
+java=25.0.4-tem

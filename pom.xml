@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      Agregador del monorepo: solo lista proyectos para importarlos juntos en el IDE y construirlos todos.
+      No es parent de nadie: cada proyecto es autocontenido y se construye solo con ./mvnw -f <sección>/pom.xml.
+      Fuera del agregador: tutorials/ (sin build), 19-gradle/ (Gradle), 20-ant/ (Ant) y 24-ci/ (Jenkins).
+      26-java25/ (radar de Java 22 a 25) solo entra con el profile java25, que se activa al correr con JDK 25.
+    -->
+
+    <groupId>dev.raul.oskar.learning.java</groupId>
+    <artifactId>java-champion-review</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>Java Champion Review</name>
+
+    <modules>
+        <module>01-unit-testing</module>
+        <module>02-language</module>
+        <module>03-concurrency</module>
+        <module>04-jvm-internals</module>
+        <module>05-metaprogramming</module>
+        <module>06-packaging</module>
+        <module>07-modules</module>
+        <module>08-jdk-apis</module>
+        <module>09-sockets</module>
+        <module>10-gui</module>
+        <module>11-web</module>
+        <module>12-data</module>
+        <module>13-logging</module>
+        <module>14-libraries</module>
+        <module>15-design</module>
+        <module>16-testing</module>
+        <module>17-quality</module>
+        <module>18-maven</module>
+        <module>21-docs</module>
+        <module>22-cli-labs</module>
+        <module>23-legacy-jdks</module>
+        <module>25-interview</module>
+    </modules>
+
+    <profiles>
+        <!-- Con JDK 25 o superior se agrega el radar de Java 22 a 25; con JDK 21 se omite y el build base no se rompe -->
+        <profile>
+            <id>java25</id>
+            <activation>
+                <jdk>[25,)</jdk>
+            </activation>
+            <modules>
+                <module>26-java25</module>
+            </modules>
+        </profile>
+    </profiles>
+</project>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 20-ant: build de Ant. Los targets de los ejercicios se agregan con la sección. -->
+<project name="java-champion-ant" default="info" basedir=".">
+    <description>Tutorial y ejercicios de Apache Ant.</description>
+
+    <!-- Raíz del monorepo, para copiar código entre proyectos -->
+    <property name="repo.dir" location=".."/>
+
+    <target name="info" description="Muestra la configuración básica">
+        <echo message="Repositorio: ${repo.dir}"/>
+        <echo message="Ant: ${ant.version}"/>
+        <echo message="Java: ${java.version}"/>
+    </target>
+</project>

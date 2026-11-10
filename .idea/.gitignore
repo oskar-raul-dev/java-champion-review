@@ -1,0 +1,7 @@
+# Archivos personales de IntelliJ que no se versionan
+/shelf/
+/workspace.xml
+/httpRequests/
+/dataSources/
+/dataSources.local.xml
+/usage.statistics.xml

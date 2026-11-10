@@ -148,6 +148,7 @@ nbdist/
 !.vscode/extensions.json
 !.vscode/launch.json
 .history/
+**/*.code-workspace
 
 # --- Datos locales de los labs ---
 *.db

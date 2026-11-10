@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/19-gradle/mirror" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/19-gradle/mirror" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/19-gradle/groovy" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/19-gradle/groovy" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/19-gradle/extensions" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/19-gradle/extensions" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>
