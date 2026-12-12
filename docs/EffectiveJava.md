@@ -7,7 +7,14 @@ archivo contra ella.
 
 Cada ítem dice **dónde se practica** (lección del [`Temario.md`](Temario.md)) y **qué cambia** con Java moderno.
 
-**Leyenda de vigencia:**
+> **Estado:** mapa completo de los 90 ítems (10 de noviembre de 2026). Los `EJ-NN` se marcan en el `Exercises.md` de
+> cada lección cuando nace (fases de [`CHECKLIST.md`](../CHECKLIST.md#fase-b)); es uno de los tracks transversales del
+> [temario](Temario.md#tracks-transversales).
+
+**Salto rápido:** [Leyenda](#leyenda-de-vigencia) · [Cap. 2](#cap-2-crear-y-destruir-objetos) · [Cap. 3](#cap-3-métodos-comunes-a-todos-los-objetos) · [Cap. 4](#cap-4-clases-e-interfaces) · [Cap. 5](#cap-5-genéricos) · [Cap. 6](#cap-6-enums-y-anotaciones) · [Cap. 7](#cap-7-lambdas-y-streams) · [Cap. 8](#cap-8-métodos) · [Cap. 9](#cap-9-programación-general) · [Cap. 10](#cap-10-excepciones) · [Cap. 11](#cap-11-concurrencia) · [Cap. 12](#cap-12-serialización) ·
+[Lo que el libro no cubre](#lo-que-el-libro-no-cubre-y-el-repo-sí)
+
+## Leyenda de vigencia
 
 | Marca | Significado |
 |---|---|

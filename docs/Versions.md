@@ -1,0 +1,82 @@
+# Versiones: Java 8 a 25
+
+Versiones fijadas en el curso y de dónde salen. Revisada el **12 de diciembre de 2026** contra los `pom.xml`, los
+wrappers y los `.sdkmanrc` del repo; no se volvió a consultar Maven Central. Lo marcado con ⚠️ se verifica al
+desarrollar la sección.
+
+**Salto rápido:** [Base](#versiones-fijadas-en-la-base) · [JDK](#jdk) · [Por sección](#por-sección) ·
+[Por qué estas](#por-qué-estas-versiones) · [Cómo actualizar](#cómo-actualizar)
+
+## Versiones fijadas en la base
+
+| Pieza | Versión | Notas |
+|---|---|---|
+| JDK base | **21** (Zulu 21.0.8) | `.sdkmanrc` de la raíz (`java=21.0.8-zulu`); `release 21` en el núcleo (`01` a `25`) |
+| JDK del radar | **25** (Temurin 25.0.4) | `26-java25/.sdkmanrc` (`java=25.0.4-tem`); `release 25` con `--enable-preview` |
+| Maven | **3.10.0** | Por Maven Wrapper 3.3.4 (`distributionType=only-script`) en la raíz, `06-packaging` y `09-sockets` |
+| Gradle | **9.9.0** | Un wrapper en cada proyecto de `19-gradle/` (`mirror`, `groovy`, `extensions`), con toolchain 21 |
+| Ant | — | No está instalado; `sdk install ant` cuando se desarrolle `20-ant` ⚠️ |
+| JUnit | **6.1.3** | `junit.version` en cada `pom.xml`; BOM `org.junit:junit-bom` en Gradle |
+| AssertJ | **3.27.7** | `assertj.version` |
+| maven-compiler-plugin | **3.16.0** | Con `-Xlint:all` |
+| maven-surefire-plugin | **3.6.1** | |
+| exec-maven-plugin | **3.7.0** | `exec:java -Dlesson=<lección>` |
+
+Las cinco versiones de JUnit, AssertJ y plugins están repetidas a propósito en los 23 `pom.xml` (sin parent común) y
+hoy coinciden en todos (comprobado con `grep` el 12 de diciembre de 2026).
+
+## JDK
+
+Instaladas con SDKMAN en `~/.sdkman/candidates/java/`. Las usan los labs (`22-cli-labs`, por `JAVA_HOME`), las
+toolchains de `23-legacy-jdks` y las comparaciones de los tutoriales. Cómo se corre cada una: [`LegacyJdks.md`](LegacyJdks.md).
+
+| JDK | Identificador de SDKMAN | Para qué |
+|---|---|---|
+| 8 | `8.0.502.fx-zulu` | Lo legacy; con JavaFX incluido (`10-gui`) |
+| 11 | `11.0.32.fx-zulu` | Labs y migraciones; con JavaFX |
+| 17 | `17.0.16-zulu` | Labs y migraciones |
+| 21 | `21.0.8-zulu` | Base del curso |
+| 25 | `25.0.4-tem` | Radar (`26-java25`) |
+
+## Por sección
+
+Cada sección empieza con la base (compilador, Surefire, `exec`, JUnit y AssertJ). Las librerías del tema se agregan y
+se fijan aquí **al empezar su fase**, no antes; la columna dice qué hay que fijar.
+
+| Sección | Hoy | A fijar en su fase |
+|---|---|---|
+| `01-unit-testing`, `02-language`, `15-design`, `25-interview` | Base | JMH si una lección mide (B3) ⚠️ |
+| `03-concurrency` | Base | jcstress (B4) |
+| `04-jvm-internals` | Base | JOL, JMH, ASM (B5) |
+| `05-metaprogramming` | Base, multi-módulo | ByteBuddy, ASM, Lombok, MapStruct, JavaPoet (B6) |
+| `06-packaging`, `07-modules`, `09-sockets` | Base y wrapper propio en `06` y `09` | Plugins de empaquetado: shade, assembly, source, javadoc, gpg, jlink, jpackage (B6, B7) |
+| `08-jdk-apis`, `10-gui` | Base | OpenJFX (B7) |
+| `11-web`, `12-data`, `13-logging`, `14-libraries` | Base | Servlet API, Tomcat y Jetty embebidos, drivers JDBC, Hibernate, JDBI, MyBatis, jOOQ, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika (B8) |
+| `16-testing`, `17-quality` | Base | JUnit 4 (legacy), Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless (B9) |
+| `18-maven`, `19-gradle`, `20-ant`, `21-docs` | Base, Gradle 9.9.0 | Maven Plugin API, Ant, Ivy (B10) |
+| `22-cli-labs`, `23-legacy-jdks` | Base | Ninguna: usan las JDK de la tabla de arriba (B5, B11) |
+| `24-ci` | — | Imágenes de Jenkins (controller y agente) por digest (B11) |
+| `26-java25` | Base con `release 25` | Ninguna por ahora (B12) |
+
+Bases de datos en Docker para `12-data`: PostgreSQL y MySQL, versiones a fijar en B8 ⚠️.
+
+## Por qué estas versiones
+
+- **Java 21 como base y 25 como radar** (decisión 7 de [`Decisions.md`](Decisions.md)): 21 es la LTS que más se
+  pide hoy en entrevistas; lo de 22 a 25 vive aparte para que el núcleo compile con `release 21`.
+- **JUnit 6.** El curso de Kotlin se quedó en JUnit 5 porque `kotlin-test-junit5` está hecho para esa línea; en Java no
+  hay esa atadura. El paso de JUnit 3/4/5 a 6 se ve en `16-testing`.
+- **Maven 3.10.0 por wrapper**: nadie necesita instalar Maven; el wrapper `only-script` baja la distribución la
+  primera vez.
+- **`release 21` y bytecode.** `release 21` genera bytecode 65 aunque Maven corra con JDK 25; `26-java25` genera
+  bytecode 69.
+
+## Cómo actualizar
+
+1. Consultar la última estable en Maven Central (`maven-metadata.xml` del artefacto) y en
+   `https://services.gradle.org/versions/current`.
+2. Cambiar la versión en **cada** `pom.xml` (no hay parent común), en los `build.gradle(.kts)` de `19-gradle` y en
+   esta tabla.
+3. `./mvnw verify` con JDK 21 y con JDK 25 (suma `26-java25`), y `./gradlew build` en cada proyecto de `19-gradle`:
+   mismas pruebas, sin warnings de `-Xlint:all`.
+4. Actualizar README, CLAUDE.md y `CHECKLIST.md` (bitácora) en el mismo cambio.

@@ -1,0 +1,53 @@
+# Guías de lección
+
+Una guía por lección **con código**: la guía de estudio de la lección. Explica la teoría que hay detrás y cómo cambió
+de Java 8 a 21 (y 25), dice qué archivo leer primero, qué muestra cada uno, qué prueba lo demuestra y cómo correrlo,
+y junta las fuentes para profundizar: documentación oficial, JEPs, lecturas y videos. El temario es el resumen; la
+guía es lo que se lee para aprender. Mismo formato que las guías de `kotlin-for-java-devs` (decisión 17 de
+[`Decisions.md`](../Decisions.md)).
+
+| Documento | Responde |
+|---|---|
+| [`docs/Temario.md`](../Temario.md) | **Qué** se aprende: conceptos, versiones, trampas, 🎤 y ⚡ |
+| `<lección>/Exercises.md` | **Qué** se practica: enunciados graduados |
+| `docs/lessons/…` (esto) | **Por qué** funciona así (teoría y mecanismo), **dónde** está y **por dónde** leerlo, y **qué leer o ver** después |
+| [`CHECKLIST.md`](../../CHECKLIST.md) | **Cuánto** falta, en una tabla para todo el curso |
+
+## Reglas
+
+- **Una carpeta por sección**, con el nombre exacto del directorio de la raíz (`01-unit-testing`, `02-language`, …).
+- **Un archivo por lección, `NN-<subpaquete>.md`**, con `NN` en el orden del temario dentro de la sección
+  (`docs/lessons/02-language/02-strings.md`). El número solo vive en `docs/`: paquetes, directorios de código y
+  nombres de prueba no cambian.
+- Se citan **símbolos, no números de línea**, y cada fila del mapa apunta a una prueba que existe.
+- **Partes:** qué vas a aprender, teoría (de 4 a 12 apartados), cómo correrla, recorrido, mapa del código, para
+  profundizar y estado. La profundidad depende del tema: los temas largos o difíciles (`collections`, `functional`,
+  `jmm`, `gc`, `persistence`…) llevan más apartados, más detalle del mecanismo (`javap`, JOL, logs, JMH) y más
+  comparación entre versiones; los cortos, menos.
+- **Fuentes:** primero la documentación oficial y los JEPs (en la versión fijada: Java SE 21, o 25 en `26-java25`),
+  luego lecturas y videos reconocidos. Solo en inglés o en español (o con subtítulos fiables en inglés); inglés
+  primero, español cuando hay material de la misma calidad, marcado *(es)*. Cada enlace se comprueba con
+  `scripts/check-guide-links.sh` y la guía dice la fecha de revisión. Lo que la teoría afirma y no está en las
+  fuentes se mide antes de escribirlo.
+- La guía nace con el código, no con el temario: una lección sin código no tiene guía. Los tutoriales tampoco: su
+  `README.md` ya es el recorrido.
+- Cuando cambia el código de una lección (archivo nuevo, renombrado o borrado, símbolos que cambian), su guía se
+  actualiza en el mismo cambio. Lección nueva → guía nueva y fila en este índice.
+- Plantilla: [`_template.md`](_template.md).
+
+## Índice
+
+### `tutorials` (sin guía: el README de cada tutorial es el recorrido)
+
+`jshell` · `clibuild` · `decompile` (fase B1) · `clidiagnostics` · `clidebug` · `climisc` (fase B5). Se enlazan aquí
+cuando existan; índice en [`tutorials/README.md`](../../tutorials/README.md).
+
+Todavía no hay guías de lección: la primera nace con la lección piloto `strings` (fase B2 de
+[`CHECKLIST.md`](../../CHECKLIST.md#fase-b)). Cada sección agrega aquí su tabla cuando escribe su primera lección,
+con este formato (`#` es el orden dentro de la sección, el del nombre del archivo):
+
+### `02-language`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 02 | `strings` — Inmutabilidad, pool, intern y regex | — | — |

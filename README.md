@@ -1,29 +1,43 @@
 # Java Champion Review
 
-Repaso de Java senior para entrevistas, de Java 8 (legacy) a **Java 21 LTS** (base), con Java 22–25 como radar: lenguaje, concurrencia, la JVM por
-dentro, la CLI del JDK, build, empaquetado, APIs del JDK, web, persistencia, logging, diseño, testing y calidad.
-Cada lección tiene código que corre, pruebas, de 25 a 40 ejercicios graduados **sin soluciones** y un miniproyecto
-⚡ Saiyajin.
+Repaso de Java senior para entrevistas, de Java 8 (legacy) a **Java 21 LTS** (base), con Java 22–25 como radar:
+lenguaje, concurrencia, la JVM por dentro, la CLI del JDK, build, empaquetado, APIs del JDK, web, persistencia,
+logging, diseño, testing y calidad. Cada lección tiene código que corre, pruebas, de 25 a 40 ejercicios graduados
+**sin soluciones** y un miniproyecto ⚡ Saiyajin. Sigue el formato de `kotlin-for-java-devs`.
 
-> **Estado:** estructura creada, contenido en desarrollo. El avance está en [`CHECKLIST.md`](CHECKLIST.md).
+> **Estado:** fase A cerrada (monorepo de 26 secciones con sus builds en verde y pruebas de humo, base Java 21,
+> radar `26-java25` y documentos alineados con el curso de Kotlin). La fase B, el contenido, todavía no empieza:
+> sigue **B0** (cerrar el temario: decisiones pendientes en [`docs/Decisions.md`](docs/Decisions.md#pendientes)) y
+> después **B1** (los primeros tutoriales). Ninguna lección tiene contenido aún. El avance y el orden de lo que falta
+> están en [`CHECKLIST.md`](CHECKLIST.md#fase-b).
 
 **Salto rápido:** [Documentos](#documentos) · [Requisitos](#requisitos) · [Cómo se usa](#cómo-se-usa) ·
-[Índice de secciones](#índice-de-secciones) · [Convenciones](#convenciones)
+[Índice de secciones](#índice-de-secciones) · [Versiones](#versiones) · [Lecciones](#lecciones) ·
+[Ejercicios](#ejercicios) · [Ruta prioritaria](#ruta-prioritaria) · [JDK viejas y radar](#jdk-viejas-y-radar) ·
+[Estructura](#estructura) · [Trampas](#trampas-encontradas-al-armarlo) · [Convenciones](#convenciones) ·
+[Agregar una lección](#agregar-una-lección)
 
 ## Documentos
 
 | Documento | Para qué |
 |---|---|
-| [`docs/Temario.md`](docs/Temario.md) | Temario completo: 79 lecciones en 27 secciones, arquitectura, preguntas tipo entrevista, miniproyectos y decisiones |
+| [`CHECKLIST.md`](CHECKLIST.md) | Avance por sección y por lección, el plan por fases y la bitácora con fechas |
+| [`docs/Decisions.md`](docs/Decisions.md) | Las decisiones de diseño del curso, con su fecha; las pendientes, con su propuesta |
+| [`docs/Temario.md`](docs/Temario.md) | Temario por lección: concepto, mecanismo, versión, trampas, 🎤 y ⚡; mapa general, preguntas tipo entrevista y trazabilidad |
+| [`docs/Rutas.md`](docs/Rutas.md) | Rutas de estudio según el objetivo: corta, lenguaje, concurrencia, JVM, backend sin framework, build, diseño, legacy, entrevista y completa |
+| [`docs/Versions.md`](docs/Versions.md) | Todas las versiones fijadas (JDK, Maven, Gradle, JUnit, plugins) y cómo actualizarlas |
+| [`docs/LegacyJdks.md`](docs/LegacyJdks.md) | Qué trajo cada LTS de 6 a 25, las JDK instaladas y cómo correr cada una |
 | [`docs/EffectiveJava.md`](docs/EffectiveJava.md) | Los 90 ítems de *Effective Java* (3.ª ed.) llevados a Java 21 y 25 |
-| [`CHECKLIST.md`](CHECKLIST.md) | Bitácora de avance por sección y por lección |
+| [`docs/lessons/`](docs/lessons/README.md) | Guías de estudio por lección: teoría, mapa del código y fuentes (nacen con cada lección) |
+| [`tutorials/`](tutorials/README.md) | Índice de los tutoriales de la terminal y del JDK |
 
 ## Requisitos
 
-- **JDK 21** (base del curso). Con SDKMAN, `sdk env` en la raíz lee [`.sdkmanrc`](.sdkmanrc).
+- **JDK 21** (base del curso). Con SDKMAN, `sdk env install` en la raíz lee [`.sdkmanrc`](.sdkmanrc).
 - **JDK 25** solo para [`26-java25/`](26-java25/), el radar de Java 22–25 (tiene su propio `.sdkmanrc`).
-- Opcionales para labs y comparaciones: JDK 8, 11, 17 y 21 (SDKMAN), Docker (bases de datos y Jenkins).
-- No hace falta instalar Maven ni Gradle: el repo trae Maven Wrapper (3.10.0) y Gradle Wrapper (9.9.0).
+- Opcionales para labs y comparaciones: JDK 8, 11 y 17 (SDKMAN, ver [`docs/LegacyJdks.md`](docs/LegacyJdks.md)) y
+  Docker (bases de datos y Jenkins).
+- No hace falta instalar Maven ni Gradle: el repo trae Maven Wrapper (Maven 3.10.0) y Gradle Wrapper (9.9.0).
 
 ## Cómo se usa
 
@@ -33,7 +47,7 @@ Cada lección tiene código que corre, pruebas, de 25 a 40 ejercicios graduados 
   registra `20-ant/build.xml`. El SDK del proyecto se llama `zulu-21`; si en tu IntelliJ tiene otro nombre,
   elígelo en *Project Structure*. `26-java25` se importa como proyecto Maven aparte y necesita JDK 25 como SDK
   de sus módulos (*Project Structure → Modules*).
-- **VS Code**: abrir [`java-champion-review.code-workspace`](java-champion-review.code-workspace).
+- **VS Code**: un `java-champion-review.code-workspace` propio (no se versiona; es configuración personal).
 - Cada lección se corre dando play a su `main`, pero la verdad está en sus pruebas.
 
 **En la terminal** (desde la raíz):
@@ -42,53 +56,218 @@ Cada lección tiene código que corre, pruebas, de 25 a 40 ejercicios graduados 
 sdk env                                                   # JDK 21
 ./mvnw verify                                             # construye y prueba todos los proyectos Maven (con JDK 25 suma 26-java25)
 ./mvnw -f 02-language/pom.xml verify                      # una sección
-./mvnw -f 02-language/pom.xml test -Dtest='*Strings*'     # pruebas de una lección
+./mvnw -f 02-language/pom.xml test -Dtest='**/strings/**/*Test'   # una lección (incluye su práctica)
 ./mvnw -f 02-language/pom.xml exec:java -Dlesson=strings  # el Main de una lección
+JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw verify   # con JDK 25: suma 26-java25 (profile java25)
 (cd 19-gradle/mirror && ./gradlew build)                  # proyectos Gradle (fuera del agregador)
-ant -f 20-ant/build.xml                                   # Ant (fuera del agregador)
+ant -f 20-ant/build.xml                                   # Ant (fuera del agregador; sdk install ant)
 ```
+
+- El repo es un **monorepo**: cada sección es un proyecto autocontenido (sin parent común). El `pom.xml` raíz solo
+  las agrega; `./mvnw verify` en la raíz corre todas y `-f <sección>/pom.xml` entra a una.
+- `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
+- `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
+
+Estado actual: una prueba de humo (`MainTest`) por cada paquete con `Main`, todas en verde (75 con JDK 21, 80 con JDK
+25), según la verificación del 10 de noviembre de 2026.
 
 ## Índice de secciones
 
-El número del directorio es el orden de estudio. El nivel indica qué tan complejo es el build de la sección.
+El número del directorio es el orden de estudio; el plan de [`CHECKLIST.md`](CHECKLIST.md#fase-b) las escribe por
+fases. El nivel indica qué tan complejo es el build de la sección (0 sin build · 1 Maven simple · 2 Maven con
+dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones). El detalle de cada lección está en
+[`docs/Temario.md`](docs/Temario.md#mapa-general).
 
-| Sección | Tema | Build | Lecciones | Temario |
+| Sección | Tema | Build | Lecciones | Estado |
 |---|---|---|---|---|
-| [`tutorials/`](tutorials/) | Tutoriales de herramientas del JDK | 0 · sin build | `jshell`, `clibuild`, `decompile`, `clidiagnostics`, `clidebug`, `climisc` | [ver](docs/Temario.md#tutorials-tutoriales-de-herramientas-del-jdk) |
-| [`01-unit-testing/`](01-unit-testing/) | Pruebas unitarias desde el día uno | 1 · Maven simple | `unittesting` | [ver](docs/Temario.md#01-unit-testing-pruebas-unitarias-desde-el-día-uno) |
-| [`02-language/`](02-language/) | Lenguaje de 8 a 25 | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | [ver](docs/Temario.md#02-language-lenguaje-de-8-a-25) |
-| [`03-concurrency/`](03-concurrency/) | Concurrencia | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | [ver](docs/Temario.md#03-concurrency-concurrencia) |
-| [`04-jvm-internals/`](04-jvm-internals/) | La JVM por dentro | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | [ver](docs/Temario.md#04-jvm-internals-la-jvm-por-dentro) |
-| [`05-metaprogramming/`](05-metaprogramming/) | Metaprogramación | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | [ver](docs/Temario.md#05-metaprogramming-metaprogramación) |
-| [`06-packaging/`](06-packaging/) | Empaquetado: el JAR por dentro | 3 · empaquetado | `jar` | [ver](docs/Temario.md#06-packaging-empaquetado-el-jar-por-dentro) |
-| [`07-modules/`](07-modules/) | Módulos (JPMS) | 3 · multi-módulo | `modules` | [ver](docs/Temario.md#07-modules-módulos-jpms) |
-| [`08-jdk-apis/`](08-jdk-apis/) | Paqueterías especiales del JDK | 2 · Maven + deps | `imaging`, `sound`, `networking`, `security`, `xmltext`, `platform` | [ver](docs/Temario.md#08-jdk-apis-paqueterías-especiales-del-jdk) |
-| [`09-sockets/`](09-sockets/) | Sockets: cliente-servidor frente a I/O asíncrono | 3 · multi-módulo | `sockets` | [ver](docs/Temario.md#09-sockets-sockets-cliente-servidor-frente-a-io-asíncrono) |
-| [`10-gui/`](10-gui/) | GUI de escritorio | 2 · Maven + deps | `awt`, `swing`, `javafx` | [ver](docs/Temario.md#10-gui-gui-de-escritorio) |
-| [`11-web/`](11-web/) | Web desde las tripas | 2 · Maven + deps | `httpraw`, `servlets` | [ver](docs/Temario.md#11-web-web-desde-las-tripas) |
-| [`12-data/`](12-data/) | Persistencia | 2 · Maven + deps | `persistence`, `dataaccess` | [ver](docs/Temario.md#12-data-persistencia) |
-| [`13-logging/`](13-logging/) | Logging | Multi-módulo | `logging` | [ver](docs/Temario.md#13-logging-logging) |
-| [`14-libraries/`](14-libraries/) | Apache y librerías casi core | 2 · Maven + deps | `apache` | [ver](docs/Temario.md#14-libraries-apache-y-librerías-casi-core) |
-| [`15-design/`](15-design/) | Diseño: SOLID, patrones y arquitectura en core Java | 1 · Maven simple | `solid`, `gof`, `peaa`, `architecture` | [ver](docs/Temario.md#15-design-diseño-solid-patrones-y-arquitectura-en-core-java) |
-| [`16-testing/`](16-testing/) | Testing a fondo | Multi-módulo | `junit`, `mockito`, `testingtools`, `pitest` | [ver](docs/Temario.md#16-testing-testing-a-fondo) |
-| [`17-quality/`](17-quality/) | Calidad de código | 4 · herramientas | `coverage`, `codequality` | [ver](docs/Temario.md#17-quality-calidad-de-código) |
-| [`18-maven/`](18-maven/) | Maven | 4 · herramientas | `maven`, `mavenadvanced` | [ver](docs/Temario.md#18-maven-maven) |
-| [`19-gradle/`](19-gradle/) | Gradle | 4 · Gradle | `gradle`, `gradleadvanced` | [ver](docs/Temario.md#19-gradle-gradle) |
-| [`20-ant/`](20-ant/) | Apache Ant | 4 · Ant | `ant` | [ver](docs/Temario.md#20-ant-apache-ant) |
-| [`21-docs/`](21-docs/) | Documentación | 4 · herramientas | `javadoc` | [ver](docs/Temario.md#21-docs-documentación) |
-| [`22-cli-labs/`](22-cli-labs/) | Labs de CLI | 5 · CLI | — (apps víctima y scripts) | [ver](docs/Temario.md#22-cli-labs-labs-de-cli) |
-| [`23-legacy-jdks/`](23-legacy-jdks/) | Versiones y migraciones | 5 · CLI | `versions` | [ver](docs/Temario.md#23-legacy-jdks-versiones-y-migraciones) |
-| [`24-ci/`](24-ci/) | Integración continua | 5 · Docker | `jenkins` | [ver](docs/Temario.md#24-ci-integración-continua) |
-| [`25-interview/`](25-interview/) | Remate de entrevista | 1 · Maven simple | `livecoding` | [ver](docs/Temario.md#25-interview-remate-de-entrevista) |
-| [`26-java25/`](26-java25/) | Radar de Java 22 a 25 | Radar 25 · multi-módulo | `language25`, `apis25`, `concurrency25`, `jvm25`, `ffm` | [ver](docs/Temario.md#26-java25-radar-de-java-22-a-25) |
+| [`tutorials/`](tutorials/) | [Tutoriales de herramientas del JDK](docs/Temario.md#tutorials) | 0 · sin build | `01-jshell`, `02-clibuild`, `03-decompile`, `04-clidiagnostics`, `05-clidebug`, `06-climisc` | ⬜️ fase B1, B5 |
+| [`01-unit-testing/`](01-unit-testing/) | [Pruebas unitarias desde el día uno](docs/Temario.md#01-unit-testing) | 1 · Maven simple | `unittesting` | ⬜️ fase B2 |
+| [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | ⬜️ fase B2, B3 |
+| [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | ⬜️ fase B4 |
+| [`04-jvm-internals/`](04-jvm-internals/) | [La JVM por dentro](docs/Temario.md#04-jvm-internals) | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | ⬜️ fase B5 |
+| [`05-metaprogramming/`](05-metaprogramming/) | [Metaprogramación](docs/Temario.md#05-metaprogramming) | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | ⬜️ fase B6 |
+| [`06-packaging/`](06-packaging/) | [Empaquetado: el JAR por dentro](docs/Temario.md#06-packaging) | 3 · empaquetado | `jar` | ⬜️ fase B6 |
+| [`07-modules/`](07-modules/) | [Módulos (JPMS)](docs/Temario.md#07-modules) | 3 · multi-módulo | `modules` | ⬜️ fase B6 |
+| [`08-jdk-apis/`](08-jdk-apis/) | [Paqueterías especiales del JDK](docs/Temario.md#08-jdk-apis) | 2 · Maven + deps | `imaging`, `sound`, `networking`, `security`, `xmltext`, `platform` | ⬜️ fase B7 |
+| [`09-sockets/`](09-sockets/) | [Sockets: cliente-servidor frente a I/O asíncrono](docs/Temario.md#09-sockets) | 3 · multi-módulo | `sockets` | ⬜️ fase B7 |
+| [`10-gui/`](10-gui/) | [GUI de escritorio](docs/Temario.md#10-gui) | 2 · Maven + deps | `awt`, `swing`, `javafx` | ⬜️ fase B7 |
+| [`11-web/`](11-web/) | [Web desde las tripas](docs/Temario.md#11-web) | 2 · Maven + deps | `httpraw`, `servlets` | ⬜️ fase B8 |
+| [`12-data/`](12-data/) | [Persistencia](docs/Temario.md#12-data) | 2 · Maven + deps | `persistence`, `dataaccess` | ⬜️ fase B8 |
+| [`13-logging/`](13-logging/) | [Logging](docs/Temario.md#13-logging) | Multi-módulo | `logging` | ⬜️ fase B8 |
+| [`14-libraries/`](14-libraries/) | [Apache y librerías casi core](docs/Temario.md#14-libraries) | 2 · Maven + deps | `apache` | ⬜️ fase B8 |
+| [`15-design/`](15-design/) | [Diseño: SOLID, patrones y arquitectura en core Java](docs/Temario.md#15-design) | 1 · Maven simple | `solid`, `gof`, `peaa`, `architecture` | ⬜️ fase B9 |
+| [`16-testing/`](16-testing/) | [Testing a fondo](docs/Temario.md#16-testing) | Multi-módulo | `junit`, `mockito`, `testingtools`, `pitest` | ⬜️ fase B9 |
+| [`17-quality/`](17-quality/) | [Calidad de código](docs/Temario.md#17-quality) | 4 · herramientas | `coverage`, `codequality` | ⬜️ fase B9 |
+| [`18-maven/`](18-maven/) | [Maven](docs/Temario.md#18-maven) | 4 · herramientas | `maven`, `mavenadvanced` | ⬜️ fase B10 |
+| [`19-gradle/`](19-gradle/) | [Gradle](docs/Temario.md#19-gradle) | 4 · Gradle | `gradle`, `gradleadvanced` | ⬜️ fase B10 |
+| [`20-ant/`](20-ant/) | [Apache Ant](docs/Temario.md#20-ant) | 4 · Ant | `ant` | ⬜️ fase B10 |
+| [`21-docs/`](21-docs/) | [Documentación](docs/Temario.md#21-docs) | 4 · herramientas | `javadoc` | ⬜️ fase B10 |
+| [`22-cli-labs/`](22-cli-labs/) | [Labs de CLI](docs/Temario.md#22-cli-labs) | 5 · CLI | — (apps víctima y scripts) | ⬜️ fase B5 |
+| [`23-legacy-jdks/`](23-legacy-jdks/) | [Versiones y migraciones](docs/Temario.md#23-legacy-jdks) | 5 · CLI | `versions` | ⬜️ fase B11 |
+| [`24-ci/`](24-ci/) | [Integración continua](docs/Temario.md#24-ci) | 5 · Docker | `jenkins` | ⬜️ fase B11 |
+| [`25-interview/`](25-interview/) | [Remate de entrevista](docs/Temario.md#25-interview) | 1 · Maven simple | `livecoding` | ⬜️ fase B11 |
+| [`26-java25/`](26-java25/) | [Radar de Java 22 a 25](docs/Temario.md#26-java25) | Radar 25 · multi-módulo | `language25`, `apis25`, `concurrency25`, `jvm25`, `ffm` | ⬜️ fase B12 |
+
+## Versiones
+
+| Pieza | Versión |
+|---|---|
+| JDK base / radar | 21 (Zulu 21.0.8) / 25 (Temurin 25.0.4) |
+| Maven / Gradle | 3.10.0 (Maven Wrapper 3.3.4) / 9.9.0 |
+| JUnit / AssertJ | 6.1.3 / 3.27.7 |
+| maven-compiler / surefire / exec | 3.16.0 / 3.6.1 / 3.7.0 |
+
+El detalle por sección, lo que se fija en cada fase y cómo actualizar: [`docs/Versions.md`](docs/Versions.md).
+
+## Lecciones
+
+Paquete raíz: `dev.raul.oskar.learning.java`. Cada subpaquete tiene su `Main.java` y su `Exercises.md` en
+`<sección>/src/main/java/…/<subpaquete>/`, y sus pruebas en el mismo paquete bajo `<sección>/src/test/java`. Cada
+lección con código tiene su **guía** en [`docs/lessons/`](docs/lessons/README.md): la teoría y cómo cambió de Java 8
+a 21, por dónde empezar a leer, qué muestra cada archivo, qué prueba lo demuestra y qué leer o ver después.
+
+Todavía no hay lecciones con contenido: la primera es `strings`, la lección piloto de la fase B2. Esta tabla suma una
+fila por lección cuando nace, con este formato (el número es el global del temario):
+
+| # | Subpaquete | Qué repasa | Ejercicios | 🎯 |
+|---|---|---|---|---|
+| 9 | `strings` | Inmutabilidad, pool e `intern`, Compact Strings, concatenación con `invokedynamic`, regex y Unicode | — | — |
+
+Lo que cubre cada una de las 79 entradas ya está en el [temario](docs/Temario.md#mapa-general), y su fase en
+[`CHECKLIST.md`](CHECKLIST.md#lecciones).
+
+## Ejercicios
+
+Todavía no hay ejercicios: llegan con cada lección, **de 25 a 40 por lección** (más si el tema lo pide) más su ⚡,
+sin soluciones. Son del orden de 2,000 a 3,000 en todo el curso.
+
+**Semáforo:**
+
+| | Nivel | Qué esperar |
+|---|---|---|
+| 🟢 | Fácil | Una idea de la lección. 5–15 min |
+| 🟡 | Medio | Combina dos o tres ideas o tiene bordes delicados. 15–30 min |
+| 🟠 | Difícil | Diseño, algoritmo no trivial o comportamiento que hay que demostrar. 30–90 min |
+| 🔴 | Muy difícil | Experimento con medición o diseño grande. Una sesión |
+| ⚡ | Saiyajin | Miniproyecto que cierra la lección, con un criterio verificable. Varias sesiones |
+| 🐉 | Jefe final | Proyecto que cruza secciones (el intérprete de bytecode, fase B12) |
+| 🎤 | Entrevista | Pregunta típica de una entrevista senior |
+| 🎯 | Prioritario | Ruta recomendada (ver [Ruta prioritaria](#ruta-prioritaria)) |
+
+Los tiempos son una estimación, no una medición. Los enunciados llevan además la versión de lo que tocan (`[8]`,
+`[11]`, `[17]`, `[21]`, `[pv N]`, `[dep N]`, `[rm N]`) y, cuando aplica, el ítem de *Effective Java* (`EJ-NN`, ver
+[`docs/EffectiveJava.md`](docs/EffectiveJava.md)). Leyenda completa en el [temario](docs/Temario.md#leyenda).
+
+**Convención para resolverlos:**
+
+- Código en el subpaquete `practice` de la lección: `<sección>/src/main/java/…/<lección>/practice/ExNN<Nombre>.java`.
+- Prueba en el espejo: `<sección>/src/test/java/…/<lección>/practice/ExNN<Nombre>Test.java`, con JUnit 6 y AssertJ.
+- Cada enunciado trae una **firma sugerida** y los **casos mínimos** que la prueba debe cubrir.
+- Los stubs lanzan `UnsupportedOperationException("ejercicio NN")`: mientras no esté resuelto, su prueba falla, y así
+  se ve qué falta.
+- Los ejercicios que dicen "explica en un comentario" se responden en la prueba, junto al caso que lo demuestra.
+
+```bash
+./mvnw -f 02-language/pom.xml test -Dtest='**/strings/practice/*Test'   # solo tus ejercicios de una lección
+```
+
+## Ruta prioritaria
+
+La ruta corta usa los ejercicios 🎯, que se marcan al cerrar B0 (decisión 10 de
+[`docs/Decisions.md`](docs/Decisions.md#pendientes)); cuando existan, esta sección los lista en orden, como en el
+curso de Kotlin. Mientras tanto, la [ruta 1](docs/Rutas.md#1--corta) usa las lecciones de las
+[preguntas tipo entrevista](docs/Temario.md#preguntas-tipo-entrevista).
+
+No hace falta hacer el curso entero: [`docs/Rutas.md`](docs/Rutas.md) propone 10 recorridos según el objetivo
+(corta para entrevista, lenguaje moderno, concurrencia, JVM y diagnóstico, backend sin framework, build, diseño,
+legacy, entrevista y completa), con qué hacer en cada lección.
+
+## JDK viejas y radar
+
+Las JDK 8, 11 y 17 corren **en nativo con SDKMAN**, sin contenedores (decisión 20): el núcleo compila con
+`release 21`, `23-legacy-jdks` usa `--release 8/11/17` y toolchains, y `22-cli-labs` elige la JDK con `JAVA_HOME`.
+Guía completa en [`docs/LegacyJdks.md`](docs/LegacyJdks.md).
+
+```bash
+sdk env install                                                     # JDK 21 en la raíz (y JDK 25 dentro de 26-java25/)
+JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw -f 26-java25/pom.xml verify   # solo el radar 22–25
+ls ~/.sdkman/candidates/java/                                       # las JDK instaladas: 8, 11, 17, 21 y 25
+```
+
+`26-java25` es el **radar**: proyectos aparte con `release 25` y `--enable-preview`; el agregador raíz lo incluye
+solo con el profile `java25`, que se activa al correr Maven con JDK 25. Las lecciones del núcleo remiten allí con ➡️.
+
+## Estructura
+
+```text
+java-champion-review/
+├── README.md, CHECKLIST.md, CLAUDE.md
+├── pom.xml                     # agregador sin herencia: solo <modules>; profile java25 para 26-java25
+├── mvnw, .mvn/                 # Maven Wrapper (Maven 3.10.0)
+├── .sdkmanrc                   # JDK 21 (Zulu) para `sdk env`
+├── docs/
+│   ├── Temario.md              # temario por lección (79 entradas y la trazabilidad)
+│   ├── Decisions.md            # decisiones del curso con su fecha
+│   ├── Rutas.md                # rutas de estudio por objetivo
+│   ├── Versions.md             # versiones fijadas y cómo actualizarlas
+│   ├── LegacyJdks.md           # Java 6 → 25 y cómo correr las JDK viejas
+│   ├── EffectiveJava.md        # los 90 ítems de Effective Java
+│   └── lessons/                # guías de estudio: README (reglas e índice), _template.md, <sección>/NN-<lección>.md
+├── tutorials/                  # 01-jshell … 06-climisc: README, Exercises.md y check.sh cada uno
+├── scripts/                    # check-guide-links.sh: comprueba los enlaces externos de las guías
+├── 01-unit-testing/ … 25-interview/   # una sección por directorio, cada una con su pom.xml (o Gradle, Ant, Docker)
+│   └── src/
+│       ├── main/java/dev/raul/oskar/learning/java/<lección>/Main.java, *.java, Exercises.md
+│       ├── main/java/…/<lección>/practice/   # tus soluciones (ExNN<Name>.java)
+│       └── test/java/…/<lección>/<Lección>Test.java y practice/
+├── 19-gradle/                  # fuera del agregador: mirror/ (DSL de Kotlin), groovy/, extensions/
+├── 20-ant/                     # fuera del agregador: build.xml
+├── 24-ci/                      # Jenkins en Docker
+└── 26-java25/                  # radar 22–25: release 25 con preview, .sdkmanrc propio
+```
+
+La arquitectura completa (niveles de build, multi-módulo, qué va fuera del agregador) está en el
+[temario](docs/Temario.md#arquitectura).
+
+## Trampas encontradas al armarlo
+
+- **Los comentarios XML no pueden contener `--`**: nunca escribir flags como `--enable-preview` dentro de `<!-- -->`
+  en un `pom.xml`.
+- **`.gitignore` ignora los archivos `core`** (volcados de memoria) pero vuelve a incluir los directorios con
+  `!core/`, porque `05-metaprogramming/core/` es un módulo.
+- **`exec:java` corre dentro de la JVM de Maven**: las lecciones de `26-java25` que usan preview necesitan
+  `--enable-preview` en `MAVEN_OPTS` o una run configuration de IntelliJ (`.run/`).
+- **IntelliJ importa `26-java25/pom.xml` como proyecto Maven aparte**; sus módulos necesitan JDK 25 como SDK,
+  elegido a mano en *Project Structure → Modules*.
+- **`release 21` genera bytecode 65 aunque Maven corra con JDK 25**; `26-java25` genera bytecode 69.
 
 ## Convenciones
 
 - **Código en inglés, comentarios en español.** Identificadores, paquetes, directorios y módulos en inglés;
   comentarios, Javadoc, tutoriales, ejercicios y documentos en español.
 - Paquete raíz: `dev.raul.oskar.learning.java`; cada lección es un subpaquete (`…java.strings`, `…java.locks`).
-- Cada proyecto Maven es autocontenido (sin parent común); el `pom.xml` raíz solo agrega.
+- Cada proyecto Maven es autocontenido (sin parent común); el `pom.xml` raíz solo agrega. Las versiones se repiten a
+  propósito y se mantienen en sincronía con [`docs/Versions.md`](docs/Versions.md).
+- Cada lección tiene un `Main.java` (recorrido corto) y la lógica en clases aparte, probada en `<Lección>Test.java`;
+  las pruebas de integración terminan en `IT`.
 - Ejercicios: solución en `<lesson>/practice/ExNN<Name>.java` y prueba en el espejo de `src/test`. Los stubs lanzan
   `UnsupportedOperationException("ejercicio NN")`.
 - Semáforo de ejercicios: 🟢 fácil · 🟡 medio · 🟠 difícil · 🔴 muy difícil · ⚡ Saiyajin · 🐉 jefe final · 🎤 pregunta
   de entrevista · 🎯 prioritario.
+- Al terminar algo se actualizan juntos: este README, [`CHECKLIST.md`](CHECKLIST.md) (estado y bitácora), la entrada
+  y la trazabilidad del temario, la guía de la lección en [`docs/lessons/`](docs/lessons/README.md), las marcas de
+  [`docs/Rutas.md`](docs/Rutas.md) y, si cambia una versión, `docs/Versions.md`.
+
+## Agregar una lección
+
+1. En la sección que corresponda, crear `src/main/java/dev/raul/oskar/learning/java/<tema>/Main.java` (casi todas
+   ya lo tienen, con su `MainTest` de humo, desde la fase A).
+2. Poner la lógica en clases aparte (no en `main`) para poder probarla.
+3. Crear `src/test/java/dev/raul/oskar/learning/java/<tema>/<Tema>Test.java` con JUnit 6 y AssertJ.
+4. Escribir `<tema>/Exercises.md`: 25–40 ejercicios con semáforo, firma sugerida y casos mínimos, 🎤 en las preguntas
+   de entrevista, 🎯 en la ruta prioritaria, `EJ-NN` de Effective Java y su ⚡ al final.
+5. Correr con `./mvnw -f <sección>/pom.xml exec:java -Dlesson=<tema>` y `./mvnw -f <sección>/pom.xml test -Dtest='<Tema>Test'`.
+6. Escribir su guía en `docs/lessons/<sección>/NN-<tema>.md` a partir de
+   [`_template.md`](docs/lessons/_template.md) y agregarla al [índice de guías](docs/lessons/README.md).
+7. Agregar su fila a la [tabla de lecciones](#lecciones) y actualizar el índice de secciones, la entrada del temario
+   (estado) y su trazabilidad, `CHECKLIST.md` y las marcas **(Bn)** de `docs/Rutas.md`.

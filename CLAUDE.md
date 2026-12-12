@@ -6,14 +6,46 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A Java senior interview-prep course, from Java 8 (legacy) to **Java 21 LTS (the base)**, with Java 22–25 as a
 separate "radar" section. Each lesson has runnable code, tests, 25–40 graded exercises **without solutions**, and a
-⚡ "Saiyajin" mini-project. It follows the format of `~/Developer/Learning/Kotlin/kotlin-for-java-devs`.
+⚡ "Saiyajin" mini-project. It follows the format of `~/Developer/Learning/Kotlin/kotlin-for-java-devs` (docs layout,
+checklist and plan style, study guides, numbered tutorials).
 
-The repo is in its early phase: the structure exists, lesson content is being written section by section.
+Phase A (structure, builds, smoke tests, docs) is closed; phase B (lesson content) is written phase by phase,
+B0–B12, in the order of `CHECKLIST.md` ("Fase B"). B0 (closing the syllabus: pending decisions 9–14) comes first.
 
-- `docs/Temario.md` is the full syllabus (79 lessons, 27 sections, architecture, decisions). It is the guide while
-  content is developed; check it before writing a lesson.
-- `docs/EffectiveJava.md` maps the 90 items of *Effective Java* (3rd ed.) to lessons and to Java 21/25.
-- `README.md` is the general index; `CHECKLIST.md` is the progress log.
+## Documents and what each one owns
+
+| Document | Source of truth for |
+|---|---|
+| `README.md` | General index: documents, how to run, section index, versions, lesson table, exercises, "Ruta prioritaria", gotchas, test count ("Estado actual") |
+| `CHECKLIST.md` | Progress per section and lesson, phase plan (A, B0–B12, "Bn en detalle"), risks, definition of done, and the dated log ("Bitácora") |
+| `docs/Temario.md` | Full syllabus: 79 entries (6 tutorials + 73 lessons in 27 sections), architecture, section map, interview questions, traceability. Check it before writing a lesson |
+| `docs/Decisions.md` | Course decisions with their date, and the pending ones (B0) |
+| `docs/Versions.md` | Every pinned version (JDKs, Maven, Gradle, JUnit, plugins) and how to bump them |
+| `docs/Rutas.md` | Study paths by goal (short, language, concurrency, JVM, backend, build, design, legacy, interview, full) |
+| `docs/LegacyJdks.md` | What each LTS brought from Java 6 to 25 and how to run the old JDKs |
+| `docs/EffectiveJava.md` | The 90 items of *Effective Java* mapped to lessons |
+| `docs/lessons/` | One study guide per lesson with code (`<section>/NN-<lesson>.md`, from `_template.md`); index and rules in `docs/lessons/README.md`. A guide is born with the lesson's code, never before. Tutorials have no guide |
+| `tutorials/` | Numbered tutorial folders (`01-jshell/` … `06-climisc/`), each with `README.md` (the walkthrough), `Exercises.md` and a `check.sh` that re-runs every command in the text; index in `tutorials/README.md` |
+| `scripts/check-guide-links.sh` | Checks the external links of the guides (same script as the Kotlin course) |
+
+**Sync rules** — when something is created or finished, update in the same change:
+
+- `CHECKLIST.md`: the cells (✅ / 🟡 / ⬜️ / ➖, with counts like `✅ 40`), the state (`PENDIENTE` / `EN CREACIÓN` /
+  `LISTO`), the phase table (and its "Bn en detalle" when a phase is in progress) and a dated bullet in the
+  "Bitácora" (`- **AAAA-MM-DD** · …`).
+- `README.md`: the section index (state column), the lesson table, the exercise and test counts, and anything a
+  reader needs to run it.
+- `docs/Temario.md`: the lesson entry (`**Estado:**`, and a link to its guide) and its row in "Trazabilidad"
+  (Ejercicios, Fase, Estado); if the scope changes, the entry itself. Entries are headed ``### SS · `lesson` — Title``
+  (`T` for tutorials) and carry the global number as `**Lección:** N de 79`; keep that number in sync with the
+  "Trazabilidad" and `CHECKLIST.md` tables. Sections are headed with the bare directory name (`## 02-language`) so
+  anchors stay short.
+- `docs/lessons/`: the lesson's guide and its row in `docs/lessons/README.md`; a file added, renamed or removed in a
+  lesson, or a cited symbol or test that changes → that guide (cite symbols, never line numbers). Run
+  `scripts/check-guide-links.sh` after editing a guide.
+- `docs/Rutas.md`: drop the **(Bn)** mark of a lesson once it exists, and update the "Hoy" column of the map.
+- `docs/Decisions.md` when a decision is taken; `docs/Versions.md` when a version is pinned (at the start of each
+  phase, not before).
 
 ## Language rules
 
@@ -22,15 +54,20 @@ The repo is in its early phase: the structure exists, lesson content is being wr
 - Root package: `dev.raul.oskar.learning.java`; each lesson is a subpackage named after the lesson
   (`…java.strings`, `…java.locks`, `…java.language25`).
 
-## JDKs
+## Versions are pinned on purpose
 
-- Core sections `01`–`25` compile with `release 21`. The default `java` on this machine is Zulu 21
-  (`.sdkmanrc`: `java=21.0.8-zulu`).
-- `26-java25/` compiles with `release 25` and `--enable-preview`; it needs JDK 25 (its own `.sdkmanrc`:
-  `java=25.0.4-tem`). Anything that only exists after Java 21 goes there, never into the core; core lessons point
-  to it with ➡️.
-- Other JDKs via SDKMAN for labs and comparisons: `~/.sdkman/candidates/java/{8.0.502.fx-zulu,11.0.32.fx-zulu,
-  17.0.16-zulu,21.0.8-zulu,25.0.4-tem}`.
+| Where | JDK | Build | Notes |
+|---|---|---|---|
+| Core sections `01`–`25` | 21 (`release 21`; `.sdkmanrc`: `java=21.0.8-zulu`, the default `java` on this machine) | Maven 3.10.0 (Maven Wrapper 3.3.4) at the root, also in `06-packaging/` and `09-sockets/` | JUnit 6.1.3, AssertJ 3.27.7, compiler 3.16.0, surefire 3.6.1, exec 3.7.0 |
+| `26-java25/` | 25 (`release 25`, `--enable-preview`; own `.sdkmanrc`: `java=25.0.4-tem`) | Root wrapper, profile `java25` | Anything that only exists after Java 21 goes here, never into the core; core lessons point to it with ➡️ |
+| `19-gradle/*` | 21 (toolchain) | Gradle Wrapper 9.9.0 in each project | Outside the Maven aggregator |
+| `20-ant/` | 21 | Ant (not installed: `sdk install ant` when `20-ant` needs it) | Outside the aggregator |
+
+Other JDKs via SDKMAN for labs and comparisons: `~/.sdkman/candidates/java/{8.0.502.fx-zulu,11.0.32.fx-zulu,
+17.0.16-zulu,21.0.8-zulu,25.0.4-tem}`. They run natively, not in containers (decision 20).
+
+Versions are repeated on purpose in each section `pom.xml` (no common parent); keep them in sync and in
+`docs/Versions.md`. Never upgrade a version ad hoc; new libraries are pinned at the start of their phase.
 
 ## Commands
 
@@ -39,12 +76,12 @@ The repo is in its early phase: the structure exists, lesson content is being wr
 JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw verify   # JDK 25: profile java25 adds 26-java25
 ./mvnw -f 02-language/pom.xml verify                      # one section
 ./mvnw -f 02-language/pom.xml test -Dtest='MainTest'      # one test class
+./mvnw -f 02-language/pom.xml test -Dtest='**/strings/**/*Test'   # one lesson, with its practice/
 ./mvnw -f 02-language/pom.xml exec:java -Dlesson=strings  # run a lesson's Main
 (cd 19-gradle/mirror && ./gradlew build)                  # Gradle projects are outside the aggregator
+scripts/check-guide-links.sh                              # external links of the study guides
+for t in tutorials/0*/check.sh; do "$t" || break; done    # every tutorial's commands (once they exist)
 ```
-
-Maven Wrapper 3.10.0 lives at the root and also in `06-packaging/` and `09-sockets/`. Gradle Wrapper 9.9.0 lives in
-each `19-gradle/*` project. Ant is not installed (`sdk install ant` when `20-ant` needs it).
 
 ## Architecture
 
@@ -52,13 +89,12 @@ A monorepo of **independent projects**, one per section, each with the **minimum
 `docs/Temario.md#arquitectura`).
 
 - The root `pom.xml` **aggregates without inheritance**: it only lists `<modules>`. There is no common parent;
-  every section `pom.xml` is self-contained and builds alone with `-f`. Versions (JUnit 6.1.3, AssertJ 3.27.7,
-  compiler 3.16.0, surefire 3.6.1, exec 3.7.0) are repeated on purpose in each section; keep them in sync.
+  every section `pom.xml` is self-contained and builds alone with `-f`.
 - Multi-module only where the topic requires it: `05-metaprogramming`, `07-modules`, `09-sockets`, `13-logging`,
   `16-testing`, `26-java25`. Their child modules inherit from the section `pom.xml`.
-- Outside the Maven aggregator: `tutorials/` (Markdown only), `19-gradle/` (three Gradle builds: `mirror` Kotlin DSL,
-  `groovy`, `extensions`), `20-ant/` (`build.xml`), `24-ci/` (Jenkins in Docker). `26-java25/` enters only through
-  the `java25` profile (activated by JDK 25).
+- Outside the Maven aggregator: `tutorials/` (Markdown and scripts), `19-gradle/` (three Gradle builds: `mirror`
+  Kotlin DSL, `groovy`, `extensions`), `20-ant/` (`build.xml`), `24-ci/` (Jenkins in Docker). `26-java25/` enters
+  only through the `java25` profile (activated by JDK 25).
 - Each section `pom.xml` starts minimal (compiler with `-Xlint:all`, surefire, exec, JUnit, AssertJ). Plugins and
   dependencies are added when a section is developed, not before.
 - Every lesson package has a `Main.java` (play in the IDE / `exec:java`) and a mirrored `MainTest.java` smoke test.
@@ -67,22 +103,23 @@ A monorepo of **independent projects**, one per section, each with the **minimum
 ## Exercise conventions
 
 - Solutions go in `<lesson>/practice/ExNN<Name>.java`, tests in the mirrored `src/test/java/.../<lesson>/practice/`.
+  Follow the signature and minimum cases from the exercise statement.
 - Stubs throw `UnsupportedOperationException("ejercicio NN")`; tests against a stub fail on purpose.
+- "Explica en un comentario" answers go in the test, next to the case that demonstrates it.
 - Don't write exercise solutions unless asked; this is the user's practice.
 - Each `Exercises.md` has 25–40 graded exercises (more if the topic needs it) plus its ⚡, each with a suggested
-  signature and minimum test cases. Legend: 🟢 easy · 🟡 medium · 🟠 hard · 🔴 very hard · ⚡ Saiyajin ·
-  🐉 final boss · 🎤 interview question · 🎯 priority.
+  signature and minimum test cases. Legend: 🟢 easy · 🟡 medium · 🟠 hard · 🔴 very hard · ⚡ Saiyajin · 🐉 final
+  boss · 🎤 interview question · 🎯 priority · `[8]`/`[11]`/`[17]`/`[21]`/`[25]` version · `[pv N]`/`[inc N]`
+  preview/incubator · `[dep N]`/`[rm N]` deprecated/removed · `EJ-NN` *Effective Java* item.
 - Since `01-unit-testing`, every lesson demonstrates its cases with tests; `Main` is only a short walkthrough.
 
-## Keeping docs in sync
+## Adding a lesson
 
-When something is created or finished, update in the same change:
-
-- `CHECKLIST.md`: the cells (✅ / 🟡 / ⬜️ / ➖), the state (`PENDIENTE` / `EN CREACIÓN` / `LISTO`) and a dated line
-  in the "Bitácora".
-- `README.md`: the section index and anything a reader needs to run it.
-- `docs/Temario.md` if the scope of a lesson changes (keep the "Mapa general" numbering in sync with the
-  `### N.` lesson headings).
+In the right section, put the logic in classes next to its `Main.java` (it already exists since phase A, with its
+`MainTest`), add `<Lesson>Test.java`, write `Exercises.md` (graded exercises with signature and cases, 🎤, `EJ-NN`
+and its ⚡), write its guide from `docs/lessons/_template.md` (and the row in `docs/lessons/README.md`), add the row
+to the README lesson table, and apply the sync rules above. The definition of done is in `CHECKLIST.md`
+("Cuándo una lección está lista").
 
 ## Known gotchas (already handled — don't "fix" them away)
 
@@ -94,3 +131,9 @@ When something is created or finished, update in the same change:
 - IntelliJ imports `26-java25/pom.xml` as a separate Maven project (`.idea/misc.xml`); its modules need JDK 25 as
   module SDK, set by hand in *Project Structure → Modules*.
 - `release 21` produces bytecode 65 even when Maven runs on JDK 25; `26-java25` produces bytecode 69.
+- `*.code-workspace` is git-ignored on purpose (personal VS Code settings).
+
+## Git
+
+- Don't commit or push unless the user asks. There is no remote yet.
+- One commit per batch of work; an annotated tag when a phase closes (`phase-b0`, …), as in `CHECKLIST.md`.

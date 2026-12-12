@@ -1,35 +1,37 @@
 # Temario: Java Champion Review
 
-Repaso de Java senior para entrevistas: del Java 8 legacy a **Java 21 LTS (base del curso)**, con Java 22–25 como
-radar. Sigue el formato de
-`kotlin-for-java-devs`: un proyecto por sección, un paquete por lección, demos que corren, pruebas, ejercicios graduados **sin
-soluciones** y un miniproyecto ⚡ Saiyajin para cerrar cada lección.
+Qué enseña el curso, lección por lección: el **concepto y su mecanismo** (lo que hay debajo de la API), la
+**versión** de cada construcción, las **trampas**, las preguntas 🎤 y el **⚡** que la cierra. Repaso de Java senior
+para entrevistas, del Java 8 legacy a **Java 21 LTS (base del curso)**, con Java 22–25 como radar. Cubre 27
+secciones: 6 tutoriales y 73 lecciones, 79 entradas en total.
 
-> **Estado:** temario casi cerrado; nada existe todavía en código. Lo que falta decidir está en
-> [Decisiones pendientes](#decisiones-pendientes).
+**Lo que se comparte con `kotlin-for-java-devs`** (mismo formato): un proyecto por sección, un paquete por lección,
+demos que corren, pruebas, de 25 a 40 ejercicios graduados **sin soluciones** y un ⚡ Saiyajin por lección; los
+tutoriales numerados en `tutorials/`; las guías de estudio en `docs/lessons/`; el avance y el plan por fases en
+`CHECKLIST.md`; y las decisiones, versiones y rutas en `docs/`.
+
+> **Estado:** temario casi cerrado (12 de diciembre de 2026). La estructura del repo y los builds existen (fase A
+> cerrada); ninguna lección tiene contenido todavía. Lo que falta decidir antes de cerrar B0 está en
+> [`Decisions.md`](Decisions.md#pendientes).
+
+- Avance y orden de las fases: [`CHECKLIST.md`](../CHECKLIST.md#fase-b). Decisiones: [`Decisions.md`](Decisions.md).
+  Versiones fijadas: [`Versions.md`](Versions.md). Rutas de estudio: [`Rutas.md`](Rutas.md). JDK viejas y
+  migraciones: [`LegacyJdks.md`](LegacyJdks.md). Guías de estudio: [`lessons/`](lessons/README.md).
+- Este documento describe **qué** se enseña; el código, las pruebas, los ejercicios y las guías se escriben de B1 en
+  adelante, fase por fase.
 
 **Salto rápido:** [Principios](#principios) · [Leyenda](#leyenda) · [Arquitectura](#arquitectura) ·
 [Mapa general](#mapa-general) ·
-[tutorials](#tutorials-tutoriales-de-herramientas-del-jdk) ·
-[01-unit-testing](#01-unit-testing-pruebas-unitarias-desde-el-día-uno) ·
-[02-language](#02-language-lenguaje-de-8-a-25) · [03-concurrency](#03-concurrency-concurrencia) ·
-[04-jvm-internals](#04-jvm-internals-la-jvm-por-dentro) ·
-[05-metaprogramming](#05-metaprogramming-metaprogramación) ·
-[06-packaging](#06-packaging-empaquetado-el-jar-por-dentro) · [07-modules](#07-modules-módulos-jpms) ·
-[08-jdk-apis](#08-jdk-apis-paqueterías-especiales-del-jdk) ·
-[09-sockets](#09-sockets-sockets-cliente-servidor-frente-a-io-asíncrono) ·
-[10-gui](#10-gui-gui-de-escritorio) · [11-web](#11-web-web-desde-las-tripas) ·
-[12-data](#12-data-persistencia) · [13-logging](#13-logging-logging) ·
-[14-libraries](#14-libraries-apache-y-librerías-casi-core) ·
-[15-design](#15-design-diseño-solid-patrones-y-arquitectura-en-core-java) ·
-[16-testing](#16-testing-testing-a-fondo) · [17-quality](#17-quality-calidad-de-código) ·
-[18-maven](#18-maven-maven) · [19-gradle](#19-gradle-gradle) · [20-ant](#20-ant-apache-ant) ·
-[21-docs](#21-docs-documentación) · [22-cli-labs](#22-cli-labs-labs-de-cli) ·
-[23-legacy-jdks](#23-legacy-jdks-versiones-y-migraciones) · [24-ci](#24-ci-integración-continua) ·
-[25-interview](#25-interview-remate-de-entrevista) ·
-[26-java25](#26-java25-radar-de-java-22-a-25) · 
-[Tracks](#tracks-transversales) · [Preguntas tipo](#preguntas-tipo-entrevista) · [Saiyajin](#miniproyectos-saiyajin) ·
-[Matrices](#matrices-de-referencia) · [Decisiones](#decisiones-pendientes)
+[`tutorials`](#tutorials) · [`01-unit-testing`](#01-unit-testing) · [`02-language`](#02-language) ·
+[`03-concurrency`](#03-concurrency) · [`04-jvm-internals`](#04-jvm-internals) ·
+[`05-metaprogramming`](#05-metaprogramming) · [`06-packaging`](#06-packaging) · [`07-modules`](#07-modules) ·
+[`08-jdk-apis`](#08-jdk-apis) · [`09-sockets`](#09-sockets) · [`10-gui`](#10-gui) · [`11-web`](#11-web) ·
+[`12-data`](#12-data) · [`13-logging`](#13-logging) · [`14-libraries`](#14-libraries) · [`15-design`](#15-design) ·
+[`16-testing`](#16-testing) · [`17-quality`](#17-quality) · [`18-maven`](#18-maven) · [`19-gradle`](#19-gradle) ·
+[`20-ant`](#20-ant) · [`21-docs`](#21-docs) · [`22-cli-labs`](#22-cli-labs) · [`23-legacy-jdks`](#23-legacy-jdks) ·
+[`24-ci`](#24-ci) · [`25-interview`](#25-interview) · [`26-java25`](#26-java25) ·
+[Tracks](#tracks-transversales) · [Preguntas tipo](#preguntas-tipo-entrevista) · [Trazabilidad](#trazabilidad) ·
+[🐉 Jefe final](#-jefe-final) · [Matrices](#matrices-de-referencia)
 
 ---
 
@@ -67,6 +69,8 @@ soluciones** y un miniproyecto ⚡ Saiyajin para cerrar cada lección.
 | `[dep N]` / `[rm N]` | Deprecado o removido en la versión N |
 | **L** / **E** / **Lab** | En la lección (demo + prueba) / solo en ejercicios / en un laboratorio con scripts |
 | Nivel 0–5 | Nivel de build del proyecto de la sección (ver [Arquitectura](#arquitectura)) |
+| **B0–B12** | Fase del plan en que se escribe la lección ([`CHECKLIST.md`](../CHECKLIST.md#fase-b)) |
+| ⚠️ | Por verificar o decidir al escribir la lección |
 
 ## Arquitectura
 
@@ -89,10 +93,11 @@ Nada de un gran armazón común: una lección de tipos o de POO se corre con pla
 
 ```
 java-champion-review/
-├── README.md, Temario.md, EffectiveJava.md, CLAUDE.md
+├── README.md, CHECKLIST.md, CLAUDE.md
+├── docs/                    Temario, Decisions, Versions, Rutas, LegacyJdks, EffectiveJava y lessons/ (guías de estudio)
 ├── pom.xml                  agregador SIN herencia: solo <modules>, para importar todo en el IDE y construir todo
-├── mvnw, .mvn/              un solo Maven Wrapper: ./mvnw -f 02-language/pom.xml verify
-├── tutorials/               nivel 0: jshell.md, cli-build.md, decompile.md, cli-diagnostics.md, cli-debug.md, cli-misc.md
+├── mvnw, .mvn/              Maven Wrapper de la raíz (06-packaging y 09-sockets traen el suyo): ./mvnw -f 02-language/pom.xml verify
+├── tutorials/               nivel 0: 01-jshell/ … 06-climisc/, cada uno con README.md, Exercises.md y check.sh
 ├── 01-unit-testing/         JUnit 6 + AssertJ básicos
 ├── 02-language/             basics … serialization (12 lecciones)
 ├── 03-concurrency/          jmm … resilience
@@ -140,105 +145,64 @@ java-champion-review/
 
 ## Mapa general
 
-| # | Lección | Sección | Pregunta que responde |
-|---|---|---|---|
-| 1 | `jshell` | `tutorials` | ¿Cómo pruebo Java al vuelo sin proyecto ni IDE? |
-| 2 | `clibuild` | `tutorials` | ¿Cómo compilo, empaqueto y distribuyo sin IDE? |
-| 3 | `decompile` | `tutorials` | ¿Qué generó javac realmente y cómo leo un `.class`? |
-| 4 | `clidiagnostics` | `tutorials` | ¿Cómo miro una JVM viva? |
-| 5 | `clidebug` | `tutorials` | ¿Cómo depuro a pelo y respondo a un incidente? |
-| 6 | `climisc` | `tutorials` | ¿Qué más trae el `bin/` del JDK? |
-| 7 | `unittesting` | `01-unit-testing` | ¿Cómo demuestro con pruebas lo que hace mi código desde el primer día? |
-| 8 | `basics` | `02-language` | ¿Qué pasa de verdad con primitivos, boxing y números? |
-| 9 | `strings` | `02-language` | ¿Por qué `String` es como es, dónde vive y cómo uso regex? |
-| 10 | `oop` | `02-language` | ¿En qué orden se inicializa todo y cómo se modela bien? |
-| 11 | `immutability` | `02-language` | ¿Qué es inmutable de verdad? |
-| 12 | `patterns` | `02-language` | ¿Qué cambió en `switch` e `instanceof` de 14 a 25? |
-| 13 | `generics` | `02-language` | ¿Qué borra el erasure y qué sobrevive? |
-| 14 | `exceptions` | `02-language` | ¿Cómo se manejan los errores sin perder información? |
-| 15 | `collections` | `02-language` | ¿Cómo está hecho `HashMap` por dentro? |
-| 16 | `functional` | `02-language` | ¿Qué es una lambda en bytecode y cómo fluye un Stream? |
-| 17 | `datetime` | `02-language` | ¿`java.time` bien usado y por qué `Date` no? |
-| 18 | `io` | `02-language` | ¿`java.io`, NIO y NIO.2: cuál, cuándo y por qué? |
-| 19 | `serialization` | `02-language` | ¿Por qué la serialización nativa es peligrosa? |
-| 20 | `jmm` | `03-concurrency` | ¿Qué garantiza el Java Memory Model? |
-| 21 | `locks` | `03-concurrency` | ¿Qué primitiva de sincronización uso? |
-| 22 | `concurrentcollections` | `03-concurrency` | ¿Qué colecciones son seguras entre hilos y qué sigue sin ser atómico? |
-| 23 | `executors` | `03-concurrency` | ¿Cómo funcionan los pools y `CompletableFuture`? |
-| 24 | `loom` | `03-concurrency` | ¿Qué cambian los hilos virtuales? |
-| 25 | `concurrencyproblems` | `03-concurrency` | ¿Cómo resuelvo los problemas clásicos y cómo pruebo una carrera? |
-| 26 | `resilience` | `03-concurrency` | ¿Cómo evito que un servicio lento me tumbe? |
-| 27 | `classloading` | `04-jvm-internals` | ¿Cómo llega una clase a la JVM? |
-| 28 | `bytecode` | `04-jvm-internals` | ¿Qué compila javac exactamente? |
-| 29 | `memory` | `04-jvm-internals` | ¿Dónde vive cada cosa y cuánto pesa un objeto? |
-| 30 | `gc` | `04-jvm-internals` | ¿Qué GC elijo, en qué versión y cómo lo leo? |
-| 31 | `jit` | `04-jvm-internals` | ¿Qué optimiza la JVM mientras corre? |
-| 32 | `reflection` | `05-metaprogramming` | ¿Qué puedo inspeccionar y cambiar en runtime? |
-| 33 | `annotations` | `05-metaprogramming` | ¿Cómo se definen y leen anotaciones? |
-| 34 | `annotationprocessing` | `05-metaprogramming` | ¿Cómo genero código en tiempo de compilación? |
-| 35 | `mapping` | `05-metaprogramming` | ¿Qué generan Lombok y MapStruct y qué alternativa elijo? |
-| 36 | `codegen` | `05-metaprogramming` | ¿Qué otras formas hay de generar código? |
-| 37 | `agents` | `05-metaprogramming` | ¿Cómo modifico clases que ya están cargadas? |
-| 38 | `jar` | `06-packaging` | ¿Qué hay dentro de un JAR y cómo lo lee la JVM? |
-| 39 | `modules` | `07-modules` | ¿Qué resolvió JPMS y qué rompió? |
-| 40 | `imaging` | `08-jdk-apis` | ¿Cómo proceso imágenes con el JDK puro? |
-| 41 | `sound` | `08-jdk-apis` | ¿Cómo genero y reproduzco audio y MIDI? |
-| 42 | `networking` | `08-jdk-apis` | ¿Sockets, NIO y `HttpClient` por dentro? |
-| 43 | `security` | `08-jdk-apis` | ¿Cómo cifro y firmo con JCA/JCE? |
-| 44 | `xmltext` | `08-jdk-apis` | ¿XML seguro e internacionalización correcta? |
-| 45 | `platform` | `08-jdk-apis` | ¿Qué otros módulos del JDK existen y sirven? |
-| 46 | `sockets` | `09-sockets` | ¿Hilo por conexión, NIO, AIO o hilos virtuales? |
-| 47 | `awt` | `10-gui` | ¿Cómo pinta y despacha eventos el toolkit nativo? |
-| 48 | `swing` | `10-gui` | ¿Cómo está armado Swing y por qué un solo hilo? |
-| 49 | `javafx` | `10-gui` | ¿Qué cambió con JavaFX y cómo se usa hoy fuera del JDK? |
-| 50 | `httpraw` | `11-web` | ¿Qué es HTTP visto desde un socket? |
-| 51 | `servlets` | `11-web` | ¿Cómo funciona un contenedor de servlets? |
-| 52 | `persistence` | `12-data` | ¿Qué hacen JDBC, JPA y `@Transactional` por debajo? |
-| 53 | `dataaccess` | `12-data` | ¿Qué hay más allá de JPA y cuándo conviene cada opción? |
-| 54 | `logging` | `13-logging` | ¿Cómo funciona el logging en Java y por qué hay tantas librerías? |
-| 55 | `apache` | `14-libraries` | ¿Qué librerías casi core debo dominar? |
-| 56 | `solid` | `15-design` | ¿Cómo aplico SOLID y detecto cuándo se viola? |
-| 57 | `gof` | `15-design` | ¿Qué patrón uso, cómo se ve en Java moderno y dónde está en el JDK? |
-| 58 | `peaa` | `15-design` | ¿Qué hace un ORM por debajo (patrones de Fowler)? |
-| 59 | `architecture` | `15-design` | ¿Cómo organizo un sistema en capas, hexagonal o DDD sin framework? |
-| 60 | `junit` | `16-testing` | ¿Qué cambió de JUnit 3 a JUnit 6 y cómo se extiende? |
-| 61 | `mockito` | `16-testing` | ¿Cómo funcionan los mocks y qué cambió en cada Mockito? |
-| 62 | `testingtools` | `16-testing` | ¿Qué más necesito para probar de verdad? |
-| 63 | `pitest` | `16-testing` | ¿Mis pruebas detectan defectos o solo ejecutan código? |
-| 64 | `coverage` | `17-quality` | ¿Qué mide la cobertura y cómo la obtiene JaCoCo? |
-| 65 | `codequality` | `17-quality` | ¿Qué detecta cada herramienta de análisis estático y cómo se extiende? |
-| 66 | `maven` | `18-maven` | ¿Cómo resuelve Maven dependencias, fases y módulos? |
-| 67 | `mavenadvanced` | `18-maven` | ¿Cómo extiendo Maven con plugins y extensiones? |
-| 68 | `gradle` | `19-gradle` | ¿Cómo funciona Gradle y en qué se diferencia de Maven? |
-| 69 | `gradleadvanced` | `19-gradle` | ¿Cómo extiendo Gradle con tareas, plugins y caché? |
-| 70 | `ant` | `20-ant` | ¿Cómo era el build antes de Maven y cómo se migra? |
-| 71 | `javadoc` | `21-docs` | ¿Cómo documento una API y personalizo el HTML que genera Javadoc? |
-| 72 | `versions` | `23-legacy-jdks` | ¿Qué cambió de 6 a 25 y cómo se migra? |
-| 73 | `jenkins` | `24-ci` | ¿Cómo armo un pipeline de CI reproducible para un repo Java? |
-| 74 | `livecoding` | `25-interview` | ¿Cómo resuelvo y pruebo código en vivo en 35 minutos? |
-| 75 | `language25` | `26-java25` | ¿Qué cambió en el lenguaje después de 21? |
-| 76 | `apis25` | `26-java25` | ¿Qué APIs nuevas trajeron 22 a 25 y qué reemplazan? |
-| 77 | `concurrency25` | `26-java25` | ¿Cómo cambian scoped values y structured concurrency el código concurrente? |
-| 78 | `jvm25` | `26-java25` | ¿Qué cambió dentro de la JVM de 21 a 25 y cómo se mide? |
-| 79 | `ffm` | `26-java25` | ¿Cómo salgo del heap y llamo código nativo? |
+La numeración global (1 a 79) es la de cada entrada (**Lección:** N de 79) y la de [`CHECKLIST.md`](../CHECKLIST.md#lecciones); la fase dice cuándo se escribe ([plan](../CHECKLIST.md#fase-b)). La pregunta que responde cada lección está en su entrada y el resumen por lección, en la [trazabilidad](#trazabilidad).
+
+| Sección | Tema | Build | Lecciones | Fase |
+|---|---|---|---|---|
+| [`tutorials`](#tutorials) | Tutoriales de herramientas del JDK | nivel 0 | `jshell`, `clibuild`, `decompile`, `clidiagnostics`, `clidebug`, `climisc` | B1 y B5 |
+| [`01-unit-testing`](#01-unit-testing) | Pruebas unitarias desde el día uno | nivel 1 | `unittesting` | B2 |
+| [`02-language`](#02-language) | Lenguaje de 8 a 25 | nivel 1 | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | B2 y B3 |
+| [`03-concurrency`](#03-concurrency) | Concurrencia | nivel 1 | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | B4 |
+| [`04-jvm-internals`](#04-jvm-internals) | La JVM por dentro | nivel 2 | `classloading`, `bytecode`, `memory`, `gc`, `jit` | B5 |
+| [`05-metaprogramming`](#05-metaprogramming) | Metaprogramación | nivel multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | B6 |
+| [`06-packaging`](#06-packaging) | Empaquetado: el JAR por dentro | nivel 3 | `jar` | B6 |
+| [`07-modules`](#07-modules) | Módulos (JPMS) | nivel 3 + multi-módulo | `modules` | B6 |
+| [`08-jdk-apis`](#08-jdk-apis) | Paqueterías especiales del JDK | nivel 2 | `imaging`, `sound`, `networking`, `security`, `xmltext`, `platform` | B7 |
+| [`09-sockets`](#09-sockets) | Sockets: cliente-servidor frente a I/O asíncrono | nivel 3 + multi-módulo | `sockets` | B7 |
+| [`10-gui`](#10-gui) | GUI de escritorio | nivel 2 | `awt`, `swing`, `javafx` | B7 |
+| [`11-web`](#11-web) | Web desde las tripas | nivel 2 | `httpraw`, `servlets` | B8 |
+| [`12-data`](#12-data) | Persistencia | nivel 2 | `persistence`, `dataaccess` | B8 |
+| [`13-logging`](#13-logging) | Logging | nivel multi-módulo | `logging` | B8 |
+| [`14-libraries`](#14-libraries) | Apache y librerías casi core | nivel 2 | `apache` | B8 |
+| [`15-design`](#15-design) | Diseño: SOLID, patrones y arquitectura en core Java | nivel 1 | `solid`, `gof`, `peaa`, `architecture` | B9 |
+| [`16-testing`](#16-testing) | Testing a fondo | nivel multi-módulo | `junit`, `mockito`, `testingtools`, `pitest` | B9 |
+| [`17-quality`](#17-quality) | Calidad de código | nivel 4 | `coverage`, `codequality` | B9 |
+| [`18-maven`](#18-maven) | Maven | nivel 4 | `maven`, `mavenadvanced` | B10 |
+| [`19-gradle`](#19-gradle) | Gradle | nivel 4 | `gradle`, `gradleadvanced` | B10 |
+| [`20-ant`](#20-ant) | Apache Ant | nivel 4 | `ant` | B10 |
+| [`21-docs`](#21-docs) | Documentación | nivel 4 | `javadoc` | B10 |
+| [`22-cli-labs`](#22-cli-labs) | Labs de CLI | nivel 5 | — (apps víctima y scripts) | B5 |
+| [`23-legacy-jdks`](#23-legacy-jdks) | Versiones y migraciones | nivel 5 | `versions` | B11 |
+| [`24-ci`](#24-ci) | Integración continua | nivel 5 | `jenkins` | B11 |
+| [`25-interview`](#25-interview) | Remate de entrevista | nivel 1 | `livecoding` | B11 |
+| [`26-java25`](#26-java25) | Radar de Java 22 a 25 | radar 25 (multi-módulo con `release 25` y `--enable-preview`) | `language25`, `apis25`, `concurrency25`, `jvm25`, `ffm` | B12 |
+
+**Total:** 79 entradas en 27 secciones: 6 tutoriales en `tutorials` y 73 lecciones en las 26 secciones numeradas (`22-cli-labs` no tiene lecciones propias: es material de los tutoriales y del lab de `gc`).
 
 ---
 
-## tutorials: Tutoriales de herramientas del JDK
+## tutorials
 
-**Build:** nivel 0.
+Tutoriales de herramientas del JDK. **Build:** nivel 0 · **Fase:** B1 y B5 · 6 tutoriales.
 
-Carpeta `tutorials/` en la raíz con tutoriales `.md` de lo que se aprende en la terminal. No es un proyecto: cada
-tutorial dice cuándo leerlo y usa los proyectos del curso como material. Las katas de CLI y las apps víctima
-están en `22-cli-labs/`. Archivos: `jshell.md`, `cli-build.md`, `decompile.md`, `cli-diagnostics.md`,
-`cli-debug.md`, `cli-misc.md`.
+Carpeta `tutorials/` en la raíz con lo que se aprende en la terminal. No es un proyecto Maven: cada tutorial es una
+carpeta numerada en orden de lectura (`01-jshell/` … `06-climisc/`) con su `README.md` (el recorrido), un
+`Exercises.md` y un `check.sh` que vuelve a correr los comandos del texto y compara sus salidas. Usan los proyectos
+del curso como material; las katas de CLI y las apps víctima están en `22-cli-labs/`. Índice y convenciones en
+[`tutorials/README.md`](../tutorials/README.md). Los tutoriales no tienen guía en `docs/lessons/`: su `README.md` ya
+es el recorrido.
 
-Momento recomendado: `jshell` y `cli-build` al empezar; `decompile` junto con `02-language`; `cli-diagnostics`,
-`cli-debug` y `cli-misc` después de `03-concurrency` y `04-jvm-internals`.
+Momento recomendado: `01-jshell` y `02-clibuild` al empezar; `03-decompile` junto con `02-language`;
+`04-clidiagnostics`, `05-clidebug` y `06-climisc` después de `03-concurrency` y `04-jvm-internals` (por eso nacen en
+B5, con las apps víctima de `22-cli-labs`).
 
-### 1. `jshell`: REPL, scripts y Java sin build
+### T · `jshell` — REPL, scripts y Java sin build
 
-Tutorial `tutorials/jshell.md`. Se lee al empezar: da un REPL gratis sobre todo el curso.
+**Pregunta:** ¿Cómo pruebo Java al vuelo sin proyecto ni IDE?
+**Lección:** 1 de 79 · **Sección:** `tutorials` · **Fase:** B1 · **Estado:** pendiente · **Tutorial:** `tutorials/01-jshell/`
+**⚡:** REPL propio con la API de JShell que carga las clases de una sección y trae comandos del curso (`/lesson strings`)
+
+Se lee al empezar: da un REPL gratis sobre todo el curso.
 
 - `jshell` [9]: snippets, expresiones sin `;`, variables temporales (`$1`), declaraciones que se reemplazan,
   *forward references*.
@@ -256,7 +220,11 @@ Tutorial `tutorials/jshell.md`. Se lee al empezar: da un REPL gratis sobre todo 
 
 🎤 ¿Cuándo usas jshell en el trabajo diario? ¿Cómo pruebas rápido una regex o un formato de fecha?
 
-### 2. `clibuild`: compilar, empaquetar y distribuir
+### T · `clibuild` — Compilar, empaquetar y distribuir
+
+**Pregunta:** ¿Cómo compilo, empaqueto y distribuyo sin IDE?
+**Lección:** 2 de 79 · **Sección:** `tutorials` · **Fase:** B1 · **Estado:** pendiente · **Tutorial:** `tutorials/02-clibuild/`
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 | Herramienta | Qué se practica |
 |---|---|
@@ -271,9 +239,13 @@ Tutorial `tutorials/jshell.md`. Se lee al empezar: da un REPL gratis sobre todo 
 | `jmod`, `jdeprscan` | Módulos JMOD, uso de APIs deprecadas |
 | `javac` + `jar` a pelo | Compilar y empaquetar un multi-módulo sin Maven, para saber qué hace Maven por ti |
 
-### 3. `decompile`: javap, decompiladores y lectura de bytecode
+### T · `decompile` — `javap`, decompiladores y lectura de bytecode
 
-Tutorial `tutorials/decompile.md`. Se usa desde `02-language` (boxing, concatenación, lambdas) y es la base de
+**Pregunta:** ¿Qué generó javac realmente y cómo leo un `.class`?
+**Lección:** 3 de 79 · **Sección:** `tutorials` · **Fase:** B1 · **Estado:** pendiente · **Tutorial:** `tutorials/03-decompile/`
+**⚡:** Catálogo "qué genera javac": 20 construcciones con su bytecode y su decompilación en tres decompiladores, verificado con pruebas
+
+Se usa desde `02-language` (boxing, concatenación, lambdas) y es la base de
 `bytecode`.
 
 - **`javap`**: `-c` (instrucciones), `-v` (constant pool, atributos, flags), `-p` (privados), `-s` (descriptores),
@@ -291,7 +263,11 @@ Tutorial `tutorials/decompile.md`. Se usa desde `02-language` (boxing, concatena
 
 🎤 ¿Qué genera javac para un `switch` sobre `String`? ¿Cómo verificas qué hace realmente tu código compilado?
 
-### 4. `clidiagnostics`: mirar una JVM viva
+### T · `clidiagnostics` — Mirar una JVM viva
+
+**Pregunta:** ¿Cómo miro una JVM viva?
+**Lección:** 4 de 79 · **Sección:** `tutorials` · **Fase:** B5 · **Estado:** pendiente · **Tutorial:** `tutorials/04-clidiagnostics/`
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 | Herramienta | Qué se practica |
 |---|---|
@@ -309,7 +285,11 @@ Tutorial `tutorials/decompile.md`. Se usa desde `02-language` (boxing, concatena
 - Requisitos del attach: mismo usuario, mismo `/tmp`, sin `-XX:+DisableAttachMechanism`.
 - Tabla de "cómo se toma cada cosa" en 6, 8, 11, 17 y 21 (`jhat`, `jmap -permstat`, JFR comercial en 8).
 
-### 5. `clidebug`: depurar a pelo y responder a incidentes
+### T · `clidebug` — Depurar a pelo y responder a incidentes
+
+**Pregunta:** ¿Cómo depuro a pelo y respondo a un incidente?
+**Lección:** 5 de 79 · **Sección:** `tutorials` · **Fase:** B5 · **Estado:** pendiente · **Tutorial:** `tutorials/05-clidebug/`
+**⚡:** **Forense JVM**: una víctima en "producción" y solo puedes usar la CLI del JDK
 
 - **`jdb`**: breakpoints, `step`, `locals`, `watch`, `catch`, hilos; sin IDE.
 - JDWP (`-agentlib:jdwp`, `address=*:5005` desde 9), debug remoto, adjuntarse a un contenedor.
@@ -336,7 +316,11 @@ verificación."
 🎤 "Muy lento, parece colgado, CPU baja: thread dump frente a heap dump; ¿cómo distingues deadlock,
 contención, inanición y memoria?" Repregunta: "¿Thread dump en un contenedor sin JDK?"
 
-### 6. `climisc`: el resto del `bin/`
+### T · `climisc` — El resto del `bin/`
+
+**Pregunta:** ¿Qué más trae el `bin/` del JDK?
+**Lección:** 6 de 79 · **Sección:** `tutorials` · **Fase:** B5 · **Estado:** pendiente · **Tutorial:** `tutorials/06-climisc/`
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - `keytool` y `jarsigner`, `jwebserver` [18], `serialver`, `rmiregistry`.
 - Cementerio: `jjs` (Nashorn) [rm 15], `javah` [rm 10], `native2ascii` [rm 9], `jaotc` [rm 17], `appletviewer` [rm 11].
@@ -344,13 +328,15 @@ contención, inanición y memoria?" Repregunta: "¿Thread dump en un contenedor 
 
 ---
 
----
+## 01-unit-testing
 
-## 01-unit-testing: Pruebas unitarias desde el día uno
+Pruebas unitarias desde el día uno. **Build:** nivel 1 · **Fase:** B2 · 1 lección.
 
-**Build:** nivel 1.
+### 01 · `unittesting` — Pruebas unitarias desde el primer día
 
-### 7. `unittesting`: pruebas unitarias desde el primer día
+**Pregunta:** ¿Cómo demuestro con pruebas lo que hace mi código desde el primer día?
+**Lección:** 7 de 79 · **Sección:** `01-unit-testing` · **Fase:** B2 · **Estado:** pendiente
+**⚡:** Conversor entre números romanos y arábigos hecho con TDD estricto, con un commit por cada paso rojo → verde → refactor
 
 Va antes que todo el lenguaje a propósito: desde aquí, cada caso de una lección se demuestra con una prueba y no
 dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mockito, PIT) queda en
@@ -373,11 +359,15 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
 
 ---
 
-## 02-language: Lenguaje de 8 a 25
+## 02-language
 
-**Build:** nivel 1.
+Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 
-### 8. `basics`: primitivos, boxing y números
+### 02 · `basics` — Primitivos, boxing y números
+
+**Pregunta:** ¿Qué pasa de verdad con primitivos, boxing y números?
+**Lección:** 8 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**⚡:** Calculadora de precisión arbitraria con parser de expresiones y `BigDecimal`
 
 - Primitivos, rangos, literales (`1_000`, `0b`, `0x`), widening y narrowing, promoción numérica en expresiones.
 - Overflow silencioso y `Math.addExact`/`multiplyExact` [8]; `Math.abs(Integer.MIN_VALUE)`; `(long) x * y`
@@ -399,7 +389,11 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
 🎤 ¿Qué imprime `Object o = true ? 1 : "a";` y `Integer x = null; int y = cond ? x : 0;`?
 🎤 Revisión de código con dinero en `double`: qué falla y cómo se arregla.
 
-### 9. `strings`: inmutabilidad, pool, intern y regex
+### 02 · `strings` — Inmutabilidad, pool, intern y regex
+
+**Pregunta:** ¿Por qué `String` es como es, dónde vive y cómo uso regex?
+**Lección:** 9 de 79 · **Sección:** `02-language` · **Fase:** B2 · **Estado:** pendiente
+**⚡:** Pool de interning propio con `WeakReference`, comparado contra `String.intern` con JMH
 
 - Por qué `String` es inmutable: seguridad, hash cacheado, uso como llave.
 - **String pool**: literales, `intern()`, su paso de PermGen al heap [7], `-XX:StringTableSize`, `jcmd VM.stringtable`.
@@ -417,7 +411,11 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
   `chars` con emojis.
 - 🎤 String Templates: preview en 21 y 22, **retirados en 23**.
 
-### 10. `oop`: clases, herencia e inicialización
+### 02 · `oop` — Clases, herencia e inicialización
+
+**Pregunta:** ¿En qué orden se inicializa todo y cómo se modela bien?
+**Lección:** 10 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**⚡:** Evaluador de expresiones con records + sealed + switch, sin Visitor
 
 - **Orden de inicialización**: bloques `static`, campos, bloques de instancia, constructores, y llamar un método
   sobrescrito desde el constructor (el campo todavía vale `null`).
@@ -436,7 +434,11 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
   constructor que valida.
 - Herencia frente a composición; `final` y por qué Hibernate y Mockito lo odian.
 
-### 11. `immutability`: tipos inmutables
+### 02 · `immutability` — Tipos inmutables
+
+**Pregunta:** ¿Qué es inmutable de verdad?
+**Lección:** 11 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - `final` no es inmutable: referencias mutables, copias defensivas, fuga de `this` en el constructor.
 - `Collections.unmodifiableList` (vista) frente a `List.of` [9] y `List.copyOf` [10] (copia, sin `null`).
@@ -445,7 +447,11 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
 - Inmutabilidad y concurrencia: la semántica de campos `final` en el JMM (se profundiza en `jmm`).
 - Radar: Valhalla (value classes) [en desarrollo; posterior a 25].
 
-### 12. `patterns`: pattern matching y la sintaxis moderna
+### 02 · `patterns` — Pattern matching y la sintaxis moderna
+
+**Pregunta:** ¿Qué cambió en `switch` e `instanceof` de 14 a 25?
+**Lección:** 12 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**⚡:** Evaluador de expresiones con records + sealed + switch, sin Visitor
 
 - Switch expressions y `yield` [14].
 - `instanceof` con patrón [16].
@@ -454,7 +460,11 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
   `import module` [25] se practican en `language25` (`26-java25`).
 - Data-oriented programming: records + sealed + switch como alternativa al Visitor.
 
-### 13. `generics`
+### 02 · `generics` — Erasure, comodines y PECS
+
+**Pregunta:** ¿Qué borra el erasure y qué sobrevive?
+**Lección:** 13 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - Erasure: qué se borra, qué queda en la firma (`Signature` en el `.class`), bridge methods con `javap`.
 - Invarianza, comodines, PECS, captura de comodines.
@@ -463,7 +473,11 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
 - Cotas recursivas (`<T extends Comparable<? super T>>`, `Enum<E extends Enum<E>>`).
 - Inferencia: diamante [7], diamante con anónimas [9], `var` [10], `var` en lambdas [11].
 
-### 14. `exceptions`
+### 02 · `exceptions` — Checked, try-with-resources y causas
+
+**Pregunta:** ¿Cómo se manejan los errores sin perder información?
+**Lección:** 14 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - Checked frente a unchecked, y el debate.
 - Try-with-resources [7], con variables efectivamente finales [9], `suppressed`, orden de cierre.
@@ -473,7 +487,11 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
 - Helpful NullPointerExceptions [14].
 - Diseño: jerarquías de dominio, `cause`, traducción entre capas.
 
-### 15. `collections`
+### 02 · `collections` — Colecciones por dentro
+
+**Pregunta:** ¿Cómo está hecho `HashMap` por dentro?
+**Lección:** 15 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**⚡:** `HashMap` propio con treeify, comparado con el del JDK
 
 - `HashMap` por dentro: tabla, hash perturbado, resize, **treeify** a partir de 8 elementos [8], ataques de colisión;
   `HashMap` compartido entre hilos se corrompe (y en 7 podía entrar en un ciclo infinito al hacer resize).
@@ -491,7 +509,11 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
   `Comparator.<int[]>comparingInt`, `Arrays.mismatch` y `compare` [9].
 - Las colecciones concurrentes van en la lección `concurrentcollections`.
 
-### 16. `functional`: lambdas y Streams
+### 02 · `functional` — Lambdas y Streams
+
+**Pregunta:** ¿Qué es una lambda en bytecode y cómo fluye un Stream?
+**Lección:** 16 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**⚡:** Librería de Gatherers propios (ventanas, dedupe, rate limit)
 
 - Interfaces funcionales del JDK, `@FunctionalInterface`, method references (las cuatro formas).
 - **Lambdas por dentro**: `invokedynamic`, `LambdaMetafactory`, clases ocultas [15], captura y "efectivamente final".
@@ -501,13 +523,21 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
 - `takeWhile`/`dropWhile`/`iterate` con predicado [9], `teeing` [12], `toList` y `mapMulti` [16].
 - ➡️ Radar: **Gatherers** [24] para escribir operaciones intermedias propias, en `apis25` (`26-java25`).
 
-### 17. `datetime`
+### 02 · `datetime` — `java.time` bien usado
+
+**Pregunta:** ¿`java.time` bien usado y por qué `Date` no?
+**Lección:** 17 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - `java.time` [8]: `Instant`, `LocalDate`, `ZonedDateTime`, `OffsetDateTime`, `Duration` frente a `Period`.
 - `Clock` inyectado para pruebas, zonas y horario de verano, `uuuu` frente a `yyyy` con `ResolverStyle.STRICT`.
 - Legado: `Date`, `Calendar`, `SimpleDateFormat` no es thread-safe (demostrado), conversión entre ambos mundos.
 
-### 18. `io`: java.io, NIO y NIO.2
+### 02 · `io` — `java.io`, NIO y NIO.2
+
+**Pregunta:** ¿`java.io`, NIO y NIO.2: cuál, cuándo y por qué?
+**Lección:** 18 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - Streams de bytes y de caracteres, decoradores, `BufferedReader`, codificaciones.
 - NIO: `ByteBuffer` (posición, límite, `flip`), heap frente a directo, `FileChannel`, `transferTo` (zero-copy).
@@ -517,7 +547,11 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
 - `AsynchronousFileChannel`; `InputStream.transferTo` [9], `readAllBytes` [9], `readNBytes` [11].
 - Consola: `System.console()`, `Console` mejorado en 22.
 
-### 19. `serialization`
+### 02 · `serialization` — Serialización nativa y sus riesgos
+
+**Pregunta:** ¿Por qué la serialización nativa es peligrosa?
+**Lección:** 19 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - `Serializable`, `serialVersionUID` (y `serialver`), `transient`, `writeObject`/`readObject`.
 - `readResolve` para singletons, `Externalizable`, serialización de records [16].
@@ -526,13 +560,15 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
 
 ---
 
----
+## 03-concurrency
 
-## 03-concurrency: Concurrencia
+Concurrencia. **Build:** nivel 1 · **Fase:** B4 · 7 lecciones.
 
-**Build:** nivel 1.
+### 03 · `jmm` — Java Memory Model
 
-### 20. `jmm`: Java Memory Model
+**Pregunta:** ¿Qué garantiza el Java Memory Model?
+**Lección:** 20 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**⚡:** Pruebas jcstress que demuestran reordenamientos reales
 
 - Los tres problemas: **atomicidad, visibilidad y ordenación**, y qué resuelve cada uno.
 - Reordenamiento por compilador y CPU, demostrado; reglas de **happens-before**: orden del programa, monitor,
@@ -550,7 +586,11 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
 `volatile` y qué no? ¿Cómo lo arreglas y cómo lo validas?" Repreguntas: "¿Entonces para qué sirve `volatile`?",
 "¿Por qué `LongAdder` es más rápido?"
 
-### 21. `locks`: sincronización
+### 03 · `locks` — Sincronización
+
+**Pregunta:** ¿Qué primitiva de sincronización uso?
+**Lección:** 21 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**⚡:** Pruebas jcstress que demuestran reordenamientos reales
 
 - `synchronized`, monitores, reentrancia; el mark word y los estados del lock; biased locking [dep 15, rm 18].
 - `wait`/`notify` siempre en `while`: despertares espurios y el hilo que se adelanta entre el `notify` y la
@@ -573,7 +613,11 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
 - Estados de hilo (`BLOCKED`, `WAITING`, `TIMED_WAITING`) y la firma de deadlock, contención e inanición en un
   thread dump.
 
-### 22. `concurrentcollections`
+### 03 · `concurrentcollections` — Colecciones concurrentes
+
+**Pregunta:** ¿Qué colecciones son seguras entre hilos y qué sigue sin ser atómico?
+**Lección:** 22 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - `Collections.synchronizedMap`: iterar exige sincronizar a mano; atomicidad de cada operación, no de la
   secuencia.
@@ -590,7 +634,11 @@ dando play y mirando la consola. Lo avanzado (historia de JUnit, extensiones, Mo
 - Objetos compartidos seguros e inseguros: `ObjectMapper` y `DateTimeFormatter` sí, `SimpleDateFormat` no;
   `static final Comparator` inmutable.
 
-### 23. `executors`
+### 03 · `executors` — Pools y `CompletableFuture`
+
+**Pregunta:** ¿Cómo funcionan los pools y `CompletableFuture`?
+**Lección:** 23 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**⚡:** Thread pool propio con work stealing
 
 - `ThreadPoolExecutor` por dentro, **orden real de crecimiento**: hilos hasta core → cola → hilos hasta max →
   rechazo. Con cola sin límite nunca pasa de core (`newFixedThreadPool` y su `LinkedBlockingQueue` infinita).
@@ -622,7 +670,11 @@ no `newFixedThreadPool`?"
 🎤 "¿Por qué parallel streams y no `CompletableFuture` en todos lados? ¿Cómo dimensionaste los
 pools?"
 
-### 24. `loom`: hilos virtuales
+### 03 · `loom` — Hilos virtuales
+
+**Pregunta:** ¿Qué cambian los hilos virtuales?
+**Lección:** 24 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**⚡:** Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga
 
 - Hilos virtuales [21]: carriers (un `ForkJoinPool` propio), montaje y desmontaje, continuations; las pilas
   viven en el heap como `StackChunk`.
@@ -639,7 +691,11 @@ pools?"
 
 🎤 "Hoy usaría hilos virtuales para el fan-out de E/S y un pool fijo para CPU": defenderlo.
 
-### 25. `concurrencyproblems`: problemas clásicos y patrones de concurrencia
+### 03 · `concurrencyproblems` — Problemas clásicos y patrones de concurrencia
+
+**Pregunta:** ¿Cómo resuelvo los problemas clásicos y cómo pruebo una carrera?
+**Lección:** 25 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**⚡:** **Ascensores**: 10 pisos, N cabinas, despachador single-writer, fallas de cabina y prueba de carga que demuestre que ninguna petición se atiende dos veces
 
 Cada problema se resuelve de varias maneras y se mide; todos llevan una prueba que fuerza la carrera.
 
@@ -669,7 +725,11 @@ misma petición? ¿Muchos usuarios? ¿Y si un ascensor falla?"
 🎤 "Si `save()` se llama antes de `publish()`, ¿cómo puede ocurrir un error de base de datos después de
 publicar la orden?"
 
-### 26. `resilience`: resiliencia en Java puro
+### 03 · `resilience` — Resiliencia en Java puro
+
+**Pregunta:** ¿Cómo evito que un servicio lento me tumbe?
+**Lección:** 26 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**⚡:** Mini Resilience4j: timeout, retry con jitter, circuit breaker y bulkhead componibles, con un proveedor lento simulado y métricas
 
 - Timeouts en todo (conexión, lectura, total) y por qué el default infinito es el bug más común.
 - Retry con backoff exponencial y jitter; qué es idempotente y qué no.
@@ -684,15 +744,17 @@ publicar la orden?"
 
 ---
 
----
+## 04-jvm-internals
 
-## 04-jvm-internals: La JVM por dentro
-
-**Build:** nivel 2.
+La JVM por dentro. **Build:** nivel 2 · **Fase:** B5 · 5 lecciones.
 
 El lab de GC y las apps víctima viven en `22-cli-labs/`.
 
-### 27. `classloading`
+### 04 · `classloading` — Carga de clases
+
+**Pregunta:** ¿Cómo llega una clase a la JVM?
+**Lección:** 27 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** pendiente
+**⚡:** Hot reload de plugins con classloaders aislados
 
 - Carga, enlace (verificación, preparación, resolución) e inicialización; cuándo se dispara `<clinit>`.
 - Jerarquía: bootstrap, extension → platform [9], application; delegación al padre y cómo romperla.
@@ -701,7 +763,11 @@ El lab de GC y las apps víctima viven en `22-cli-labs/`.
 - Clases ocultas [15].
 - Arranque rápido: CDS, AppCDS [10], CDS por defecto [12]; la caché AOT de Leyden [24/25] está en `jvm25`.
 
-### 28. `bytecode`
+### 04 · `bytecode` — El bytecode que genera javac
+
+**Pregunta:** ¿Qué compila javac exactamente?
+**Lección:** 28 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** pendiente
+**⚡:** Ofuscador simple con ASM (y su versión con la ClassFile API en `apis25`)
 
 - Formato `.class`: constant pool, descriptores, atributos; leerlo con `javap -v`.
 - Máquina de pila, frames, `StackMapTable`.
@@ -709,7 +775,11 @@ El lab de GC y las apps víctima viven en `22-cli-labs/`.
 - Nestmates [11] y por qué desaparecieron los accesores sintéticos.
 - Generar y transformar clases con **ASM** en 21; la **ClassFile API** [24] que lo reemplaza está en `apis25`.
 
-### 29. `memory`
+### 04 · `memory` — Memoria y tamaño de los objetos
+
+**Pregunta:** ¿Dónde vive cada cosa y cuánto pesa un objeto?
+**Lección:** 29 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** pendiente
+**⚡:** Detector de fugas: analizar un heap dump con la API de `jhsdb` o un parser HPROF propio
 
 - Áreas: heap (jóvenes y viejas), stacks, metaspace (PermGen removido en [8]), code cache (segmentado [9],
   JEP 197), memoria directa y nativa; el flag y el `OutOfMemoryError` de cada una (los siete OOM).
@@ -734,7 +804,11 @@ El lab de GC y las apps víctima viven en `22-cli-labs/`.
 
 🎤 "De 8 a 21, ¿qué cambió en memoria?" (respuesta modelo de nueve pasos).
 
-### 30. `gc`: todos los recolectores en todas las versiones
+### 04 · `gc` — Todos los recolectores en todas las versiones
+
+**Pregunta:** ¿Qué GC elijo, en qué versión y cómo lo leo?
+**Lección:** 30 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** pendiente
+**⚡:** **Olimpiadas GC**: misma carga × cada GC × cinco JDKs, parseo de logs y reporte
 
 - Teoría: generaciones, marcado, barreras, remembered sets, pausas frente a throughput frente a footprint.
 - Serial, Parallel, **CMS** [dep 9, rm 14] (fragmentación, *concurrent mode failure*), **G1** (por defecto desde
@@ -752,7 +826,11 @@ El lab de GC y las apps víctima viven en `22-cli-labs/`.
 - **Lab:** la misma carga en cada GC disponible, en 8, 11, 17, 21 y 25, con reporte de pausas. Ver la
   [matriz de GCs](#matriz-de-recolectores).
 
-### 31. `jit`
+### 04 · `jit` — JIT y optimizaciones en caliente
+
+**Pregunta:** ¿Qué optimiza la JVM mientras corre?
+**Lección:** 31 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - Intérprete, C1, C2, compilación escalonada (tiered) y sus niveles.
 - `-XX:+PrintCompilation`, `-XX:+PrintInlining`, desoptimización, OSR.
@@ -765,16 +843,18 @@ El lab de GC y las apps víctima viven en `22-cli-labs/`.
 
 ---
 
----
+## 05-metaprogramming
 
-## 05-metaprogramming: Metaprogramación
-
-**Build:** nivel multi-módulo.
+Metaprogramación. **Build:** nivel multi-módulo · **Fase:** B6 · 6 lecciones.
 
 Multi-módulo porque el procesador de anotaciones y el agente se compilan antes que quien los usa, y porque
 Lombok y MapStruct quedan aislados en `mapping/` para no contaminar al resto.
 
-### 32. `reflection`
+### 05 · `reflection` — Reflexión en runtime
+
+**Pregunta:** ¿Qué puedo inspeccionar y cambiar en runtime?
+**Lección:** 32 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** pendiente
+**⚡:** Mini contenedor de DI con scopes, detección de ciclos y proxies
 
 - `Class`, `Field`, `Method`, `Constructor`, `Modifier`; obtener `Class` de las cuatro formas.
 - `setAccessible` y el encapsulamiento fuerte: avisos [9], denegado por defecto [16], sin escape [17];
@@ -788,13 +868,21 @@ Lombok y MapStruct quedan aislados en `mapping/` para no contaminar al resto.
   salta el proxy, rollback solo con unchecked salvo `rollbackFor`), JDK Proxy frente a CGLIB, `BeanPostProcessor`
   como decorador, singleton que depende de un prototype.
 
-### 33. `annotations`
+### 05 · `annotations` — Definir y leer anotaciones
+
+**Pregunta:** ¿Cómo se definen y leen anotaciones?
+**Lección:** 33 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** pendiente
+**⚡:** Mini contenedor de DI con scopes, detección de ciclos y proxies
 
 - Declaración, elementos, valores por defecto, `@Retention`, `@Target`, `@Inherited`, `@Documented`.
 - `@Repeatable` [8], type annotations [8] (`@NonNull List<@NonNull String>`).
 - Lectura en runtime y cómo frameworks como JUnit, Spring y Jakarta Validation las usan.
 
-### 34. `annotationprocessing`
+### 05 · `annotationprocessing` — Procesadores de anotaciones
+
+**Pregunta:** ¿Cómo genero código en tiempo de compilación?
+**Lección:** 34 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** pendiente
+**⚡:** Generador de builders y mappers con errores de compilación propios
 
 - `AbstractProcessor`, `@SupportedAnnotationTypes`, registro con `META-INF/services` o `-processor`.
 - Modelo de elementos y tipos (`javax.lang.model`), `Messager` para errores de compilación propios.
@@ -802,7 +890,11 @@ Lombok y MapStruct quedan aislados en `mapping/` para no contaminar al resto.
 - Procesamiento incremental en Gradle; depurar un procesador.
 - Cómo funcionan AutoValue, MapStruct, Dagger e Immutables; por qué Lombok es otra cosa (modifica el AST de javac).
 
-### 35. `mapping`: Lombok, MapStruct y librerías de mapeo
+### 05 · `mapping` — Lombok, MapStruct y librerías de mapeo
+
+**Pregunta:** ¿Qué generan Lombok y MapStruct y qué alternativa elijo?
+**Lección:** 35 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** pendiente
+**⚡:** Mapper propio en tres sabores (reflexión, `MethodHandle`, generado al compilar) medido con JMH contra MapStruct y ModelMapper
 
 Encaja aquí porque casi todas son procesadores de anotaciones o reflexión: se usan y luego se abren para ver cómo
 funcionan.
@@ -828,7 +920,11 @@ funcionan.
   compatibilidad con JPMS y con versiones nuevas del JDK.
 - DTO, entidad y objeto de dominio: dónde mapear en una arquitectura hexagonal (enlaza con `architecture`).
 
-### 36. `codegen`: generadores de código
+### 05 · `codegen` — Generadores de código
+
+**Pregunta:** ¿Qué otras formas hay de generar código?
+**Lección:** 36 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - JavaPoet (Palantir) para emitir Java legible.
 - ClassFile API y ByteBuddy para emitir bytecode.
@@ -837,7 +933,11 @@ funcionan.
 - Plantillas con FreeMarker y Velocity (Apache).
 - Generación desde esquemas: OpenAPI Generator, XSD con xjc (JAXB fuera del JDK desde [11]).
 
-### 37. `agents`
+### 05 · `agents` — Agentes e instrumentación
+
+**Pregunta:** ¿Cómo modifico clases que ya están cargadas?
+**Lección:** 37 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** pendiente
+**⚡:** Profiler-agente con ASM que inyecta medición de tiempos y escribe un flame graph
 
 - `premain` y `agentmain`, `MANIFEST.MF`, `-javaagent`.
 - `Instrumentation`: transformar, retransformar, redefinir; `getObjectSize`.
@@ -846,15 +946,17 @@ funcionan.
 
 ---
 
----
+## 06-packaging
 
-## 06-packaging: Empaquetado: el JAR por dentro
-
-**Build:** nivel 3.
+Empaquetado: el JAR por dentro. **Build:** nivel 3 · **Fase:** B6 · 1 lección.
 
 Proyecto con todos los plugins de empaquetado y su propio `mvnw`, porque produce artefactos para entregar.
 
-### 38. `jar`: anatomía de un JAR
+### 06 · `jar` — Anatomía de un JAR
+
+**Pregunta:** ¿Qué hay dentro de un JAR y cómo lo lee la JVM?
+**Lección:** 38 de 79 · **Sección:** `06-packaging` · **Fase:** B6 · **Estado:** pendiente
+**⚡:** Inspector de JARs: parser del ZIP y del manifiesto, detector de clases duplicadas en el classpath y verificador de reproducibilidad
 
 - Un JAR es un ZIP: local file headers, data descriptors y **central directory**; leerlo con `unzip -lv`,
   `zipinfo` y un parser propio de 100 líneas; compresión *stored* frente a *deflated*.
@@ -890,11 +992,15 @@ Proyecto con todos los plugins de empaquetado y su propio `mvnw`, porque produce
 
 ---
 
-## 07-modules: Módulos (JPMS)
+## 07-modules
 
-**Build:** nivel 3 + multi-módulo.
+Módulos (JPMS). **Build:** nivel 3 + multi-módulo · **Fase:** B6 · 1 lección.
 
-### 39. `modules`: JPMS
+### 07 · `modules` — JPMS
+
+**Pregunta:** ¿Qué resolvió JPMS y qué rompió?
+**Lección:** 39 de 79 · **Sección:** `07-modules` · **Fase:** B6 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - `module-info.java`: `requires`, `requires transitive`, `requires static`, `exports`, `opens`, `uses`, `provides`.
 - Módulos con nombre, automáticos y el módulo sin nombre; classpath frente a module path.
@@ -904,15 +1010,17 @@ Proyecto con todos los plugins de empaquetado y su propio `mvnw`, porque produce
 
 ---
 
----
+## 08-jdk-apis
 
-## 08-jdk-apis: Paqueterías especiales del JDK
-
-**Build:** nivel 2.
+Paqueterías especiales del JDK. **Build:** nivel 2 · **Fase:** B7 · 6 lecciones.
 
 Arranca con `java --list-modules` y no deja módulo sin visitar.
 
-### 40. `imaging`
+### 08 · `imaging` — Imágenes con el JDK
+
+**Pregunta:** ¿Cómo proceso imágenes con el JDK puro?
+**Lección:** 40 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** pendiente
+**⚡:** Pipeline de filtros por CLI (blur, sepia, bordes, ASCII art)
 
 - `BufferedImage`, `Raster`, `WritableRaster`, `ColorModel`, `SampleModel`; tipos de imagen.
 - Operaciones: `ConvolveOp` (blur, sharpen, bordes), `LookupOp`, `RescaleOp`, `AffineTransformOp`.
@@ -920,13 +1028,21 @@ Arranca con `java --list-modules` y no deja módulo sin visitar.
 - `ImageIO`: lectores y escritores, metadatos, soporte TIFF [9]; plugins con SPI.
 - Modo headless (`-Djava.awt.headless=true`) para servidores.
 
-### 41. `sound`
+### 08 · `sound` — Audio y MIDI
+
+**Pregunta:** ¿Cómo genero y reproduzco audio y MIDI?
+**Lección:** 41 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** pendiente
+**⚡:** Sintetizador: notación de texto a WAV y MIDI
 
 - `javax.sound.sampled`: `AudioFormat`, generar ondas (seno, cuadrada, sierra), escribir WAV, `Clip`,
   `SourceDataLine`, mezcladores, captura del micrófono.
 - `javax.sound.midi`: `Sequencer`, `Synthesizer`, `Soundbank`, crear y guardar archivos MIDI.
 
-### 42. `networking`
+### 08 · `networking` — Redes: sockets, NIO y `HttpClient`
+
+**Pregunta:** ¿Sockets, NIO y `HttpClient` por dentro?
+**Lección:** 42 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** pendiente
+**⚡:** Proxy HTTP con NIO
 
 - Los modelos cliente-servidor sobre TCP (bloqueante, NIO, AIO, hilos virtuales) van en `sockets`.
 - UDP con `DatagramChannel`, multicast.
@@ -934,7 +1050,11 @@ Arranca con `java --list-modules` y no deja módulo sin visitar.
 - `HttpClient` [11]: síncrono, asíncrono, HTTP/2, WebSocket.
 - Unix domain sockets [16], TLS con `SSLSocket` y `SSLEngine`, proxies.
 
-### 43. `security`
+### 08 · `security` — Criptografía con JCA/JCE
+
+**Pregunta:** ¿Cómo cifro y firmo con JCA/JCE?
+**Lección:** 43 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** pendiente
+**⚡:** Bóveda de archivos cifrados con AES-GCM y llaves derivadas de contraseña
 
 - Arquitectura de providers JCA/JCE; `MessageDigest`, `Mac`, `Cipher` (AES-GCM, y por qué no ECB).
 - `KeyPairGenerator`, `Signature`, `KeyAgreement`, `KeyStore` (JKS frente a PKCS12 por defecto [9]).
@@ -942,7 +1062,11 @@ Arranca con `java --list-modules` y no deja módulo sin visitar.
 - ➡️ Radar: ML-KEM y ML-DSA [24], KDF API [25] y PEM [pv 25] en `apis25` (`26-java25`).
 - SecurityManager: [dep 17], deshabilitado permanentemente [24]. JAAS.
 
-### 44. `xmltext`: XML, texto e i18n
+### 08 · `xmltext` — XML, texto e i18n
+
+**Pregunta:** ¿XML seguro e internacionalización correcta?
+**Lección:** 44 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - DOM, SAX, StAX: memoria y velocidad comparadas con un archivo grande.
 - XPath, XSLT (`javax.xml.transform`), validación con XSD.
@@ -951,7 +1075,11 @@ Arranca con `java --list-modules` y no deja módulo sin visitar.
 - `Collator`, `Normalizer`, `BreakIterator`, code points frente a `char`, emojis.
 - `Charset`, UTF-8 por defecto [18] (JEP 400), `HexFormat` [17].
 
-### 45. `platform`: el resto del JDK
+### 08 · `platform` — El resto del JDK
+
+**Pregunta:** ¿Qué otros módulos del JDK existen y sirven?
+**Lección:** 45 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - JMX: MBeans propios, `ManagementFactory`, JMX remoto.
 - `ProcessBuilder`, `ProcessHandle` [9]; trampas de `Runtime.exec`.
@@ -965,14 +1093,18 @@ Arranca con `java --list-modules` y no deja módulo sin visitar.
 
 ---
 
-## 09-sockets: Sockets: cliente-servidor frente a I/O asíncrono
+## 09-sockets
 
-**Build:** nivel 3 + multi-módulo.
+Sockets: cliente-servidor frente a I/O asíncrono. **Build:** nivel 3 + multi-módulo · **Fase:** B7 · 1 lección.
 
 Multi-módulo (`protocol`, `server`, `client`, `load-generator`) con su propio `mvnw`: empaqueta binarios
 ejecutables de cliente y servidor.
 
-### 46. `sockets`: cliente-servidor bloqueante frente a I/O asíncrono
+### 09 · `sockets` — Cliente-servidor bloqueante frente a I/O asíncrono
+
+**Pregunta:** ¿Hilo por conexión, NIO, AIO o hilos virtuales?
+**Lección:** 46 de 79 · **Sección:** `09-sockets` · **Fase:** B7 · **Estado:** pendiente
+**⚡:** Chat con protocolo binario propio en los seis modelos de servidor, con generador de carga y tabla C10K de hilos, memoria y p99
 
 El mismo servidor (eco, luego un chat con protocolo propio) escrito en cada modelo y medido con miles de
 conexiones.
@@ -1006,14 +1138,18 @@ servidor acumula conexiones en `CLOSE_WAIT`?
 
 ---
 
-## 10-gui: GUI de escritorio
+## 10-gui
 
-**Build:** nivel 2.
+GUI de escritorio. **Build:** nivel 2 · **Fase:** B7 · 3 lecciones.
 
 Las tres lecciones comparten una misma app de ejemplo (un visor de tareas) para comparar el mismo problema
 resuelto con cada toolkit. JavaFX llega desde Maven Central (OpenJFX).
 
-### 47. `awt`: el toolkit nativo
+### 10 · `awt` — El toolkit nativo
+
+**Pregunta:** ¿Cómo pinta y despacha eventos el toolkit nativo?
+**Lección:** 47 de 79 · **Sección:** `10-gui` · **Fase:** B7 · **Estado:** pendiente
+**⚡:** Simulación de partículas con render activo (`BufferStrategy`), bucle de juego y FPS medidos
 
 - Historia: AWT [1.0] con componentes pesados (*peers* nativos) y por qué nació Swing encima.
 - `Toolkit`, `Frame`, `Canvas`, `Panel`; layout managers (`BorderLayout`, `FlowLayout`, `GridLayout`,
@@ -1030,7 +1166,11 @@ resuelto con cada toolkit. JavaFX llega desde Maven Central (OpenJFX).
 - Particularidades de macOS: barra de menú, `-Xdock`, `apple.awt.*`.
 - Applets: [dep 9], deprecados para remoción en [17] (JEP 398). 🎤 Por qué murieron (plugin del navegador, seguridad).
 
-### 48. `swing`: JFC por dentro
+### 10 · `swing` — JFC por dentro
+
+**Pregunta:** ¿Cómo está armado Swing y por qué un solo hilo?
+**Lección:** 48 de 79 · **Sección:** `10-gui` · **Fase:** B7 · **Estado:** pendiente
+**⚡:** Editor de texto con resaltado de sintaxis, deshacer/rehacer y compilación en segundo plano con `SwingWorker`
 
 - Componentes ligeros: todo se pinta en Java sobre un único peer pesado (`JFrame`, `JRootPane`, `JLayeredPane`,
   glass pane).
@@ -1051,7 +1191,11 @@ resuelto con cada toolkit. JavaFX llega desde Maven Central (OpenJFX).
 
 🎤 ¿Por qué la UI se congela cuando hago una consulta en un `ActionListener`, y cómo se arregla?
 
-### 49. `javafx`: la GUI moderna fuera del JDK
+### 10 · `javafx` — La GUI moderna fuera del JDK
+
+**Pregunta:** ¿Qué cambió con JavaFX y cómo se usa hoy fuera del JDK?
+**Lección:** 49 de 79 · **Sección:** `10-gui` · **Fase:** B7 · **Estado:** pendiente
+**⚡:** **Mini VisualVM**: se conecta por Attach API + JMX a otra JVM y grafica heap, hilos y GC en vivo
 
 - Historia: JavaFX Script → JavaFX 2 [2011] → incluido en el JDK de Oracle 8 → **fuera desde 11**, ahora como
   OpenJFX con su propio ciclo de versiones (21, 25…). Dos formas de usarlo: dependencias `org.openjfx` desde
@@ -1087,20 +1231,26 @@ resuelto con cada toolkit. JavaFX llega desde Maven Central (OpenJFX).
 
 ---
 
----
+## 11-web
 
-## 11-web: Web desde las tripas
+Web desde las tripas. **Build:** nivel 2 · **Fase:** B8 · 2 lecciones.
 
-**Build:** nivel 2.
+### 11 · `httpraw` — HTTP desde un socket
 
-### 50. `httpraw`
+**Pregunta:** ¿Qué es HTTP visto desde un socket?
+**Lección:** 50 de 79 · **Sección:** `11-web` · **Fase:** B8 · **Estado:** pendiente
+**⚡:** **Mini servlet container**: HTTP/1.1, filtros, sesiones y despacho
 
 - HTTP/1.1 sobre `ServerSocket`: request line, headers, cuerpo, `Content-Length`, chunked, keep-alive.
 - El mismo servidor con NIO y con hilos virtuales; medición de carga.
 - `com.sun.net.httpserver` (y su uso por `jwebserver`).
 - HTTP/2 y HTTP/3 en concepto: multiplexación y por qué cambia el modelo de hilos.
 
-### 51. `servlets`
+### 11 · `servlets` — Contenedores de servlets
+
+**Pregunta:** ¿Cómo funciona un contenedor de servlets?
+**Lección:** 51 de 79 · **Sección:** `11-web` · **Fase:** B8 · **Estado:** pendiente
+**⚡:** **Mini servlet container**: HTTP/1.1, filtros, sesiones y despacho
 
 - Especificación: `Servlet`, ciclo de vida (`init`, `service`, `destroy`), un hilo por request y estado compartido.
 - `ServletContext`, `ServletConfig`, `HttpServletRequest`/`Response` a fondo.
@@ -1116,15 +1266,17 @@ resuelto con cada toolkit. JavaFX llega desde Maven Central (OpenJFX).
 
 ---
 
----
+## 12-data
 
-## 12-data: Persistencia
-
-**Build:** nivel 2.
+Persistencia. **Build:** nivel 2 · **Fase:** B8 · 2 lecciones.
 
 SQLite y H2 en memoria para correr sin nada instalado; PostgreSQL y MySQL con Docker (`12-data/docker/`).
 
-### 52. `persistence`: JDBC, JPA y Hibernate por dentro
+### 12 · `persistence` — JDBC, JPA y Hibernate por dentro
+
+**Pregunta:** ¿Qué hacen JDBC, JPA y `@Transactional` por debajo?
+**Lección:** 52 de 79 · **Sección:** `12-data` · **Fase:** B8 · **Estado:** pendiente
+**⚡:** Reproducir y arreglar los bugs del `OrderService`: duplicados por check-then-act, publicar antes del commit, `@Data` en entidades, N+1
 
 Las entrevistas preguntan por transacciones y JPA aunque el puesto sea "Java"; aquí se ven sin Spring y luego se
 explica lo que Spring agrega.
@@ -1145,7 +1297,11 @@ explica lo que Spring agrega.
 🎤 Revisión en vivo de un `OrderService`: duplicados, dinero, transacciones, publicación de eventos,
 Lombok.
 
-### 53. `dataaccess`: más allá de JPA (SQL mappers, DSLs, JDO y otros ORM)
+### 12 · `dataaccess` — Más allá de JPA (SQL mappers, DSLs, JDO y otros ORM)
+
+**Pregunta:** ¿Qué hay más allá de JPA y cuándo conviene cada opción?
+**Lección:** 53 de 79 · **Sección:** `12-data` · **Fase:** B8 · **Estado:** pendiente
+**⚡:** La misma app con JDBC, JDBI, MyBatis, jOOQ, JPA y JDO: SQL generado, consultas por petición y benchmark
 
 El mismo dominio (catálogo de productos y órdenes) implementado con cada familia, para comparar el SQL que se
 escribe o se genera, cómo se mapea, qué se descubre al compilar y qué en runtime, y cómo mete cada una su "magia"
@@ -1242,14 +1398,18 @@ escribe o se genera, cómo se mapea, qué se descubre al compilar y qué en runt
 
 ---
 
-## 13-logging: Logging
+## 13-logging
 
-**Build:** nivel multi-módulo.
+Logging. **Build:** nivel multi-módulo · **Fase:** B8 · 1 lección.
 
 Un módulo por backend (`jul`, `logback`, `log4j2`) y uno con conflictos a propósito (`conflicts`), porque cada
 uno necesita su propio classpath.
 
-### 54. `logging`: logging desde el principio y por dentro
+### 13 · `logging` — Logging desde el principio y por dentro
+
+**Pregunta:** ¿Cómo funciona el logging en Java y por qué hay tantas librerías?
+**Lección:** 54 de 79 · **Sección:** `13-logging` · **Fase:** B8 · **Estado:** pendiente
+**⚡:** Fachada de logging propia: providers por `ServiceLoader`, appender asíncrono con ring buffer, MDC que sobrevive a pools e hilos virtuales, comparada con Logback y Log4j 2
 
 **Historia, porque explica el desorden actual:**
 
@@ -1304,11 +1464,15 @@ Log4j"? ¿Cómo se propaga un correlation id en código asíncrono?
 
 ---
 
-## 14-libraries: Apache y librerías casi core
+## 14-libraries
 
-**Build:** nivel 2.
+Apache y librerías casi core. **Build:** nivel 2 · **Fase:** B8 · 1 lección.
 
-### 55. `apache`
+### 14 · `apache` — Apache Commons y librerías casi core
+
+**Pregunta:** ¿Qué librerías casi core debo dominar?
+**Lección:** 55 de 79 · **Sección:** `14-libraries` · **Fase:** B8 · **Estado:** pendiente
+**⚡:** Buscador de documentos con Lucene + Tika
 
 | Librería | Qué se practica |
 |---|---|
@@ -1329,15 +1493,19 @@ Log4j"? ¿Cómo se propaga un correlation id en código asíncrono?
 
 ---
 
-## 15-design: Diseño: SOLID, patrones y arquitectura en core Java
+## 15-design
 
-**Build:** nivel 1.
+Diseño: SOLID, patrones y arquitectura en core Java. **Build:** nivel 1 · **Fase:** B9 · 4 lecciones.
 
 Todo con Java puro (JDBC, `ServiceLoader`, JPMS, servlets de `11-web`), sin Spring, para que se vea el
 mecanismo y no la magia del framework. Cada patrón responde cuatro preguntas: qué problema resuelve, la versión
 clásica, la versión con Java moderno (lambdas, records, sealed, enums) y **dónde aparece en el JDK**.
 
-### 56. `solid`: principios y código limpio
+### 15 · `solid` — Principios y código limpio
+
+**Pregunta:** ¿Cómo aplico SOLID y detecto cuándo se viola?
+**Lección:** 56 de 79 · **Sección:** `15-design` · **Fase:** B9 · **Estado:** pendiente
+**⚡:** Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones
 
 - **SRP, OCP, LSP, ISP, DIP**, cada uno con un ejemplo que lo viola, el refactor y la prueba que lo protege.
 - LSP en el propio JDK: `List.of(...).add(...)` lanza `UnsupportedOperationException`; `Stack extends Vector`;
@@ -1351,7 +1519,11 @@ clásica, la versión con Java moderno (lambdas, records, sealed, enums) y **dó
   polimorfismo, objeto parámetro, reemplazar primitivo por objeto (records como value objects).
 - Trabajar con código legado (Feathers): *seams*, pruebas de caracterización, *sprout* y *wrap*.
 
-### 57. `gof`: patrones de diseño (los 23 del GoF)
+### 15 · `gof` — Patrones de diseño (los 23 del GoF)
+
+**Pregunta:** ¿Qué patrón uso, cómo se ve en Java moderno y dónde está en el JDK?
+**Lección:** 57 de 79 · **Sección:** `15-design` · **Fase:** B9 · **Estado:** pendiente
+**⚡:** Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones
 
 | Grupo | Patrón → dónde vive en el JDK |
 |---|---|
@@ -1366,7 +1538,11 @@ clásica, la versión con Java moderno (lambdas, records, sealed, enums) y **dó
 - Antipatrones: God Object, Service Locator, Singleton como estado global, Anemic Domain Model, herencia para
   reutilizar código.
 
-### 58. `peaa`: patrones de aplicaciones empresariales (Fowler)
+### 15 · `peaa` — Patrones de aplicaciones empresariales (Fowler)
+
+**Pregunta:** ¿Qué hace un ORM por debajo (patrones de Fowler)?
+**Lección:** 58 de 79 · **Sección:** `15-design` · **Fase:** B9 · **Estado:** pendiente
+**⚡:** **Mini ORM** sobre JDBC: Data Mapper + Unit of Work + Identity Map + Lazy Load + Optimistic Lock, configurado con anotaciones
 
 Los patrones de *Patterns of Enterprise Application Architecture* implementados sobre JDBC puro, para entender
 qué hacen JPA, Hibernate y Spring Data por debajo.
@@ -1387,7 +1563,11 @@ qué hacen JPA, Hibernate y Spring Data por debajo.
 🎤 Active Record frente a Data Mapper; qué es el *dirty checking* de Hibernate (Unit of Work) y el problema N+1
 (Lazy Load).
 
-### 59. `architecture`: arquitectura dentro de un proceso Java
+### 15 · `architecture` — Arquitectura dentro de un proceso Java
+
+**Pregunta:** ¿Cómo organizo un sistema en capas, hexagonal o DDD sin framework?
+**Lección:** 59 de 79 · **Sección:** `15-design` · **Fase:** B9 · **Estado:** pendiente
+**⚡:** Hexagonal + DDD: el mismo dominio con adaptadores CLI, HTTP y JDBC, reglas en ArchUnit y circuit breaker propio
 
 - Capas, **hexagonal (puertos y adaptadores)**, Clean Architecture y Onion: el mismo dominio con un adaptador de
   CLI, otro HTTP (`httpserver` o servlet) y otro de persistencia (JDBC o memoria).
@@ -1403,15 +1583,19 @@ qué hacen JPA, Hibernate y Spring Data por debajo.
 
 ---
 
-## 16-testing: Testing a fondo
+## 16-testing
 
-**Build:** nivel multi-módulo.
+Testing a fondo. **Build:** nivel multi-módulo · **Fase:** B9 · 4 lecciones.
 
 Multi-módulo: `junit-legacy` (JUnit 3 y 4 + Vintage), `junit-modern` (JUnit 6, Mockito, herramientas) y
 `mutation` (PIT). Versiones de referencia al 2026-11-10: **JUnit 6.1.3**, JUnit 4.13.2 (último 4.x, febrero de
 2021), **Mockito 5.24.0**, **PIT 1.30.2**, AssertJ 3.27.7, TestNG 7.12.0.
 
-### 60. `junit`: de JUnit 3 a JUnit 6
+### 16 · `junit` — De JUnit 3 a JUnit 6
+
+**Pregunta:** ¿Qué cambió de JUnit 3 a JUnit 6 y cómo se extiende?
+**Lección:** 60 de 79 · **Sección:** `16-testing` · **Fase:** B9 · **Estado:** pendiente
+**⚡:** Extensión propia de JUnit que reemplaza una `@Rule` de JUnit 4, con migración de una suite legada de JUnit 3/4 a 6
 
 - **JUnit 3**: heredar de `TestCase`, métodos `testXxx` por convención de nombres (el ítem 39 de Effective
   Java), `setUp`/`tearDown`, `TestSuite`. Se ve porque sigue apareciendo en código legado.
@@ -1441,7 +1625,11 @@ Multi-módulo: `junit-legacy` (JUnit 3 y 4 + Vintage), `junit-modern` (JUnit 6, 
 
 🎤 ¿Diferencias entre JUnit 4 y 5? ¿Qué reemplazó a `@Rule` y a `@RunWith`? ¿Cómo comparte estado una extensión?
 
-### 61. `mockito`: dobles de prueba y Mockito por dentro
+### 16 · `mockito` — Dobles de prueba y Mockito por dentro
+
+**Pregunta:** ¿Cómo funcionan los mocks y qué cambió en cada Mockito?
+**Lección:** 61 de 79 · **Sección:** `16-testing` · **Fase:** B9 · **Estado:** pendiente
+**⚡:** Mini Mockito: proxies con `Proxy` y ByteBuddy, `when/thenReturn`, `verify` y matchers, para entender el `ThreadLocal` y la pila de matchers
 
 - Taxonomía de Meszaros: dummy, stub, spy, mock y fake; pruebas de estado frente a pruebas de interacción;
   escuela clásica (Detroit) frente a mockista (Londres).
@@ -1468,7 +1656,11 @@ Multi-módulo: `junit-legacy` (JUnit 3 y 4 + Vintage), `junit-modern` (JUnit 6, 
 🎤 ¿Mock frente a stub frente a spy? ¿Cómo mockea Mockito una clase `final` o un método estático? ¿Por qué
 `any()` y un valor literal no se pueden mezclar?
 
-### 62. `testingtools`: el resto de la caja de herramientas
+### 16 · `testingtools` — El resto de la caja de herramientas
+
+**Pregunta:** ¿Qué más necesito para probar de verdad?
+**Lección:** 62 de 79 · **Sección:** `16-testing` · **Fase:** B9 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - Aserciones: **AssertJ** (fluent, soft assertions, aserciones propias generadas), Hamcrest, Truth.
 - Cobertura y análisis estático tienen lecciones propias: `coverage` y `codequality`.
@@ -1482,7 +1674,11 @@ Multi-módulo: `junit-legacy` (JUnit 3 y 4 + Vintage), `junit-modern` (JUnit 6, 
 - Diseño de pruebas: pirámide frente a trofeo, test data builders y *object mothers*, pruebas lentas y
   *flaky* (cómo detectarlas y aislarlas), nombres que documentan, TDD en vivo.
 
-### 63. `pitest`: pruebas de mutación
+### 16 · `pitest` — Pruebas de mutación
+
+**Pregunta:** ¿Mis pruebas detectan defectos o solo ejecutan código?
+**Lección:** 63 de 79 · **Sección:** `16-testing` · **Fase:** B9 · **Estado:** pendiente
+**⚡:** Llevar una lección del repo a 100 % de mutantes muertos (salvo equivalentes documentados) y meter PIT incremental en el build
 
 - La idea: introducir defectos pequeños (mutantes) y ver si las pruebas los detectan. Estados: **killed**,
   **survived**, no coverage, timed out, memory error, run error. *Mutation score* frente a cobertura de líneas.
@@ -1509,15 +1705,19 @@ equivalente? ¿Cómo meterías PIT en el CI sin que tarde una hora?
 
 ---
 
-## 17-quality: Calidad de código
+## 17-quality
 
-**Build:** nivel 4.
+Calidad de código. **Build:** nivel 4 · **Fase:** B9 · 2 lecciones.
 
 Proyecto con todos los linters, formatters y la cobertura configurados en `config/`. Analiza su propio código
 con olores a propósito y las lecciones que el `build.xml` de `20-ant` le copia. En el resto del curso solo
 corre `-Xlint:all`.
 
-### 64. `coverage`: cobertura de código
+### 17 · `coverage` — Cobertura de código
+
+**Pregunta:** ¿Qué mide la cobertura y cómo la obtiene JaCoCo?
+**Lección:** 64 de 79 · **Sección:** `17-quality` · **Fase:** B9 · **Estado:** pendiente
+**⚡:** La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs
 
 Vive en `17-quality/`, junto con los linters.
 
@@ -1535,7 +1735,11 @@ Vive en `17-quality/`, junto con los linters.
 - Cobertura en el CI: umbrales que suben con el tiempo (*ratchet*), cobertura solo del código nuevo (Sonar),
   por qué un umbral global fijo invita a pruebas sin aserciones.
 
-### 65. `codequality`: análisis estático y estilo
+### 17 · `codequality` — Análisis estático y estilo
+
+**Pregunta:** ¿Qué detecta cada herramienta de análisis estático y cómo se extiende?
+**Lección:** 65 de 79 · **Sección:** `17-quality` · **Fase:** B9 · **Estado:** pendiente
+**⚡:** La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs
 
 Vive en `17-quality/`: un proyecto Maven con todas las herramientas configuradas, que analiza las
 lecciones que `ant sync-quality` le copia y su propio código con olores a propósito.
@@ -1573,15 +1777,17 @@ NullAway 0.14.3, JSpecify 1.0.1, Spotless (Maven) 3.11.0, google-java-format 2.0
 
 ---
 
----
+## 18-maven
 
-## 18-maven: Maven
-
-**Build:** nivel 4.
+Maven. **Build:** nivel 4 · **Fase:** B10 · 2 lecciones.
 
 Versiones de referencia al 2026-11-10: **Maven 3.10.0** (estable) y **Maven 4.0.0-rc-7** (candidata).
 
-### 66. `maven`: Maven a fondo
+### 18 · `maven` — Maven a fondo
+
+**Pregunta:** ¿Cómo resuelve Maven dependencias, fases y módulos?
+**Lección:** 66 de 79 · **Sección:** `18-maven` · **Fase:** B10 · **Estado:** pendiente
+**⚡:** Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo
 
 - Convención sobre configuración: estructura estándar de directorios, coordenadas (GAV + packaging +
   classifier), SNAPSHOT frente a release, rangos de versiones (y por qué evitarlos).
@@ -1611,7 +1817,11 @@ Versiones de referencia al 2026-11-10: **Maven 3.10.0** (estable) y **Maven 4.0.
 🎤 Dos librerías traen versiones distintas de Jackson: ¿cuál gana y cómo lo controlas? ¿Diferencia entre
 `dependencyManagement` y `dependencies`? ¿Qué es un BOM?
 
-### 67. `mavenadvanced`: plugins, extensiones y el núcleo de Maven
+### 18 · `mavenadvanced` — Plugins, extensiones y el núcleo de Maven
+
+**Pregunta:** ¿Cómo extiendo Maven con plugins y extensiones?
+**Lección:** 67 de 79 · **Sección:** `18-maven` · **Fase:** B10 · **Estado:** pendiente
+**⚡:** Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo
 
 Vive en `18-maven/extensions/`: un plugin, una core extension y un proyecto consumidor que los usa.
 
@@ -1645,14 +1855,18 @@ Vive en `18-maven/extensions/`: un plugin, una core extension y un proyecto cons
 
 ---
 
-## 19-gradle: Gradle
+## 19-gradle
 
-**Build:** nivel 4.
+Gradle. **Build:** nivel 4 · **Fase:** B10 · 2 lecciones.
 
 Fuera del agregador de Maven: `mirror/` (DSL de Kotlin, recibe código del curso), `groovy/` (DSL de Groovy) y
 `extensions/` (proyecto sencillo para plugins).
 
-### 68. `gradle`: Gradle con DSL de Groovy y de Kotlin
+### 19 · `gradle` — Gradle con DSL de Groovy y de Kotlin
+
+**Pregunta:** ¿Cómo funciona Gradle y en qué se diferencia de Maven?
+**Lección:** 68 de 79 · **Sección:** `19-gradle` · **Fase:** B10 · **Estado:** pendiente
+**⚡:** Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable
 
 Versión de referencia al 2026-11-10: **Gradle 9.9.0**. Vive en `19-gradle/mirror/` (DSL de Kotlin) y
 `19-gradle/groovy/` (DSL de Groovy).
@@ -1683,7 +1897,11 @@ Versión de referencia al 2026-11-10: **Gradle 9.9.0**. Vive en `19-gradle/mirro
 🎤 ¿Diferencia entre `api` e `implementation`? ¿Por qué Gradle y Maven pueden elegir versiones distintas de la
 misma dependencia?
 
-### 69. `gradleadvanced`: plugins, caché y extensiones de Gradle
+### 19 · `gradleadvanced` — Plugins, caché y extensiones de Gradle
+
+**Pregunta:** ¿Cómo extiendo Gradle con tareas, plugins y caché?
+**Lección:** 69 de 79 · **Sección:** `19-gradle` · **Fase:** B10 · **Estado:** pendiente
+**⚡:** Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable
 
 Vive en `19-gradle/extensions/`, un proyecto sencillo hecho solo para escribir y probar plugins.
 
@@ -1706,13 +1924,17 @@ Vive en `19-gradle/extensions/`, un proyecto sencillo hecho solo para escribir y
 
 ---
 
-## 20-ant: Apache Ant
+## 20-ant
 
-**Build:** nivel 4.
+Apache Ant. **Build:** nivel 4 · **Fase:** B10 · 1 lección.
 
 Fuera del agregador de Maven.
 
-### 70. `ant`: Apache Ant (tutorial con build.xml)
+### 20 · `ant` — Apache Ant (tutorial con build.xml)
+
+**Pregunta:** ¿Cómo era el build antes de Maven y cómo se migra?
+**Lección:** 70 de 79 · **Sección:** `20-ant` · **Fase:** B10 · **Estado:** pendiente
+**⚡:** Migrar un build de Ant + Ivy a Maven y a Gradle, comparando los JARs byte a byte
 
 Vive en `20-ant/`: un tutorial `.md` y un `build.xml` con ejercicios sencillos. Ant 1.10.18 (septiembre de 2026)
 e Ivy 2.6.0 (julio de 2026) siguen vivos pero son legado: se estudian para leer builds viejos (migraciones desde
@@ -1747,11 +1969,15 @@ Java 6) y porque `maven-antrun-plugin` sigue en uso.
 
 ---
 
-## 21-docs: Documentación
+## 21-docs
 
-**Build:** nivel 4.
+Documentación. **Build:** nivel 4 · **Fase:** B10 · 1 lección.
 
-### 71. `javadoc`: documentación del código y su HTML
+### 21 · `javadoc` — Documentación del código y su HTML
+
+**Pregunta:** ¿Cómo documento una API y personalizo el HTML que genera Javadoc?
+**Lección:** 71 de 79 · **Sección:** `21-docs` · **Fase:** B10 · **Estado:** pendiente
+**⚡:** Doclet propio que genera el índice de lecciones en Markdown, más un taglet `@java` que pinta la versión como insignia y una hoja de estilos del repo
 
 - Comentarios de documentación: dónde van (`/** */`), primera oración como resumen, HTML permitido, `{@code}`,
   `{@link}`/`{@linkplain}`, `{@value}`, `{@inheritDoc}`, `{@literal}`, `{@index}`, `{@summary}` [10],
@@ -1788,24 +2014,28 @@ desactualizado (`{@snippet}` externo con pruebas)?
 
 ---
 
-## 22-cli-labs: Labs de CLI
+## 22-cli-labs
 
-**Build:** nivel 5.
+Labs de CLI. **Build:** nivel 5 · **Fase:** B5 · sin lecciones propias.
 
-Sin lecciones propias: es el material práctico de `tutorials/` y del lab de `gc`. Contiene las apps víctima
+Es el material práctico de `tutorials/` y del lab de `gc`. Contiene las apps víctima
 (leak, deadlock, CPU al 100 %, pinning, OOM, descriptores) y scripts por JDK (`gc/`, `cli/`, `debug/`, `jar/`)
 que eligen la versión con `JAVA_HOME`.
 
 ---
 
-## 23-legacy-jdks: Versiones y migraciones
+## 23-legacy-jdks
 
-**Build:** nivel 5.
+Versiones y migraciones. **Build:** nivel 5 · **Fase:** B11 · 1 lección.
 
-### 72. `versions`
+### 23 · `versions` — Versiones de 6 a 25 y migraciones
+
+**Pregunta:** ¿Qué cambió de 6 a 25 y cómo se migra?
+**Lección:** 72 de 79 · **Sección:** `23-legacy-jdks` · **Fase:** B11 · **Estado:** pendiente
+**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
 
 - Matriz de **6 a 25**: qué se agregó, qué se deprecó y qué se removió en cada versión. Ver
-  [matriz de LTS](#matriz-de-lts). Java 6 y 7 entran porque todavía hay sistemas legados que migrar desde ahí.
+  [matriz de LTS](LegacyJdks.md#qué-trajo-cada-lts). Java 6 y 7 entran porque todavía hay sistemas legados que migrar desde ahí.
 - Trampas de migración en cada salto y cómo detectarlas (`jdeps`, `jdeprscan`, `--release`):
   - 6/7 → 8: PermGen → metaspace, `substring`, try-with-resources y diamante [7].
   - 8 → 11: módulos Java EE y CORBA removidos, `InaccessibleObjectException`, flags de GC, JavaFX fuera.
@@ -1823,11 +2053,15 @@ que eligen la versión con `JAVA_HOME`.
 
 ---
 
-## 24-ci: Integración continua
+## 24-ci
 
-**Build:** nivel 5.
+Integración continua. **Build:** nivel 5 · **Fase:** B11 · 1 lección.
 
-### 73. `jenkins`: integración continua con Jenkins en un contenedor
+### 24 · `jenkins` — Integración continua con Jenkins en un contenedor
+
+**Pregunta:** ¿Cómo armo un pipeline de CI reproducible para un repo Java?
+**Lección:** 73 de 79 · **Sección:** `24-ci` · **Fase:** B11 · **Estado:** pendiente
+**⚡:** Pipeline completo del repo en Jenkins dockerizado: matriz de JDK 8–25, espejo Gradle verificado, quality gate y labs de CLI
 
 Vive en `24-ci/`: un Jenkins en Docker que construye este mismo repo.
 
@@ -1849,11 +2083,15 @@ Vive en `24-ci/`: un Jenkins en Docker que construye este mismo repo.
 
 ---
 
-## 25-interview: Remate de entrevista
+## 25-interview
 
-**Build:** nivel 1.
+Remate de entrevista. **Build:** nivel 1 · **Fase:** B11 · 1 lección.
 
-### 74. `livecoding`: entrevista de código en vivo
+### 25 · `livecoding` — Entrevista de código en vivo
+
+**Pregunta:** ¿Cómo resuelvo y pruebo código en vivo en 35 minutos?
+**Lección:** 74 de 79 · **Sección:** `25-interview` · **Fase:** B11 · **Estado:** pendiente
+**⚡:** Cinco simulacros cronometrados de 35 minutos con retos tipo entrevista, pruebas sin JUnit y repreguntas
 
 - Protocolo para 35–45 minutos: aclarar, casos borde primero, solución ingenua, mejorar, probar en voz alta.
 - Escribir pruebas sin JUnit (un helper `check()`), como en las plataformas de live coding.
@@ -1869,16 +2107,20 @@ Vive en `24-ci/`: un Jenkins en Docker que construye este mismo repo.
 
 ---
 
-## 26-java25: Radar de Java 22 a 25
+## 26-java25
 
-**Build:** radar 25 (multi-módulo con `release 25` y `--enable-preview`).
+Radar de Java 22 a 25. **Build:** radar 25 (multi-módulo con `release 25` y `--enable-preview`) · **Fase:** B12 · 5 lecciones.
 
 Todo lo posterior a Java 21 vive aquí, en proyectos aparte, para que el núcleo del curso compile y corra en Java 21.
 El agregador raíz solo incluye esta sección con el profile `java25`, que se activa solo al correr Maven con JDK 25;
 la sección trae su propio `.sdkmanrc` (`java=25.0.4-tem`). Cada lección compara con lo que había en 21 y remite a
 la lección del núcleo donde nace el tema.
 
-### 75. `language25`: el lenguaje después de 21
+### 26 · `language25` — El lenguaje después de 21
+
+**Pregunta:** ¿Qué cambió en el lenguaje después de 21?
+**Lección:** 75 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** pendiente
+**⚡:** Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana
 
 Viene de `patterns`, `oop` y del tutorial de `jshell`.
 
@@ -1891,7 +2133,11 @@ Viene de `patterns`, `oop` y del tutorial de `jshell`.
 - Comentarios de documentación en Markdown [23] (JEP 467).
 - Lo que se retiró: String Templates (preview en 21 y 22, **retirados en 23**).
 
-### 76. `apis25`: APIs nuevas de 22 a 25
+### 26 · `apis25` — APIs nuevas de 22 a 25
+
+**Pregunta:** ¿Qué APIs nuevas trajeron 22 a 25 y qué reemplazan?
+**Lección:** 76 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** pendiente
+**⚡:** Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana
 
 Viene de `functional`, `bytecode` y `security`.
 
@@ -1904,7 +2150,11 @@ Viene de `functional`, `bytecode` y `security`.
   codificación PEM [pv 25] (JEP 470).
 - Vector API [inc] (JEP 508 en 25): SIMD desde Java y por qué sigue en incubadora.
 
-### 77. `concurrency25`: concurrencia después de 21
+### 26 · `concurrency25` — Concurrencia después de 21
+
+**Pregunta:** ¿Cómo cambian scoped values y structured concurrency el código concurrente?
+**Lección:** 77 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** pendiente
+**⚡:** El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning
 
 Viene de `loom` y `logging`.
 
@@ -1914,7 +2164,11 @@ Viene de `loom` y `logging`.
   errores; comparación con `CompletableFuture` y `ExecutorService`.
 - **Hilos virtuales sin pinning en `synchronized`** [24] (JEP 491): la misma carga medida en 21 y en 25.
 
-### 78. `jvm25`: la JVM de 22 a 25
+### 26 · `jvm25` — La JVM de 22 a 25
+
+**Pregunta:** ¿Qué cambió dentro de la JVM de 21 a 25 y cómo se mide?
+**Lección:** 78 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** pendiente
+**⚡:** El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning
 
 Viene de `classloading`, `memory`, `gc`, `clidiagnostics` y `versions`.
 
@@ -1927,7 +2181,11 @@ Viene de `classloading`, `memory`, `gc`, `clidiagnostics` y `versions`.
 - Lo que se cierra: avisos por acceso a memoria con `sun.misc.Unsafe` [24] (JEP 498), SecurityManager
   deshabilitado [24] (JEP 486), fin del puerto x86 de 32 bits [25] (JEP 503).
 
-### 79. `ffm`: memoria fuera del heap y código nativo
+### 26 · `ffm` — Memoria fuera del heap y código nativo
+
+**Pregunta:** ¿Cómo salgo del heap y llamo código nativo?
+**Lección:** 79 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** pendiente
+**⚡:** Binding a una librería C (sqlite3 o zlib) sin JNI
 
 Viene de `04-jvm-internals`: la FFM API es final desde Java 22, así que vive aquí.
 
@@ -1993,63 +2251,226 @@ marcar 🎯.
 | Migración de Java 6 a 21, Jakarta EE, Servlets y JSP | `versions`, `servlets` |
 | SOLID, TDD, patrones, clean architecture, DDD | `15-design` |
 
-## Miniproyectos Saiyajin
+## Trazabilidad
 
-| Lección | ⚡ Miniproyecto |
-|---|---|
-| `jshell` | REPL propio con la API de JShell que carga las clases de una sección y trae comandos del curso (`/lesson strings`) |
-| `decompile` | Catálogo "qué genera javac": 20 construcciones con su bytecode y su decompilación en tres decompiladores, verificado con pruebas |
-| `unittesting` | Conversor entre números romanos y arábigos hecho con TDD estricto, con un commit por cada paso rojo → verde → refactor |
-| `basics` | Calculadora de precisión arbitraria con parser de expresiones y `BigDecimal` |
-| `strings` | Pool de interning propio con `WeakReference`, comparado contra `String.intern` con JMH |
-| `oop` / `patterns` | Evaluador de expresiones con records + sealed + switch, sin Visitor |
-| `collections` | `HashMap` propio con treeify, comparado con el del JDK |
-| `functional` | Librería de Gatherers propios (ventanas, dedupe, rate limit) |
-| `jmm` / `locks` | Pruebas jcstress que demuestran reordenamientos reales |
-| `executors` | Thread pool propio con work stealing |
-| `loom` | Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga |
-| `classloading` | Hot reload de plugins con classloaders aislados |
-| `bytecode` | Ofuscador simple con ASM (y su versión con la ClassFile API en `apis25`) |
-| `memory` | Detector de fugas: analizar un heap dump con la API de `jhsdb` o un parser HPROF propio |
-| `gc` | **Olimpiadas GC**: misma carga × cada GC × cinco JDKs, parseo de logs y reporte |
-| `ffm` | Binding a una librería C (sqlite3 o zlib) sin JNI |
-| `reflection` / `annotations` | Mini contenedor de DI con scopes, detección de ciclos y proxies |
-| `annotationprocessing` | Generador de builders y mappers con errores de compilación propios |
-| `agents` | Profiler-agente con ASM que inyecta medición de tiempos y escribe un flame graph |
-| `jar` | Inspector de JARs: parser del ZIP y del manifiesto, detector de clases duplicadas en el classpath y verificador de reproducibilidad |
-| `maven` / `mavenadvanced` | Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo |
-| `javadoc` | Doclet propio que genera el índice de lecciones en Markdown, más un taglet `@java` que pinta la versión como insignia y una hoja de estilos del repo |
-| `sockets` | Chat con protocolo binario propio en los seis modelos de servidor, con generador de carga y tabla C10K de hilos, memoria y p99 |
-| `gradle` / `gradleadvanced` | Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable |
-| `ant` | Migrar un build de Ant + Ivy a Maven y a Gradle, comparando los JARs byte a byte |
-| `jenkins` | Pipeline completo del repo en Jenkins dockerizado: matriz de JDK 8–25, espejo Gradle verificado, quality gate y labs de CLI |
-| `clidebug` | **Forense JVM**: una víctima en "producción" y solo puedes usar la CLI del JDK |
-| `imaging` | Pipeline de filtros por CLI (blur, sepia, bordes, ASCII art) |
-| `sound` | Sintetizador: notación de texto a WAV y MIDI |
-| `awt` | Simulación de partículas con render activo (`BufferStrategy`), bucle de juego y FPS medidos |
-| `swing` | Editor de texto con resaltado de sintaxis, deshacer/rehacer y compilación en segundo plano con `SwingWorker` |
-| `javafx` | **Mini VisualVM**: se conecta por Attach API + JMX a otra JVM y grafica heap, hilos y GC en vivo |
-| `networking` | Proxy HTTP con NIO |
-| `concurrencyproblems` | **Ascensores**: 10 pisos, N cabinas, despachador single-writer, fallas de cabina y prueba de carga que demuestre que ninguna petición se atiende dos veces |
-| `resilience` | Mini Resilience4j: timeout, retry con jitter, circuit breaker y bulkhead componibles, con un proveedor lento simulado y métricas |
-| `persistence` | Reproducir y arreglar los bugs del `OrderService`: duplicados por check-then-act, publicar antes del commit, `@Data` en entidades, N+1 |
-| `junit` | Extensión propia de JUnit que reemplaza una `@Rule` de JUnit 4, con migración de una suite legada de JUnit 3/4 a 6 |
-| `mockito` | Mini Mockito: proxies con `Proxy` y ByteBuddy, `when/thenReturn`, `verify` y matchers, para entender el `ThreadLocal` y la pila de matchers |
-| `pitest` | Llevar una lección del repo a 100 % de mutantes muertos (salvo equivalentes documentados) y meter PIT incremental en el build |
-| `coverage` / `codequality` | La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs |
-| `language25` / `apis25` | Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana |
-| `concurrency25` / `jvm25` | El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning |
-| `livecoding` | Cinco simulacros cronometrados de 35 minutos con retos tipo entrevista, pruebas sin JUnit y repreguntas |
-| `security` | Bóveda de archivos cifrados con AES-GCM y llaves derivadas de contraseña |
-| `httpraw` / `servlets` | **Mini servlet container**: HTTP/1.1, filtros, sesiones y despacho |
-| `apache` | Buscador de documentos con Lucene + Tika |
-| `dataaccess` | La misma app con JDBC, JDBI, MyBatis, jOOQ, JPA y JDO: SQL generado, consultas por petición y benchmark |
-| `logging` | Fachada de logging propia: providers por `ServiceLoader`, appender asíncrono con ring buffer, MDC que sobrevive a pools e hilos virtuales, comparada con Logback y Log4j 2 |
-| `mapping` | Mapper propio en tres sabores (reflexión, `MethodHandle`, generado al compilar) medido con JMH contra MapStruct y ModelMapper |
-| `solid` / `gof` | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones |
-| `peaa` | **Mini ORM** sobre JDBC: Data Mapper + Unit of Work + Identity Map + Lazy Load + Optimistic Lock, configurado con anotaciones |
-| `architecture` | Hexagonal + DDD: el mismo dominio con adaptadores CLI, HTTP y JDBC, reglas en ArchUnit y circuit breaker propio |
-| 🐉 **Jefe final** | **Intérprete de bytecode**: leer `.class` y ejecutar un subconjunto de instrucciones |
+Una fila por entrada del temario, agrupada por sección: su número global, su ⚡ (el miniproyecto que la cierra), cuántos ejercicios tiene su `Exercises.md` (— mientras no existe), la fase en que se escribe y su estado. Las ⚡ compartidas (`oop` / `patterns`, `jmm` / `locks`…) son un solo miniproyecto que cierra las dos lecciones. Cuando una lección cambia de estado se actualizan esta tabla, su entrada y [`CHECKLIST.md`](../CHECKLIST.md) en el mismo cambio.
+
+**Revisión de consistencia (2026-12-12):** las 79 entradas tienen pregunta, sección, fase y estado; 62 tienen ⚡ y 17 quedan ⚠️ por definir (decisión 13 de [`Decisions.md`](Decisions.md#pendientes)). Comprobado con un script, no a ojo.
+
+**`tutorials`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 1 | `jshell` | REPL propio con la API de JShell que carga las clases de una sección y trae comandos del curso (`/lesson strings`) | — | B1 | pendiente |
+| 2 | `clibuild` | ⚠️ por definir | — | B1 | pendiente |
+| 3 | `decompile` | Catálogo "qué genera javac": 20 construcciones con su bytecode y su decompilación en tres decompiladores, verificado con pruebas | — | B1 | pendiente |
+| 4 | `clidiagnostics` | ⚠️ por definir | — | B5 | pendiente |
+| 5 | `clidebug` | **Forense JVM**: una víctima en "producción" y solo puedes usar la CLI del JDK | — | B5 | pendiente |
+| 6 | `climisc` | ⚠️ por definir | — | B5 | pendiente |
+
+**`01-unit-testing`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 7 | `unittesting` | Conversor entre números romanos y arábigos hecho con TDD estricto, con un commit por cada paso rojo → verde → refactor | — | B2 | pendiente |
+
+**`02-language`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 8 | `basics` | Calculadora de precisión arbitraria con parser de expresiones y `BigDecimal` | — | B3 | pendiente |
+| 9 | `strings` | Pool de interning propio con `WeakReference`, comparado contra `String.intern` con JMH | — | B2 | pendiente |
+| 10 | `oop` | Evaluador de expresiones con records + sealed + switch, sin Visitor | — | B3 | pendiente |
+| 11 | `immutability` | ⚠️ por definir | — | B3 | pendiente |
+| 12 | `patterns` | Evaluador de expresiones con records + sealed + switch, sin Visitor | — | B3 | pendiente |
+| 13 | `generics` | ⚠️ por definir | — | B3 | pendiente |
+| 14 | `exceptions` | ⚠️ por definir | — | B3 | pendiente |
+| 15 | `collections` | `HashMap` propio con treeify, comparado con el del JDK | — | B3 | pendiente |
+| 16 | `functional` | Librería de Gatherers propios (ventanas, dedupe, rate limit) | — | B3 | pendiente |
+| 17 | `datetime` | ⚠️ por definir | — | B3 | pendiente |
+| 18 | `io` | ⚠️ por definir | — | B3 | pendiente |
+| 19 | `serialization` | ⚠️ por definir | — | B3 | pendiente |
+
+**`03-concurrency`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 20 | `jmm` | Pruebas jcstress que demuestran reordenamientos reales | — | B4 | pendiente |
+| 21 | `locks` | Pruebas jcstress que demuestran reordenamientos reales | — | B4 | pendiente |
+| 22 | `concurrentcollections` | ⚠️ por definir | — | B4 | pendiente |
+| 23 | `executors` | Thread pool propio con work stealing | — | B4 | pendiente |
+| 24 | `loom` | Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga | — | B4 | pendiente |
+| 25 | `concurrencyproblems` | **Ascensores**: 10 pisos, N cabinas, despachador single-writer, fallas de cabina y prueba de carga que demuestre que ninguna petición se atiende dos veces | — | B4 | pendiente |
+| 26 | `resilience` | Mini Resilience4j: timeout, retry con jitter, circuit breaker y bulkhead componibles, con un proveedor lento simulado y métricas | — | B4 | pendiente |
+
+**`04-jvm-internals`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 27 | `classloading` | Hot reload de plugins con classloaders aislados | — | B5 | pendiente |
+| 28 | `bytecode` | Ofuscador simple con ASM (y su versión con la ClassFile API en `apis25`) | — | B5 | pendiente |
+| 29 | `memory` | Detector de fugas: analizar un heap dump con la API de `jhsdb` o un parser HPROF propio | — | B5 | pendiente |
+| 30 | `gc` | **Olimpiadas GC**: misma carga × cada GC × cinco JDKs, parseo de logs y reporte | — | B5 | pendiente |
+| 31 | `jit` | ⚠️ por definir | — | B5 | pendiente |
+
+**`05-metaprogramming`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 32 | `reflection` | Mini contenedor de DI con scopes, detección de ciclos y proxies | — | B6 | pendiente |
+| 33 | `annotations` | Mini contenedor de DI con scopes, detección de ciclos y proxies | — | B6 | pendiente |
+| 34 | `annotationprocessing` | Generador de builders y mappers con errores de compilación propios | — | B6 | pendiente |
+| 35 | `mapping` | Mapper propio en tres sabores (reflexión, `MethodHandle`, generado al compilar) medido con JMH contra MapStruct y ModelMapper | — | B6 | pendiente |
+| 36 | `codegen` | ⚠️ por definir | — | B6 | pendiente |
+| 37 | `agents` | Profiler-agente con ASM que inyecta medición de tiempos y escribe un flame graph | — | B6 | pendiente |
+
+**`06-packaging`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 38 | `jar` | Inspector de JARs: parser del ZIP y del manifiesto, detector de clases duplicadas en el classpath y verificador de reproducibilidad | — | B6 | pendiente |
+
+**`07-modules`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 39 | `modules` | ⚠️ por definir | — | B6 | pendiente |
+
+**`08-jdk-apis`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 40 | `imaging` | Pipeline de filtros por CLI (blur, sepia, bordes, ASCII art) | — | B7 | pendiente |
+| 41 | `sound` | Sintetizador: notación de texto a WAV y MIDI | — | B7 | pendiente |
+| 42 | `networking` | Proxy HTTP con NIO | — | B7 | pendiente |
+| 43 | `security` | Bóveda de archivos cifrados con AES-GCM y llaves derivadas de contraseña | — | B7 | pendiente |
+| 44 | `xmltext` | ⚠️ por definir | — | B7 | pendiente |
+| 45 | `platform` | ⚠️ por definir | — | B7 | pendiente |
+
+**`09-sockets`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 46 | `sockets` | Chat con protocolo binario propio en los seis modelos de servidor, con generador de carga y tabla C10K de hilos, memoria y p99 | — | B7 | pendiente |
+
+**`10-gui`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 47 | `awt` | Simulación de partículas con render activo (`BufferStrategy`), bucle de juego y FPS medidos | — | B7 | pendiente |
+| 48 | `swing` | Editor de texto con resaltado de sintaxis, deshacer/rehacer y compilación en segundo plano con `SwingWorker` | — | B7 | pendiente |
+| 49 | `javafx` | **Mini VisualVM**: se conecta por Attach API + JMX a otra JVM y grafica heap, hilos y GC en vivo | — | B7 | pendiente |
+
+**`11-web`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 50 | `httpraw` | **Mini servlet container**: HTTP/1.1, filtros, sesiones y despacho | — | B8 | pendiente |
+| 51 | `servlets` | **Mini servlet container**: HTTP/1.1, filtros, sesiones y despacho | — | B8 | pendiente |
+
+**`12-data`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 52 | `persistence` | Reproducir y arreglar los bugs del `OrderService`: duplicados por check-then-act, publicar antes del commit, `@Data` en entidades, N+1 | — | B8 | pendiente |
+| 53 | `dataaccess` | La misma app con JDBC, JDBI, MyBatis, jOOQ, JPA y JDO: SQL generado, consultas por petición y benchmark | — | B8 | pendiente |
+
+**`13-logging`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 54 | `logging` | Fachada de logging propia: providers por `ServiceLoader`, appender asíncrono con ring buffer, MDC que sobrevive a pools e hilos virtuales, comparada con Logback y Log4j 2 | — | B8 | pendiente |
+
+**`14-libraries`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 55 | `apache` | Buscador de documentos con Lucene + Tika | — | B8 | pendiente |
+
+**`15-design`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 56 | `solid` | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | — | B9 | pendiente |
+| 57 | `gof` | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | — | B9 | pendiente |
+| 58 | `peaa` | **Mini ORM** sobre JDBC: Data Mapper + Unit of Work + Identity Map + Lazy Load + Optimistic Lock, configurado con anotaciones | — | B9 | pendiente |
+| 59 | `architecture` | Hexagonal + DDD: el mismo dominio con adaptadores CLI, HTTP y JDBC, reglas en ArchUnit y circuit breaker propio | — | B9 | pendiente |
+
+**`16-testing`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 60 | `junit` | Extensión propia de JUnit que reemplaza una `@Rule` de JUnit 4, con migración de una suite legada de JUnit 3/4 a 6 | — | B9 | pendiente |
+| 61 | `mockito` | Mini Mockito: proxies con `Proxy` y ByteBuddy, `when/thenReturn`, `verify` y matchers, para entender el `ThreadLocal` y la pila de matchers | — | B9 | pendiente |
+| 62 | `testingtools` | ⚠️ por definir | — | B9 | pendiente |
+| 63 | `pitest` | Llevar una lección del repo a 100 % de mutantes muertos (salvo equivalentes documentados) y meter PIT incremental en el build | — | B9 | pendiente |
+
+**`17-quality`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 64 | `coverage` | La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs | — | B9 | pendiente |
+| 65 | `codequality` | La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs | — | B9 | pendiente |
+
+**`18-maven`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 66 | `maven` | Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo | — | B10 | pendiente |
+| 67 | `mavenadvanced` | Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo | — | B10 | pendiente |
+
+**`19-gradle`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 68 | `gradle` | Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable | — | B10 | pendiente |
+| 69 | `gradleadvanced` | Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable | — | B10 | pendiente |
+
+**`20-ant`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 70 | `ant` | Migrar un build de Ant + Ivy a Maven y a Gradle, comparando los JARs byte a byte | — | B10 | pendiente |
+
+**`21-docs`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 71 | `javadoc` | Doclet propio que genera el índice de lecciones en Markdown, más un taglet `@java` que pinta la versión como insignia y una hoja de estilos del repo | — | B10 | pendiente |
+
+**`23-legacy-jdks`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 72 | `versions` | ⚠️ por definir | — | B11 | pendiente |
+
+**`24-ci`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 73 | `jenkins` | Pipeline completo del repo en Jenkins dockerizado: matriz de JDK 8–25, espejo Gradle verificado, quality gate y labs de CLI | — | B11 | pendiente |
+
+**`25-interview`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 74 | `livecoding` | Cinco simulacros cronometrados de 35 minutos con retos tipo entrevista, pruebas sin JUnit y repreguntas | — | B11 | pendiente |
+
+**`26-java25`**
+
+| # | Lección | ⚡ | Ejercicios | Fase | Estado |
+|---|---|---|---|---|---|
+| 75 | `language25` | Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana | — | B12 | pendiente |
+| 76 | `apis25` | Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana | — | B12 | pendiente |
+| 77 | `concurrency25` | El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning | — | B12 | pendiente |
+| 78 | `jvm25` | El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning | — | B12 | pendiente |
+| 79 | `ffm` | Binding a una librería C (sqlite3 o zlib) sin JNI | — | B12 | pendiente |
+
+---
+
+## 🐉 Jefe final
+
+**Intérprete de bytecode: leer `.class` y ejecutar un subconjunto de instrucciones.** Cruza `04-jvm-internals` (`bytecode`, `classloading`) y el tutorial `decompile`. **Fase:** B12 · **Estado:** pendiente.
 
 ---
 
@@ -2071,51 +2492,5 @@ marcar 🎯.
 
 ### Matriz de LTS
 
-| Versión | Lenguaje | APIs y plataforma | Removido o deprecado |
-|---|---|---|---|
-| **6** (2006) / **7** (2011) | Diamante, try-with-resources, multi-catch, `switch` con `String` [7] | NIO.2, fork/join, invokedynamic [7] | Todavía con PermGen; `substring` compartía el arreglo hasta 7u6 |
-| **8** (2014) | Lambdas, method refs, defaults en interfaces, type annotations | Streams, `Optional`, `java.time`, `CompletableFuture`, metaspace | PermGen removido |
-| **11** (2018) | `var` en lambdas | `HttpClient`, métodos nuevos de `String`, `Files.readString`, source launcher, Epsilon, ZGC experimental, nestmates | Java EE y CORBA [rm 11], JavaFX fuera |
-| **17** (2021) | Records, sealed, `instanceof` con patrón, text blocks, switch expressions | `RandomGenerator`, `HexFormat` (en 17), filtros de deserialización por contexto | Encapsulamiento fuerte, SecurityManager [dep], CMS [rm 14], Nashorn [rm 15] |
-| **21** (2023) | Patrones en switch, patrones de record | Hilos virtuales, Sequenced Collections, ZGC generacional | Avisos por carga dinámica de agentes |
-| **25** (2025) | Flexible constructor bodies, compact source files, `import module` | Scoped values, KDF API, compact object headers, caché AOT, Gatherers [24], ClassFile API [24], FFM [22] | SecurityManager deshabilitado [24], ZGC no generacional [rm 24], x86 de 32 bits [rm 25] |
+Vive en [`LegacyJdks.md`](LegacyJdks.md#qué-trajo-cada-lts): qué trajo, qué deprecó y qué removió cada LTS de 6 a 25, junto con cómo se corren las JDK viejas.
 
-> La columna del 21 cuenta lo que llegó entre 18 y 21; la del 25, lo que llegó entre 22 y 25. Cada lección
-> detalla la versión exacta.
-
----
-
-## Decisiones pendientes
-
-**Decididas:**
-
-1. **Build: Maven** con Maven Wrapper. Gradle y Ant tienen sus propias lecciones (`19-gradle`, `20-ant`). Para el
-   "no compila en Java 8" basta `javac` 25 con `--release 8` (probado: rechaza APIs posteriores y el bytecode corre
-   en la JVM 8); lo que exige una JVM vieja va a `22-cli-labs/` y `23-legacy-jdks/`.
-2. **Estructura: monorepo de proyectos independientes**, uno por sección, con el build mínimo que necesita (niveles
-   0–5); `tutorials/` en la raíz para jshell y las herramientas de CLI; `pom.xml` raíz que agrega sin heredar;
-   Gradle y Ant fuera del agregador. Ver [Arquitectura](#arquitectura).
-3. **Versiones repetidas** en cada `pom.xml` (autocontenidos, sin parent común), con un ejercicio de `20-ant` que
-   verifica que coincidan.
-4. **Un solo `mvnw` en la raíz**; `06-packaging` y `09-sockets` llevan el suyo porque producen entregables.
-5. **Correr y probar**: play en el IDE (run configurations en `.run/` cuando hay flags), `exec:java` en los
-   proyectos simples para la CLI y `verify` para las pruebas.
-6. **Código en inglés, comentarios en español**; paquetes, directorios y módulos en inglés.
-7. **Versión base: Java 21 LTS.** Todo el núcleo (secciones `01` a `25`) compila con `release 21`. **Java 22–25
-   va en proyectos aparte**, en la sección `26-java25` (`release 25`, `--enable-preview`, `.sdkmanrc` propio con
-   JDK 25); el agregador raíz la incluye solo con el profile `java25`, activado al correr con JDK 25. Las lecciones
-   del núcleo remiten allí con ➡️. Lo posterior a 25 queda fuera.
-8. **Volumen: de 25 a 40 ejercicios por lección**, más si el tema lo pide, además del ⚡. Con 79 lecciones son más
-   de 2,000 enunciados, así que se escriben lección por lección.
-
-**Pendientes:**
-
-9. **Orden de construcción.** Propuesta: raíz (agregador, `mvnw`, `README.md`, `CLAUDE.md`, `.gitignore`) →
-   `tutorials/jshell.md` → `01-unit-testing` → lección piloto en `02-language` (`strings` + autoboxing de
-   `basics`) para validar el formato → resto de `02-language`, `03-concurrency` y `04-jvm-internals`.
-10. **🎯 Prioridades.** Propuesta: marcar 🎯 a partir de las
-    [preguntas tipo entrevista](#preguntas-tipo-entrevista). ¿Qué temas conviene atacar primero?
-11. **Alcance de Spring.** Propuesta: queda fuera como framework; se ven sus tripas (servlets, proxies,
-    `@Transactional`, DI, `ServletContainerInitializer`) y JDBC/JPA entran en `12-data`.
-12. **Herramientas externas.** Propuesta: instalar Eclipse MAT, JDK Mission Control, VisualVM, `jextract`,
-    async-profiler y un decompilador (Vineflower o CFR) cuando el tutorial o lab que las usa se construya.

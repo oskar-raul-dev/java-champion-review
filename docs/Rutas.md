@@ -1,0 +1,214 @@
+# Rutas de estudio
+
+Recorridos por el curso según el objetivo: qué lecciones hacer, en qué orden y qué ejercicios de cada una. No hace
+falta hacer el curso entero: elige una ruta y, cuando la termines, sigue por la que la continúa.
+
+- El contenido de cada lección está en [`Temario.md`](Temario.md); las lecciones con código tendrán su guía en
+  [`lessons/`](lessons/README.md). Qué existe hoy y en qué fase llega lo demás: [`CHECKLIST.md`](../CHECKLIST.md#fase-b).
+- Las lecciones marcadas **(Bn)** todavía no existen: llegan en esa fase. Hoy **ninguna lección tiene contenido**,
+  así que todas las rutas están por empezar; el orden del plan (B1 → B12) hace que la ruta 2 sea la primera completa.
+- La **ruta corta** depende de los 🎯, que todavía no están marcados (decisión 10 de
+  [`Decisions.md`](Decisions.md#pendientes)). Por ahora usa las lecciones de las
+  [preguntas tipo entrevista](Temario.md#preguntas-tipo-entrevista).
+
+**Salto rápido:** [Cómo leer una ruta](#cómo-leer-una-ruta) · [Mapa](#mapa) · [1 · Corta](#1--corta) ·
+[2 · Lenguaje](#2--lenguaje-moderno) · [3 · Concurrencia](#3--concurrencia-a-fondo) ·
+[4 · JVM](#4--jvm-y-diagnóstico) · [5 · Backend](#5--backend-sin-framework) ·
+[6 · Build](#6--build-empaquetado-y-herramientas) · [7 · Diseño](#7--diseño-pruebas-y-calidad) ·
+[8 · Legacy](#8--legacy-y-migraciones) · [9 · Entrevista](#9--entrevista) · [10 · Completa](#10--completa)
+
+## Cómo leer una ruta
+
+En cada paso se dice qué hacer en la lección con estas medidas, de menos a más:
+
+| Medida | Qué incluye | Cuánto es, en una lección de 25 a 40 + ⚡ |
+|---|---|---|
+| **🎯** | Solo los ejercicios prioritarios (la ruta corta) | De 0 a 6 |
+| **Lectura** | La guía de la lección y su `Main.java`, sin ejercicios | — |
+| **Núcleo** | Los 🟢 y 🟡, más todos los 🎤 | Unos dos tercios: de 17 a 28 |
+| **Núcleo + ⚡** | Lo anterior y el miniproyecto que la cierra | De 18 a 29 |
+| **Todo** | Todos los ejercicios y el ⚡ | De 26 a 41 |
+
+Las lecciones de un paso se hacen en el orden en que aparecen. En los tutoriales, "todo" son sus ejercicios y su
+`check.sh` en verde.
+
+## Mapa
+
+| Ruta | Para quién | Secciones | Hoy |
+|---|---|---|---|
+| [1 · Corta](#1--corta) | Quien tiene una entrevista senior en pocos días | `tutorials`, `02`, `03`, `04`, `12` | ⬜️ (B1–B8) |
+| [2 · Lenguaje moderno](#2--lenguaje-moderno) | La base de todas las demás: de Java 8 a 21 | `tutorials`, `01`, `02` | ⬜️ (B1–B3) |
+| [3 · Concurrencia a fondo](#3--concurrencia-a-fondo) | Quien escribe código concurrente | `02`, `03`, `09`, `26` | ⬜️ (B2–B12) |
+| [4 · JVM y diagnóstico](#4--jvm-y-diagnóstico) | Rendimiento, memoria, GC e incidentes en producción | `tutorials`, `04`, `05`, `22`, `26` | ⬜️ (B1–B12) |
+| [5 · Backend sin framework](#5--backend-sin-framework) | Entender lo que Spring hace por debajo | `03`, `05`, `11`, `12`, `13`, `15` | ⬜️ (B2–B9) |
+| [6 · Build, empaquetado y herramientas](#6--build-empaquetado-y-herramientas) | Quien mantiene builds y pipelines | `tutorials`, `06`, `07`, `17`–`21`, `24` | ⬜️ (B1–B11) |
+| [7 · Diseño, pruebas y calidad](#7--diseño-pruebas-y-calidad) | Revisiones de código y diseño | `15`, `16`, `17`, Effective Java | ⬜️ (B2–B9) |
+| [8 · Legacy y migraciones](#8--legacy-y-migraciones) | Proyectos en 8 u 11, `javax`, JUnit 4, Ant | `07`, `11`, `16`, `20`, `23` | ⬜️ (B2–B11) |
+| [9 · Entrevista](#9--entrevista) | Preparar una entrevista senior completa | Las 🎤 de todo el curso, `25` | ⬜️ (B1–B11) |
+| [10 · Completa](#10--completa) | Todo el curso | Todas | ⬜️ (B1–B12) |
+
+Las rutas 3 a 8 comparten el [bloque común](#bloque-común-de-lenguaje); la 2 lo contiene entero.
+
+---
+
+## 1 · Corta
+
+Lo que más se pregunta en una entrevista senior de Java, en el menor tiempo. Sale de las
+[preguntas tipo entrevista](Temario.md#preguntas-tipo-entrevista); cuando se marquen los 🎯 (decisión 10), la medida
+de cada paso baja a 🎯.
+
+| Paso | Qué | Medida |
+|---|---|---|
+| 1 | `tutorials/01-jshell` **(B1)** | Hasta abrir el curso en jshell |
+| 2 | `basics` (dinero, boxing), `strings`, `oop` (`equals`/`hashCode`), `collections` (`HashMap`), `exceptions` **(B2, B3)** | 🟢 y 🎤 |
+| 3 | `jmm`, `locks`, `executors`, `loom` **(B4)** | 🟢 y 🎤 |
+| 4 | `memory`, `gc` y `tutorials/05-clidebug` (el incidente en cinco partes) **(B5)** | 🎤 |
+| 5 | `persistence` (`@Transactional`, N+1) **(B8)** | 🎤 |
+
+**Al terminar:** respuestas con código detrás para las preguntas de lenguaje, concurrencia, memoria e incidentes que
+más salen. **Sigue con:** la [ruta 9](#9--entrevista).
+
+## 2 · Lenguaje moderno
+
+El lenguaje de 8 a 21 a fondo, con su bytecode; es la base de todas las demás rutas.
+
+| Paso | Qué | Medida |
+|---|---|---|
+| 1 | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` **(B1)** | Todos sus ejercicios |
+| 2 | `01-unit-testing` **(B2)**: desde aquí todo se demuestra con pruebas | Todo |
+| 3 | `strings` **(B2)**, `basics`, `oop`, `immutability` **(B3)** | Núcleo + ⚡ |
+| 4 | `patterns`, `generics`, `exceptions` **(B3)** | Núcleo + ⚡ |
+| 5 | `collections`, `functional` **(B3)** | Núcleo + ⚡ |
+| 6 | `datetime`, `io`, `serialization` **(B3)** | Núcleo + ⚡ |
+| 7 | `26 · language25` y `apis25` (lo que viene después de 21) **(B12)** | Opcional |
+
+**Al terminar:** escribes Java 21 idiomático y sabes qué genera javac para cada construcción. **Sigue con:** la ruta
+de tu objetivo (3 a 9).
+
+### Bloque común de lenguaje
+
+Lo mínimo del lenguaje para las rutas 3 a 8, si no hiciste la 2: `01-unit-testing` y `strings` **(B2)**, y `basics`,
+`oop`, `patterns`, `generics`, `exceptions`, `collections` y `functional` **(B3)**, en **núcleo**. Por eso la columna
+"Hoy" del [mapa](#mapa) de esas rutas empieza en B2.
+
+## 3 · Concurrencia a fondo
+
+El modelo de memoria, las primitivas, los pools, los hilos virtuales y la resiliencia.
+
+| Paso | Qué | Medida |
+|---|---|---|
+| 1 | [Bloque común](#bloque-común-de-lenguaje), más `immutability` | Núcleo |
+| 2 | Las 7 lecciones de `03-concurrency`, en orden **(B4)** | Todo |
+| 3 | `09 · sockets` (los seis modelos de servidor) **(B7)** | Núcleo + ⚡ |
+| 4 | `26 · concurrency25` (scoped values, structured concurrency) **(B12)** | Núcleo |
+
+**Al terminar:** el ⚡ de `concurrencyproblems` (ascensores) y el de `sockets` (C10K) están a tu alcance.
+
+## 4 · JVM y diagnóstico
+
+La JVM por dentro y la CLI del JDK para mirar una JVM viva y responder a incidentes.
+
+| Paso | Qué | Medida |
+|---|---|---|
+| 1 | [Bloque común](#bloque-común-de-lenguaje) y `tutorials/03-decompile` | Núcleo |
+| 2 | `classloading`, `bytecode`, `memory`, `gc`, `jit` **(B5)** | Núcleo + ⚡ |
+| 3 | `tutorials/04-clidiagnostics`, `05-clidebug`, `06-climisc` con las apps víctima de `22-cli-labs` **(B5)** | Todo |
+| 4 | `05 · agents` **(B6)** | Núcleo |
+| 5 | `26 · jvm25` y `ffm` **(B12)** | Núcleo |
+
+**Al terminar:** las Olimpiadas GC y el Forense JVM; el 🐉 (intérprete de bytecode) queda cerca.
+
+## 5 · Backend sin framework
+
+Lo que Spring y Hibernate hacen por debajo, en Java puro: proxies, anotaciones, servlets, JDBC, transacciones y
+logging.
+
+| Paso | Qué | Medida |
+|---|---|---|
+| 1 | [Bloque común](#bloque-común-de-lenguaje), más `datetime` e `io` | Núcleo |
+| 2 | `reflection`, `annotations`, `mapping` **(B6)** | Núcleo + ⚡ de `reflection` / `annotations` (mini DI) |
+| 3 | `httpraw`, `servlets` **(B8)** | Núcleo + ⚡ (mini servlet container) |
+| 4 | `persistence`, `dataaccess` **(B8)** | Núcleo + ⚡ de `persistence` |
+| 5 | `logging` **(B8)** | Núcleo |
+| 6 | `03 · resilience` **(B4)** y `15 · architecture` **(B9)** | Núcleo + ⚡ de `architecture` |
+
+**Al terminar:** un servicio hexagonal con adaptadores HTTP y JDBC, sin framework, y las respuestas sobre
+`@Transactional`, N+1 y proxies.
+
+## 6 · Build, empaquetado y herramientas
+
+Del `javac` a pelo a un pipeline de CI, pasando por JAR, módulos, Maven, Gradle y Ant.
+
+| Paso | Qué | Medida |
+|---|---|---|
+| 1 | `tutorials/02-clibuild` **(B1)** | Todo |
+| 2 | `06 · jar`, `07 · modules` **(B6)** | Núcleo + ⚡ de `jar` |
+| 3 | `18 · maven`, `mavenadvanced` **(B10)** | Núcleo + ⚡ |
+| 4 | `19 · gradle`, `gradleadvanced`, `20 · ant` **(B10)** | Núcleo |
+| 5 | `17 · coverage`, `codequality` **(B9)** y `21 · javadoc` **(B10)** | Núcleo |
+| 6 | `24 · jenkins` **(B11)** | Núcleo + ⚡ |
+
+**Al terminar:** el pipeline del repo en Jenkins, con matriz de JDK y quality gate.
+
+## 7 · Diseño, pruebas y calidad
+
+Para revisiones de código y entrevistas de diseño.
+
+| Paso | Qué | Medida |
+|---|---|---|
+| 1 | [Bloque común](#bloque-común-de-lenguaje) y [`EffectiveJava.md`](EffectiveJava.md) | Núcleo y lectura |
+| 2 | `solid`, `gof`, `peaa`, `architecture` **(B9)** | Núcleo + ⚡ de `solid` / `gof` |
+| 3 | `junit`, `mockito`, `testingtools`, `pitest` **(B9)** | Núcleo |
+| 4 | `coverage`, `codequality` **(B9)** | Núcleo + ⚡ |
+
+**Al terminar:** rescatas una clase dios con pruebas de caracterización y la refactorizas con patrones.
+
+## 8 · Legacy y migraciones
+
+Para proyectos que siguen en 8 u 11, con `javax`, JUnit 4 o builds de Ant.
+
+| Paso | Qué | Medida |
+|---|---|---|
+| 1 | [Bloque común](#bloque-común-de-lenguaje) y [`LegacyJdks.md`](LegacyJdks.md) | Núcleo y lectura |
+| 2 | `07 · modules` (migración 8 → 11 → 17) **(B6)** | Núcleo |
+| 3 | `11 · servlets` (`javax` → `jakarta`) **(B8)** | Núcleo |
+| 4 | `16 · junit` (de JUnit 3/4 a 6) **(B9)** | Núcleo + ⚡ |
+| 5 | `20 · ant` (migrar a Maven y Gradle) **(B10)** | Núcleo + ⚡ |
+| 6 | `23 · versions` **(B11)** | Todo |
+
+**Al terminar:** sabes migrar un servicio de Java 8 a 21 paso a paso, con las JDK reales.
+
+## 9 · Entrevista
+
+Las preguntas típicas, el código en vivo y la revisión de PRs.
+
+| Paso | Qué | Medida |
+|---|---|---|
+| 1 | [Ruta 1](#1--corta) | 🎯 |
+| 2 | Los 🎤 de todas las lecciones (cada `Exercises.md` los lista al inicio) | 🎤 |
+| 3 | Las [preguntas tipo entrevista](Temario.md#preguntas-tipo-entrevista), una por una, con su lección | Lectura |
+| 4 | `03 · concurrencyproblems` (ascensores, fan-out) **(B4)** | 🟠 y ⚡ |
+| 5 | `25 · livecoding` **(B11)** | Todo |
+
+**Al terminar:** cinco simulacros cronometrados de 35 minutos y respuestas con código detrás.
+
+## 10 · Completa
+
+Todo el curso, en el orden del plan de fases (que respeta las dependencias entre secciones, no el número de la
+sección).
+
+| Paso | Qué | Medida |
+|---|---|---|
+| 1 | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` **(B1)** | Todo |
+| 2 | `01-unit-testing` y las 12 lecciones de `02-language` **(B2, B3)** | Todo |
+| 3 | `03-concurrency` **(B4)** | Todo |
+| 4 | `04-jvm-internals`, tutoriales `04` a `06` y `22-cli-labs` **(B5)** | Todo |
+| 5 | `05-metaprogramming`, `06-packaging`, `07-modules` **(B6)** | Todo |
+| 6 | `08-jdk-apis`, `09-sockets`, `10-gui` **(B7)** | Todo |
+| 7 | `11-web`, `12-data`, `13-logging`, `14-libraries` **(B8)** | Todo |
+| 8 | `15-design`, `16-testing`, `17-quality` **(B9)** | Todo |
+| 9 | `18-maven`, `19-gradle`, `20-ant`, `21-docs` **(B10)** | Todo |
+| 10 | `23-legacy-jdks`, `24-ci`, `25-interview` **(B11)** | Todo |
+| 11 | `26-java25` y el 🐉 **(B12)** | Todo |
+
+**Al terminar:** el curso completo, de 79 entradas, y el 🐉 (intérprete de bytecode).
