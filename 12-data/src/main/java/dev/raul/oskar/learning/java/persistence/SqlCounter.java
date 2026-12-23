@@ -13,7 +13,7 @@ public final class SqlCounter implements StatementInspector {
 
     private static final long serialVersionUID = 1L;
 
-    private final List<String> statements = new CopyOnWriteArrayList<>();
+    private final CopyOnWriteArrayList<String> statements = new CopyOnWriteArrayList<>(); // serializable, como pide StatementInspector
 
     @Override
     public String inspect(String sql) {

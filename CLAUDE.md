@@ -138,6 +138,10 @@ to the README lesson table, and apply the sync rules above. The definition of do
   declares a repository with an expired certificate, and Maven warned on every `17-quality` build.
 - `17-quality` verify prints one PMD warning ("Adding current platform jrt-fs.jar"): harmless, the platform is JDK 21.
   Its test classpath excludes Checkstyle's Saxon 13 because PMD 7 needs Saxon 12.
+- `./mvnw -q` hides compiler warnings: check "zero warnings" with a plain `./mvnw clean verify` and grep `[WARNING]`.
+  The only expected ones are that PMD line and the skipped test of `junit` (aborted on purpose).
+- `12-data` declares `spotbugs-annotations` and `error_prone_annotations` as `provided`: JDBI's classes use them, and
+  without the jars javac warns "Cannot find annotation method".
 
 ## Git
 

@@ -190,9 +190,13 @@ class VictimsTest {
         }
 
         @Override
-        public void close() throws InterruptedException {
+        public void close() {
             process.destroyForcibly();
-            process.waitFor(10, TimeUnit.SECONDS);
+            try {
+                process.waitFor(10, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt(); // un close() que lanza InterruptedException hace avisar a -Xlint:try
+            }
         }
     }
 

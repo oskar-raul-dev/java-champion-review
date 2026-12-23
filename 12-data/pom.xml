@@ -26,6 +26,16 @@
         <!-- Fijadas en RC 16 para persistence (docs/Versions.md) -->
         <h2.version>2.6.260</h2.version>
         <hibernate.version>7.4.18.Final</hibernate.version>
+        <!-- Fijadas para dataaccess (B8): el mismo catálogo con cuatro librerías, un pool y migraciones -->
+        <jdbi.version>3.56.0</jdbi.version>
+        <mybatis.version>3.6.0</mybatis.version>
+        <jooq.version>3.21.10</jooq.version>
+        <hikaricp.version>7.1.0</hikaricp.version>
+        <flyway.version>13.15.0</flyway.version>
+        <slf4j.version>2.0.20</slf4j.version>
+        <!-- Las mismas de 17-quality: anotaciones que usa JDBI en sus clases (opcionales para él) -->
+        <spotbugs.version>4.10.5</spotbugs.version>
+        <errorprone.version>2.54.0</errorprone.version>
 
         <!-- Lección que corre exec:java por defecto; se cambia con -Dlesson=<paquete> -->
         <lesson>persistence</lesson>
@@ -55,6 +65,59 @@
             <groupId>org.hibernate.orm</groupId>
             <artifactId>hibernate-core</artifactId>
             <version>${hibernate.version}</version>
+        </dependency>
+        <!-- dataaccess: JDBI 3 (API fluida y SQL Objects), MyBatis, jOOQ (edición open source, sin generar código) -->
+        <dependency>
+            <groupId>org.jdbi</groupId>
+            <artifactId>jdbi3-core</artifactId>
+            <version>${jdbi.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.jdbi</groupId>
+            <artifactId>jdbi3-sqlobject</artifactId>
+            <version>${jdbi.version}</version>
+        </dependency>
+        <!-- JDBI anota sus clases con @SuppressFBWarnings y @GuardedBy y no trae los jars: sin ellos, javac avisa
+             "Cannot find annotation method" al leer sus .class. Solo hacen falta al compilar -->
+        <dependency>
+            <groupId>com.github.spotbugs</groupId>
+            <artifactId>spotbugs-annotations</artifactId>
+            <version>${spotbugs.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.google.errorprone</groupId>
+            <artifactId>error_prone_annotations</artifactId>
+            <version>${errorprone.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mybatis</groupId>
+            <artifactId>mybatis</artifactId>
+            <version>${mybatis.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.jooq</groupId>
+            <artifactId>jooq</artifactId>
+            <version>${jooq.version}</version>
+        </dependency>
+        <!-- El pool de conexiones y las migraciones -->
+        <dependency>
+            <groupId>com.zaxxer</groupId>
+            <artifactId>HikariCP</artifactId>
+            <version>${hikaricp.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+            <version>${flyway.version}</version>
+        </dependency>
+        <!-- Un backend de SLF4J (Hikari, Flyway, JDBI y Hibernate lo usan) con nivel warn: simplelogger.properties -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${slf4j.version}</version>
+            <scope>runtime</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>

@@ -1316,7 +1316,7 @@ Lombok.
 ### 12 · `dataaccess` — Más allá de JPA (SQL mappers, DSLs, JDO y otros ORM)
 
 **Pregunta:** ¿Qué hay más allá de JPA y cuándo conviene cada opción?
-**Lección:** 53 de 79 · **Sección:** `12-data` · **Fase:** B8 · **Estado:** pendiente
+**Lección:** 53 de 79 · **Sección:** `12-data` · **Fase:** B8 · **Estado:** listo · **Guía:** [`02-dataaccess.md`](lessons/12-data/02-dataaccess.md)
 **⚡:** La misma app con JDBC, JDBI, MyBatis, jOOQ, JPA y JDO: SQL generado, consultas por petición y benchmark
 
 El mismo dominio (catálogo de productos y órdenes) implementado con cada familia, para comparar el SQL que se
@@ -2393,7 +2393,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
 | 52 | `persistence` 🎯 | Reproducir y arreglar los bugs del `OrderService`: duplicados por check-then-act, publicar antes del commit, `@Data` en entidades, N+1 | 25 | B8 | listo |
-| 53 | `dataaccess` | La misma app con JDBC, JDBI, MyBatis, jOOQ, JPA y JDO: SQL generado, consultas por petición y benchmark | — | B8 | pendiente |
+| 53 | `dataaccess` | La misma app con JDBC, JDBI, MyBatis, jOOQ, JPA y JDO: SQL generado, consultas por petición y benchmark | 25 | B8 | listo |
 
 **`13-logging`**
 

@@ -1,7 +1,6 @@
 package dev.raul.oskar.learning.java.generics;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -28,6 +27,7 @@ public final class HeapPollution {
      * se llama desde otro método genérico. El llamador espera {@code String[]} y recibe un {@code ClassCastException}.
      */
     @SafeVarargs // mentira a propósito: este método NO es seguro (expone el arreglo)
+    @SuppressWarnings("varargs") // javac la detecta y avisa "could cause heap pollution": aquí el aviso es la lección
     static <T> T[] unsafeToArray(T... items) {
         return items;
     }
@@ -43,6 +43,10 @@ public final class HeapPollution {
     /** Varargs genérico seguro: no escribe en el arreglo ni lo deja escapar, solo lo lee. */
     @SafeVarargs
     public static <T> List<T> listOf(T... items) {
-        return List.copyOf(Arrays.asList(items));
+        List<T> copy = new ArrayList<>(items.length);
+        for (T item : items) { // solo lee el arreglo: pasarlo entero a otro método haría avisar a javac
+            copy.add(item);
+        }
+        return List.copyOf(copy);
     }
 }

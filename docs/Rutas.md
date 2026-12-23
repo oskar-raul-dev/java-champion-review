@@ -134,7 +134,7 @@ logging.
 | 1 | [Bloque común](#bloque-común-de-lenguaje), más `datetime` e `io` | Núcleo |
 | 2 | `reflection`, `annotations`, `mapping` | Núcleo + ⚡ de `reflection` / `annotations` (mini DI) |
 | 3 | `httpraw`, `servlets` | Núcleo + ⚡ (mini servlet container) |
-| 4 | `persistence`, `dataaccess` **(B8)** | Núcleo + ⚡ de `persistence` |
+| 4 | `persistence`, `dataaccess` | Núcleo + ⚡ de `persistence` |
 | 5 | `logging` **(B8)** | Núcleo |
 | 6 | `03 · resilience` y `15 · architecture` | Núcleo + ⚡ de `architecture` |
 
