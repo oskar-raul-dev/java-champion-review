@@ -94,7 +94,7 @@ de tu objetivo (3 a 9).
 ### Bloque común de lenguaje
 
 Lo mínimo del lenguaje para las rutas 3 a 8, si no hiciste la 2: `01-unit-testing`, `strings`, y `basics`,
-`oop`, `patterns`, `generics`, `exceptions`, `collections` y `functional` **(B3)**, en **núcleo**. Por eso la columna
+`oop`, `patterns`, `generics`, `exceptions`, `collections` y `functional`, en **núcleo** (✅ completo desde el 23 de diciembre de 2026). Por eso la columna
 "Hoy" del [mapa](#mapa) de esas rutas empieza en B2.
 
 ## 3 · Concurrencia a fondo

@@ -468,7 +468,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 ### 02 · `generics` — Erasure, comodines y PECS
 
 **Pregunta:** ¿Qué borra el erasure y qué sobrevive?
-**Lección:** 13 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**Lección:** 13 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** listo · **Guía:** [`06-generics.md`](lessons/02-language/06-generics.md)
 **⚡:** Contenedor de dependencias tipado con type tokens y super type tokens (`TypeRef<List<Order>>`), cotas recursivas y PECS en su API, sin un solo cast sin comprobar ni `@SuppressWarnings` en el código de usuario
 
 - Erasure: qué se borra, qué queda en la firma (`Signature` en el `.class`), bridge methods con `javap`.
@@ -2303,7 +2303,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 10 | `oop` 🎯 | Evaluador de expresiones con records + sealed + switch, sin Visitor | 28 | B3 | listo |
 | 11 | `immutability` | `Money` y `Order` inmutables a prueba de todo: copias defensivas, colecciones no modificables y builders que validan, con una batería de pruebas que intenta romperlos (reflexión excluida) y una prueba de publicación segura entre hilos | 25 | B3 | listo |
 | 12 | `patterns` | Evaluador de expresiones con records + sealed + switch, sin Visitor | 25 | B3 | listo |
-| 13 | `generics` | Contenedor de dependencias tipado con type tokens y super type tokens (`TypeRef<List<Order>>`), cotas recursivas y PECS en su API, sin un solo cast sin comprobar ni `@SuppressWarnings` en el código de usuario | — | B3 | pendiente |
+| 13 | `generics` | Contenedor de dependencias tipado con type tokens y super type tokens (`TypeRef<List<Order>>`), cotas recursivas y PECS en su API, sin un solo cast sin comprobar ni `@SuppressWarnings` en el código de usuario | 25 | B3 | listo |
 | 14 | `exceptions` 🎯 | Jerarquía de errores de la tienda con traducción entre capas y un `Result<T, E>` sellado; un registro de fallos que conserva `cause` y `suppressed`, comparado con JMH contra excepciones sin stack trace | 25 | B3 | listo |
 | 15 | `collections` 🎯 | `HashMap` propio con treeify, comparado con el del JDK | 26 | B3 | listo |
 | 16 | `functional` 🎯 | Librería de Gatherers propios (ventanas, dedupe, rate limit) | 25 | B3 | listo |

@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 474 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 399 de las lecciones); con JDK 25
+Estado actual: 491 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 416 de las lecciones); con JDK 25
 se suman las 5 de humo de `26-java25`. Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
@@ -83,7 +83,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 |---|---|---|---|---|
 | [`tutorials/`](tutorials/) | [Tutoriales de herramientas del JDK](docs/Temario.md#tutorials) | 0 · sin build | `01-jshell`, `02-clibuild`, `03-decompile`, `04-clidiagnostics`, `05-clidebug`, `06-climisc` | 🟡 2 de 6 (fase B1, B5) |
 | [`01-unit-testing/`](01-unit-testing/) | [Pruebas unitarias desde el día uno](docs/Temario.md#01-unit-testing) | 1 · Maven simple | `unittesting` | ✅ 1 de 1 (fase B2) |
-| [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | 🟡 8 de 12 (fase B2, B3) |
+| [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | 🟡 9 de 12 (fase B2, B3) |
 | [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | 🟡 5 de 7 (fase B4) |
 | [`04-jvm-internals/`](04-jvm-internals/) | [La JVM por dentro](docs/Temario.md#04-jvm-internals) | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | 🟡 2 de 5 (fase B5) |
 | [`05-metaprogramming/`](05-metaprogramming/) | [Metaprogramación](docs/Temario.md#05-metaprogramming) | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | ⬜️ fase B6 |
@@ -138,6 +138,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 10 | [`oop`](docs/lessons/02-language/03-oop.md) | Orden de inicialización, clases anidadas, contrato de `equals`/`hashCode`, records, sealed y enums | 28 | 02, 08, 11, 14, 17, 23 |
 | 11 | [`immutability`](docs/lessons/02-language/04-immutability.md) | `final` frente a inmutable, copias defensivas, vista frente a copia, fuga de `this`, value-based, campos `final` y JMM | 25 | — |
 | 12 | [`patterns`](docs/lessons/02-language/05-patterns.md) | Switch expresión, `instanceof` con patrón, patrones de record y guardas, exhaustividad con sealed, programación orientada a datos | 25 | — |
+| 13 | [`generics`](docs/lessons/02-language/06-generics.md) | Erasure, firmas y bridge methods, invarianza, PECS, captura, contaminación del heap, type tokens, cotas recursivas | 25 | — |
 | 14 | [`exceptions`](docs/lessons/02-language/07-exceptions.md) | try-with-resources y suprimidas, trampas de `finally`, rethrow preciso, traducción entre capas, costo de la pila, helpful NPE | 25 | 03, 06, 11, 14, 18, 21 |
 | 15 | [`collections`](docs/lessons/02-language/08-collections.md) | `HashMap` por dentro y treeify, LRU con `LinkedHashMap`, `TreeMap`, top-k con heap, comparadores, fail-fast, Sequenced Collections | 26 | 01, 08, 12, 15, 19, 22 |
 | 16 | [`functional`](docs/lessons/02-language/09-functional.md) | Lambdas en bytecode, `Optional`, pereza de los streams, `Spliterator`, colectores, parallel streams y el common pool | 25 | 03, 08, 12, 15, 18, 21 |
