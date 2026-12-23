@@ -52,8 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 7 · Diseño: `15 · architecture`.
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 7 · Diseño: `16 · mockito`.
+`15-design` quedó completa. La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no
+bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -296,7 +297,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`12-data`](#12-data) | ✅ | ✅ Maven | 🟡 1/2 | 🟡 1/2 | 🟡 1/2 | ➖ | B8 | `EN CREACIÓN` |
 | [`13-logging`](#13-logging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
 | [`14-libraries`](#14-libraries) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
-| [`15-design`](#15-design) | ✅ | ✅ Maven | 🟡 3/4 | 🟡 3/4 | 🟡 3/4 | ➖ | B9 | `EN CREACIÓN` |
+| [`15-design`](#15-design) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
 | [`16-testing`](#16-testing) | ✅ | ✅ Maven | 🟡 1/4 | 🟡 1/4 | 🟡 1/4 | ➖ | B9 | `EN CREACIÓN` |
 | [`17-quality`](#17-quality) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B9 | `PENDIENTE` |
 | [`18-maven`](#18-maven) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
@@ -486,7 +487,7 @@ Diseño: SOLID, patrones y arquitectura en core Java.
 | 56 | `solid` | ✅ | ✅ 23 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
 | 57 | `gof` | ✅ | ✅ 19 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
 | 58 | `peaa` | ✅ | ✅ 9 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
-| 59 | `architecture` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
+| 59 | `architecture` | ✅ | ✅ 10 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
 
 ### 16-testing
 
@@ -748,3 +749,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 8: lección `ant` (`20-ant/build.xml` con 8 targets, tutorial README, `check.sh` con 15 comprobaciones, 25 ejercicios + ⚡ migrar Ant + Ivy; guía). Ant 1.10.18 instalado con SDKMAN y fijado en `docs/Versions.md` y `CLAUDE.md`.
 - **2026-12-23** · Ruta 8 · Legacy completa: lección `versions` (`Probes` con seis rupturas, `Migration` que los corre en las cinco LTS, `jdeps` y `jdeprscan`, `Releases`; 21 pruebas; 25 ejercicios + ⚡ migrar una app de 8 a 21; guía). Tag `ruta-8`.
 - **2026-12-23** · Ruta 7: lección `peaa` (`TransactionScript`, `ProductGateway`, `ActiveProduct`, `ProductMapper` con Identity Map, `UnitOfWork`, `LazyLines`, `Money`, `Customers`; 9 pruebas sobre H2; 25 ejercicios + ⚡ mini ORM; guía). H2 agregado a `15-design` con la versión de `12-data`.
+- **2026-12-23** · Ruta 7: lección `architecture` (dominio con agregado y eventos, `PlaceOrder`, adaptadores de memoria, JDBC, HTTP y CLI, `EventSourcedCart`; 10 pruebas con regla de dependencias por imports; 25 ejercicios + ⚡ hexagonal + DDD; guía). `15-design` completa.

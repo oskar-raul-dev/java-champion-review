@@ -1584,7 +1584,7 @@ qué hacen JPA, Hibernate y Spring Data por debajo.
 ### 15 · `architecture` — Arquitectura dentro de un proceso Java
 
 **Pregunta:** ¿Cómo organizo un sistema en capas, hexagonal o DDD sin framework?
-**Lección:** 59 de 79 · **Sección:** `15-design` · **Fase:** B9 · **Estado:** pendiente
+**Lección:** 59 de 79 · **Sección:** `15-design` · **Fase:** B9 · **Estado:** listo · **Guía:** [`04-architecture.md`](lessons/15-design/04-architecture.md)
 **⚡:** Hexagonal + DDD: el mismo dominio con adaptadores CLI, HTTP y JDBC, reglas en ArchUnit y circuit breaker propio
 
 - Capas, **hexagonal (puertos y adaptadores)**, Clean Architecture y Onion: el mismo dominio con un adaptador de
@@ -2414,7 +2414,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 56 | `solid` 🎯 | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | 25 | B9 | listo |
 | 57 | `gof` 🎯 | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | 25 | B9 | listo |
 | 58 | `peaa` | **Mini ORM** sobre JDBC: Data Mapper + Unit of Work + Identity Map + Lazy Load + Optimistic Lock, configurado con anotaciones | 25 | B9 | listo |
-| 59 | `architecture` | Hexagonal + DDD: el mismo dominio con adaptadores CLI, HTTP y JDBC, reglas en ArchUnit y circuit breaker propio | — | B9 | pendiente |
+| 59 | `architecture` | Hexagonal + DDD: el mismo dominio con adaptadores CLI, HTTP y JDBC, reglas en ArchUnit y circuit breaker propio | 25 | B9 | listo |
 
 **`16-testing`**
 
