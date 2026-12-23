@@ -134,7 +134,9 @@ class GcTest {
                 GcKind.SERIAL, List.of("Copy", "MarkSweepCompact"),
                 GcKind.PARALLEL, List.of("PS Scavenge", "PS MarkSweep"),
                 GcKind.G1, List.of("G1 Young Generation", "G1 Old Generation"),
-                GcKind.ZGC, List.of("ZGC Cycles", "ZGC Pauses"),               // sin -XX:+ZGenerational en 21
+                GcKind.ZGC, FEATURE >= 23                                       // generacional por defecto desde 23
+                        ? List.of("ZGC Minor Cycles", "ZGC Major Cycles")
+                        : List.of("ZGC Cycles", "ZGC Pauses"),                  // sin -XX:+ZGenerational en 21
                 GcKind.SHENANDOAH, List.of("Shenandoah Cycles", "Shenandoah Pauses"));
 
         @ParameterizedTest

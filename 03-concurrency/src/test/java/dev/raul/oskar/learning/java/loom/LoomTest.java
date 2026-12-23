@@ -54,6 +54,11 @@ class LoomTest {
             Duration pinned = Pinning.sleepInsideSynchronized(200, Duration.ofMillis(20));
             Duration unpinned = Pinning.sleepInsideReentrantLock(200, Duration.ofMillis(20));
             // Con pinning: ~200 × 20 ms / carriers. Sin pinning: poco más de 20 ms.
+            if (Runtime.version().feature() >= 24) {
+                // JEP 491 (Java 24): synchronized ya no fija el carrier; con JDK 25 se ve el arreglo
+                assertThat(pinned).isLessThan(Duration.ofMillis(200L * 20 / carriers / 2));
+                return;
+            }
             assertThat(pinned).isGreaterThanOrEqualTo(Duration.ofMillis(200L * 20 / carriers / 2));
             assertThat(pinned).isGreaterThan(unpinned.multipliedBy(3));
         }

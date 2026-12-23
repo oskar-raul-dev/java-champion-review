@@ -1539,7 +1539,7 @@ clásica, la versión con Java moderno (lambdas, records, sealed, enums) y **dó
 ### 15 · `gof` — Patrones de diseño (los 23 del GoF)
 
 **Pregunta:** ¿Qué patrón uso, cómo se ve en Java moderno y dónde está en el JDK?
-**Lección:** 57 de 79 · **Sección:** `15-design` · **Fase:** B9 · **Estado:** pendiente
+**Lección:** 57 de 79 · **Sección:** `15-design` · **Fase:** B9 · **Estado:** listo · **Guía:** [`02-gof.md`](lessons/15-design/02-gof.md)
 **⚡:** Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones
 **🎯 Prioritaria** (ruta corta): los nueve patrones más preguntados y cuándo no usarlos
 
@@ -2412,7 +2412,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
 | 56 | `solid` 🎯 | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | 25 | B9 | listo |
-| 57 | `gof` 🎯 | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | — | B9 | pendiente |
+| 57 | `gof` 🎯 | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | 25 | B9 | listo |
 | 58 | `peaa` | **Mini ORM** sobre JDBC: Data Mapper + Unit of Work + Identity Map + Lazy Load + Optimistic Lock, configurado con anotaciones | — | B9 | pendiente |
 | 59 | `architecture` | Hexagonal + DDD: el mismo dominio con adaptadores CLI, HTTP y JDBC, reglas en ArchUnit y circuit breaker propio | — | B9 | pendiente |
 

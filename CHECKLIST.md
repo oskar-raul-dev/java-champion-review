@@ -52,8 +52,11 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 18 (`15 · gof`): las 18 entradas de
-la ruta corta, con `strings` (lista) como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
+👉 **Sigue:** [RC](#rc-en-detalle) quedó completa el 23 de diciembre de 2026: las 18 entradas de la ruta corta están
+listas y la [ruta 1](docs/Rutas.md#1--corta) se puede estudiar entera. Lo siguiente es la **revisión del piloto con el
+usuario** ([B2, paso 5](#b2-en-detalle)): `strings` y las lecciones de RC como muestra del formato. Lo que cambie se
+aplica a la plantilla, a `CLAUDE.md` y a la definición de "lista". Después se retoman las fases en orden, desde
+[B1](#b1-en-detalle). B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
 El contenido de cada lección está en [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice ⚡ y fase de cada
@@ -93,7 +96,7 @@ fija una **cadencia por tanda**, para que cada commit deje el curso usable y los
 | **H2 · Formato validado** | B2 | `unittesting` y `strings` completas, la primera guía | **Revisión del piloto con el usuario** ([B2, paso 5](#b2-en-detalle)): lo que cambie se aplica a la plantilla, a `CLAUDE.md` y a la definición de "lista" antes de escribir otra lección | `phase-b2` |
 | **H3 · Primera ruta completa** | B3 | **Ruta 2** de punta a punta y el bloque común de las rutas 3 a 8 | Las 12 lecciones de `02-language` cumplen la definición de "lista"; `./mvnw verify` en verde | `phase-b3` |
 | **H4 · Concurrencia y JVM** | B4, B5 | Ruta 4 hasta el paso 3; ruta 3 hasta el paso 2; los tutoriales de diagnóstico | jcstress, JOL, ASM y las herramientas externas fijadas; labs probados con las JDK 8, 11, 17 y 21 | `phase-b4`, `phase-b5` |
-| **H5 · Ruta corta completa** | B6 a B9 | **Rutas 1, 5 y 7** | Las 17 lecciones 🎯 listas, con sus ejercicios 🎯 marcados | `phase-b6` … `phase-b9` |
+| **H5 · Ruta corta completa** | B6 a B9 | **Rutas 1, 5 y 7** | Las 17 lecciones 🎯 listas, con sus ejercicios 🎯 marcados (✅ desde RC, 2026-12-23; las fases B6–B9 se cierran con el resto de sus lecciones) | `phase-b6` … `phase-b9` |
 | **H6 · Herramientas y entrevista** | B10, B11 | **Rutas 6, 8 y 9** | `19-gradle` y `20-ant` construyen fuera del agregador; Jenkins corre el pipeline del repo | `phase-b10`, `phase-b11` |
 | **H7 · Curso completo** | B12 | **Rutas 3, 4 y 10** y el 🐉 | `26-java25` revisado contra la JDK 25 vigente; `./mvnw verify` con JDK 21 y 25 en verde | `phase-b12` |
 
@@ -120,8 +123,8 @@ lección del par; la primera deja su celda ⚡ en `➡️ <otra>`.
 ### Rutas y fases
 
 Revisión de [`docs/Rutas.md`](docs/Rutas.md) del 22 de diciembre de 2026: hay **10 rutas** (corta, lenguaje,
-concurrencia, JVM, backend, build, diseño, legacy, entrevista y completa) y todas siguen en ⬜️ porque ninguna lección
-tiene contenido. Con el orden B1–B12, cada ruta queda completa al cerrar esta fase (con la decisión 22, la ruta 1
+concurrencia, JVM, backend, build, diseño, legacy, entrevista y completa). Al 23 de diciembre de 2026 la **ruta 1 está
+✅ completa** (RC) y las demás avanzan con las lecciones de RC que comparten. Con el orden B1–B12, cada ruta queda completa al cerrar esta fase (con la decisión 22, la ruta 1
 se adelanta: queda completa al terminar [RC](#rc-en-detalle)):
 
 | Fase | Rutas completas | Rutas que avanzan |
@@ -200,8 +203,8 @@ fecha y se actualizan el temario, este plan y [`docs/Rutas.md`](docs/Rutas.md).
 
 ### RC en detalle
 
-Producción de la **ruta corta** antes que el resto (decisión 22): las 17 lecciones 🎯 y el tutorial `01-jshell`, en
-orden de dependencias. Cada fila es una tanda con la [definición de "lista"](#cuándo-una-lección-está-lista-b1-en-adelante)
+**Estado: ✅ completa (2026-12-23).** Producción de la **ruta corta** antes que el resto (decisión 22): las 17
+lecciones 🎯 y el tutorial `01-jshell`, en orden de dependencias. Cada fila es una tanda con la [definición de "lista"](#cuándo-una-lección-está-lista-b1-en-adelante)
 completa (la lección entera, no solo sus ejercicios 🎯). `strings` va primero y es el piloto del formato: lo que se
 ajuste con ella se aplica a las siguientes.
 
@@ -224,7 +227,7 @@ ajuste con ella se aplica a las siguientes.
 | 15 | `T · clidebug` y sus apps víctima en `22-cli-labs` | B5 | — | ✅ |
 | 16 | `12 · persistence` | B8 | Driver JDBC y base de pruebas | ✅ |
 | 17 | `15 · solid` | B9 | — | ✅ |
-| 18 | `15 · gof` | B9 | — | ⬜️ |
+| 18 | `15 · gof` | B9 | — | ✅ |
 
 Las herramientas que solo necesita un ⚡ (JMH, jcstress) se fijan cuando se resuelve el ⚡ en `practice/`, no
 antes: el ⚡ es un enunciado.
@@ -274,7 +277,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`12-data`](#12-data) | ✅ | ✅ Maven | 🟡 1/2 | 🟡 1/2 | 🟡 1/2 | ➖ | B8 | `EN CREACIÓN` |
 | [`13-logging`](#13-logging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
 | [`14-libraries`](#14-libraries) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
-| [`15-design`](#15-design) | ✅ | ✅ Maven | 🟡 1/4 | 🟡 1/4 | 🟡 1/4 | ➖ | B9 | `EN CREACIÓN` |
+| [`15-design`](#15-design) | ✅ | ✅ Maven | 🟡 2/4 | 🟡 2/4 | 🟡 2/4 | ➖ | B9 | `EN CREACIÓN` |
 | [`16-testing`](#16-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B9 | `PENDIENTE` |
 | [`17-quality`](#17-quality) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B9 | `PENDIENTE` |
 | [`18-maven`](#18-maven) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
@@ -462,7 +465,7 @@ Diseño: SOLID, patrones y arquitectura en core Java.
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | 56 | `solid` | ✅ | ✅ 23 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
-| 57 | `gof` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
+| 57 | `gof` | ✅ | ✅ 19 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
 | 58 | `peaa` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 | 59 | `architecture` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 
@@ -701,3 +704,5 @@ Radar de Java 22 a 25.
 - **2026-12-23** · RC 15: tutorial `05-clidebug` (README con 12 apartados, `check.sh` con 34 comprobaciones, 25 ejercicios + ⚡ Forense JVM) y las apps víctima de `22-cli-labs` (`BuggyCheckout`, `Deadlock`, `Contention`, `CpuHog`, `HeapLeak`, `MetaspaceLeak`, `DirectLeak`, `FdLeak`, `PinnedVirtualThreads`; `VictimsTest` con 9 pruebas, estables en tres corridas).
 - **2026-12-23** · RC 16: lección `persistence` (JDBC a mano, `IsolationAnomalies`, `StockLocking`, entidades JPA, `Jpa` sin `persistence.xml`, `SqlCounter`, N+1, `TxManager`/`TxProxy` como `@Transactional` casero; 24 pruebas; 25 ejercicios + ⚡ bugs del `OrderService`; guía). H2 2.6.260 e Hibernate ORM 7.4.18.Final fijadas en `docs/Versions.md`.
 - **2026-12-23** · RC 17: lección `solid` (`LegacyOrderService` con seams y pruebas de caracterización, `Pricing` sellado, `OrderPlacement`, `ShopWiring`, `Shapes`, `Warehouse`, `Demeter`; 23 pruebas; 25 ejercicios + ⚡ rescate de legado parte 1; guía).
+- **2026-12-23** · RC 18: lección `gof` (`Creational`, `Structural`, `Behavioral` con la Tienda y los patrones del JDK; 19 pruebas; 25 ejercicios + ⚡ rescate de legado parte 2; guía). **Ruta corta completa: 18 de 18.**
+- **2026-12-23** · Cierre de RC: `./mvnw verify` en verde con JDK 21 (408 pruebas) y con JDK 25. Con JDK 25, tres pruebas dependen ahora de la versión: `LoomTest` y `VictimsTest` comprueban que el pinning desapareció (JEP 491) y `GcTest` espera los beans de ZGC generacional (por defecto desde 23). `check.sh` de `01-jshell` (38) y `05-clidebug` (34) en verde. Siguiente paso: la revisión del piloto con el usuario.

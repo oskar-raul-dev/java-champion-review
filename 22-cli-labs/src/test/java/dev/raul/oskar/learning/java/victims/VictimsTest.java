@@ -115,6 +115,10 @@ class VictimsTest {
         @Test
         void synchronizedPinsVirtualThreadsInJava21() {
             Finished result = Finished.run(List.of("-Djdk.tracePinnedThreads=short"), "PinnedVirtualThreads");
+            if (Runtime.version().feature() >= 24) { // JEP 491: ya no hay pinning que reportar
+                assertThat(result.output()).doesNotContain("reason:MONITOR").contains("100 tareas de 20 ms");
+                return;
+            }
             assertThat(result.output()).contains("reason:MONITOR").contains("<== monitors:1");
         }
 
