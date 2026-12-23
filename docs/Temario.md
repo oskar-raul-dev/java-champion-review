@@ -598,7 +598,7 @@ Concurrencia. **Build:** nivel 1 · **Fase:** B4 · 7 lecciones.
 ### 03 · `locks` — Sincronización
 
 **Pregunta:** ¿Qué primitiva de sincronización uso?
-**Lección:** 21 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**Lección:** 21 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** listo · **Guía:** [`02-locks.md`](lessons/03-concurrency/02-locks.md)
 **⚡:** Pruebas jcstress que demuestran reordenamientos reales
 **🎯 Prioritaria** (ruta corta): `synchronized` frente a `ReentrantLock`, deadlock y cómo verlo en un thread dump
 
@@ -2316,7 +2316,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
 | 20 | `jmm` 🎯 | Pruebas jcstress que demuestran reordenamientos reales | 25 | B4 | listo |
-| 21 | `locks` 🎯 | Pruebas jcstress que demuestran reordenamientos reales | — | B4 | pendiente |
+| 21 | `locks` 🎯 | Pruebas jcstress que demuestran reordenamientos reales | 25 | B4 | listo |
 | 22 | `concurrentcollections` | Inventario concurrente de la tienda: reservas y liberaciones de stock con `ConcurrentHashMap.compute`, sin sobreventa bajo 64 hilos, comparado con `synchronizedMap` y con una versión rota de check-then-act que la prueba atrapa | — | B4 | pendiente |
 | 23 | `executors` 🎯 | Thread pool propio con work stealing | — | B4 | pendiente |
 | 24 | `loom` 🎯 | Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga | — | B4 | pendiente |
