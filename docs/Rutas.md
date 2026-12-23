@@ -48,7 +48,7 @@ La fase en que se completa cada ruta está en [`CHECKLIST.md`](../CHECKLIST.md#r
 | [5 · Backend sin framework](#5--backend-sin-framework) | Entender lo que Spring hace por debajo | `03`, `05`, `11`, `12`, `13`, `15` | ⬜️ (B2–B9) |
 | [6 · Build, empaquetado y herramientas](#6--build-empaquetado-y-herramientas) | Quien mantiene builds y pipelines | `tutorials`, `06`, `07`, `17`–`21`, `24` | ⬜️ (B1–B11) |
 | [7 · Diseño, pruebas y calidad](#7--diseño-pruebas-y-calidad) | Revisiones de código y diseño | `15`, `16`, `17`, Effective Java | ⬜️ (B2–B9) |
-| [8 · Legacy y migraciones](#8--legacy-y-migraciones) | Proyectos en 8 u 11, `javax`, JUnit 4, Ant | `07`, `11`, `16`, `20`, `23` | ⬜️ (B2–B11) |
+| [8 · Legacy y migraciones](#8--legacy-y-migraciones) | Proyectos en 8 u 11, `javax`, JUnit 4, Ant | `07`, `11`, `16`, `20`, `23` | ✅ |
 | [9 · Entrevista](#9--entrevista) | Preparar una entrevista senior completa | Las 🎤 de todo el curso, `25` | ✅ (sus 🎤 crecen con cada lección nueva) |
 | [10 · Completa](#10--completa) | Todo el curso | Todas | ⬜️ (B1–B12) |
 
@@ -180,7 +180,7 @@ Para proyectos que siguen en 8 u 11, con `javax`, JUnit 4 o builds de Ant.
 | 3 | `11 · servlets` (`javax` → `jakarta`) | Núcleo |
 | 4 | `16 · junit` (de JUnit 3/4 a 6) | Núcleo + ⚡ |
 | 5 | `20 · ant` (migrar a Maven y Gradle) | Núcleo + ⚡ |
-| 6 | `23 · versions` **(B11)** | Todo |
+| 6 | `23 · versions` | Todo |
 
 **Al terminar:** sabes migrar un servicio de Java 8 a 21 paso a paso, con las JDK reales.
 

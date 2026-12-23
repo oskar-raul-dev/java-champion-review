@@ -2049,7 +2049,7 @@ Versiones y migraciones. **Build:** nivel 5 · **Fase:** B11 · 1 lección.
 ### 23 · `versions` — Versiones de 6 a 25 y migraciones
 
 **Pregunta:** ¿Qué cambió de 6 a 25 y cómo se migra?
-**Lección:** 72 de 79 · **Sección:** `23-legacy-jdks` · **Fase:** B11 · **Estado:** pendiente
+**Lección:** 72 de 79 · **Sección:** `23-legacy-jdks` · **Fase:** B11 · **Estado:** listo · **Guía:** [`01-versions.md`](lessons/23-legacy-jdks/01-versions.md)
 **⚡:** Migrar de punta a punta una app de pedidos escrita en Java 8 (JAXB, `javax`, Nashorn, flags de CMS) a 21: inventario con `jdeps` y `jdeprscan`, una prueba de humo en cada LTS y un informe de rupturas
 
 - Matriz de **6 a 25**: qué se agregó, qué se deprecó y qué se removió en cada versión. Ver
@@ -2462,7 +2462,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 72 | `versions` | Migrar de punta a punta una app de pedidos escrita en Java 8 (JAXB, `javax`, Nashorn, flags de CMS) a 21: inventario con `jdeps` y `jdeprscan`, una prueba de humo en cada LTS y un informe de rupturas | — | B11 | pendiente |
+| 72 | `versions` | Migrar de punta a punta una app de pedidos escrita en Java 8 (JAXB, `javax`, Nashorn, flags de CMS) a 21: inventario con `jdeps` y `jdeprscan`, una prueba de humo en cada LTS y un informe de rupturas | 25 | B11 | listo |
 
 **`24-ci`**
 

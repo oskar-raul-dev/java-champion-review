@@ -143,3 +143,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`ant` — Apache Ant (tutorial con build.xml)](20-ant/01-ant.md) | 0 | 25 |
+
+### `23-legacy-jdks`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`versions` — Versiones de 6 a 25 y migraciones](23-legacy-jdks/01-versions.md) | 21 | 25 |

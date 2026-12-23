@@ -52,8 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 8 · Legacy: `23 · versions`.
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 7 · Diseño: `15 · peaa`.
+La ruta 8 quedó completa (tag `ruta-8`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
+abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -235,8 +236,8 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 | 1 | [9 · Entrevista](docs/Rutas.md#9--entrevista) | 1 | `livecoding` | — | ✅ |
 | 2 | [3 · Concurrencia](docs/Rutas.md#3--concurrencia-a-fondo) | 8 | `unittesting`, `immutability`, `patterns`, `generics`, `concurrentcollections`, `resilience`, `sockets`, `concurrency25` | B2, B4 | ✅ |
 | 3 | [2 · Lenguaje](docs/Rutas.md#2--lenguaje-moderno) | 7 | `clibuild`, `decompile`, `datetime`, `io`, `serialization`, `language25`, `apis25` | B1, B3 | ✅ |
-| 4 | [8 · Legacy](docs/Rutas.md#8--legacy-y-migraciones) | 5 | `modules`, `servlets`, `junit`, `ant`, `versions` | — | 🟡 |
-| 5 | [7 · Diseño](docs/Rutas.md#7--diseño-pruebas-y-calidad) | 7 | `peaa`, `architecture`, `mockito`, `testingtools`, `pitest`, `coverage`, `codequality` | B9 | ⬜️ |
+| 4 | [8 · Legacy](docs/Rutas.md#8--legacy-y-migraciones) | 5 | `modules`, `servlets`, `junit`, `ant`, `versions` | — | ✅ |
+| 5 | [7 · Diseño](docs/Rutas.md#7--diseño-pruebas-y-calidad) | 7 | `peaa`, `architecture`, `mockito`, `testingtools`, `pitest`, `coverage`, `codequality` | B9 | 🟡 |
 | 6 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework) | 6 | `reflection`, `annotations`, `mapping`, `httpraw`, `dataaccess`, `logging` | — | ⬜️ |
 | 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | ⬜️ |
 | 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | ⬜️ |
@@ -304,7 +305,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`20-ant`](#20-ant) | ✅ | ✅ Ant | ✅ 1/1 | ➖ | ✅ 1/1 | ✅ tutorial y `check.sh` | B10 | `LISTO` |
 | [`21-docs`](#21-docs) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
 | [`22-cli-labs`](#22-cli-labs) | ✅ | ✅ Maven | 🟡 víctimas | ✅ 9 | ➖ | ➖ | B5 | `EN CREACIÓN` |
-| [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B11 | `PENDIENTE` |
+| [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
 | [`24-ci`](#24-ci) | ✅ | ⬜️ Docker | ➖ | ➖ | ⬜️ | ➖ | B11 | `PENDIENTE` |
 | [`25-interview`](#25-interview) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
 | [`26-java25`](#26-java25) | ✅ | ✅ Maven 25 | 🟡 3/5 | 🟡 3/5 | 🟡 3/5 | ➖ | B12 | `EN CREACIÓN` |
@@ -559,7 +560,7 @@ Versiones y migraciones.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 72 | `versions` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B11 | `PENDIENTE` |
+| 72 | `versions` | ✅ | ✅ 21 | ✅ 25 | ✅ enunciado | ✅ | B11 | `LISTO` |
 
 ### 24-ci
 
@@ -746,3 +747,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 8: lección `servlets` (`EmbeddedTomcat`, `ShopInitializer`, `ShopServlets`, `ShopFilters`; 8 pruebas sobre Tomcat 11.0.30; 25 ejercicios + ⚡ mini servlet container; guía). Tomcat fijado en `docs/Versions.md`.
 - **2026-12-23** · Ruta 8: lección `junit` (JUnit 3 y 4 con Vintage, la misma suite migrada a Jupiter, `LauncherTest`, extensiones `TimingExtension`, `InventoryExtension` y `KnownBugExtension`; 47 pruebas; 25 ejercicios + ⚡; guía). JUnit 4.13.2 fijado en `docs/Versions.md`.
 - **2026-12-23** · Ruta 8: lección `ant` (`20-ant/build.xml` con 8 targets, tutorial README, `check.sh` con 15 comprobaciones, 25 ejercicios + ⚡ migrar Ant + Ivy; guía). Ant 1.10.18 instalado con SDKMAN y fijado en `docs/Versions.md` y `CLAUDE.md`.
+- **2026-12-23** · Ruta 8 · Legacy completa: lección `versions` (`Probes` con seis rupturas, `Migration` que los corre en las cinco LTS, `jdeps` y `jdeprscan`, `Releases`; 21 pruebas; 25 ejercicios + ⚡ migrar una app de 8 a 21; guía). Tag `ruta-8`.
