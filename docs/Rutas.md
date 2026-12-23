@@ -44,7 +44,7 @@ La fase en que se completa cada ruta está en [`CHECKLIST.md`](../CHECKLIST.md#r
 | [1 · Corta](#1--corta) | Quien tiene una entrevista senior en pocos días | `tutorials`, `02`, `03`, `04`, `12`, `15` | ✅ 18 de 18 |
 | [2 · Lenguaje moderno](#2--lenguaje-moderno) | La base de todas las demás: de Java 8 a 21 | `tutorials`, `01`, `02` | ✅ |
 | [3 · Concurrencia a fondo](#3--concurrencia-a-fondo) | Quien escribe código concurrente | `02`, `03`, `09`, `26` | ✅ |
-| [4 · JVM y diagnóstico](#4--jvm-y-diagnóstico) | Rendimiento, memoria, GC e incidentes en producción | `tutorials`, `04`, `05`, `22`, `26` | ⬜️ (B1–B12) |
+| [4 · JVM y diagnóstico](#4--jvm-y-diagnóstico) | Rendimiento, memoria, GC e incidentes en producción | `tutorials`, `04`, `05`, `22`, `26` | ✅ |
 | [5 · Backend sin framework](#5--backend-sin-framework) | Entender lo que Spring hace por debajo | `03`, `05`, `11`, `12`, `13`, `15` | ✅ |
 | [6 · Build, empaquetado y herramientas](#6--build-empaquetado-y-herramientas) | Quien mantiene builds y pipelines | `tutorials`, `06`, `07`, `17`–`21`, `24` | ✅ |
 | [7 · Diseño, pruebas y calidad](#7--diseño-pruebas-y-calidad) | Revisiones de código y diseño | `15`, `16`, `17`, Effective Java | ✅ |
@@ -120,7 +120,7 @@ La JVM por dentro y la CLI del JDK para mirar una JVM viva y responder a inciden
 | 2 | `classloading`, `bytecode`, `memory`, `gc`, `jit` | Núcleo + ⚡ |
 | 3 | `tutorials/04-clidiagnostics`, `05-clidebug`, `06-climisc` con las apps víctima de `22-cli-labs` | Todo |
 | 4 | `05 · agents` | Núcleo |
-| 5 | `26 · jvm25` y `ffm` **(B12)** | Núcleo |
+| 5 | `26 · jvm25` y `ffm` | Núcleo |
 
 **Al terminar:** las Olimpiadas GC y el Forense JVM; el 🐉 (intérprete de bytecode) queda cerca.
 

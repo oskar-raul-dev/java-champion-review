@@ -71,7 +71,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
 Estado actual: 933 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 858 de las lecciones); con JDK 25
-se suman las 39 de `26-java25` (5 de humo, 14 de `language25`, 11 de `apis25` y 9 de `concurrency25`). Verificado con las dos JDKs el 23 de diciembre de 2026.
+se suman las 53 de `26-java25` (5 de humo, 14 de `language25`, 11 de `apis25`, 9 de `concurrency25`, 7 de `jvm25` y 7 de `ffm`). Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
 
@@ -108,7 +108,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`23-legacy-jdks/`](23-legacy-jdks/) | [Versiones y migraciones](docs/Temario.md#23-legacy-jdks) | 5 · CLI | `versions` | ✅ 1 de 1 (fase B11) |
 | [`24-ci/`](24-ci/) | [Integración continua](docs/Temario.md#24-ci) | 5 · Docker | `jenkins` | ✅ 1 de 1 (fase B11) |
 | [`25-interview/`](25-interview/) | [Remate de entrevista](docs/Temario.md#25-interview) | 1 · Maven simple | `livecoding` | ✅ 1 de 1 (fase B11) |
-| [`26-java25/`](26-java25/) | [Radar de Java 22 a 25](docs/Temario.md#26-java25) | Radar 25 · multi-módulo | `language25`, `apis25`, `concurrency25`, `jvm25`, `ffm` | 🟡 3 de 5 (fase B12) |
+| [`26-java25/`](26-java25/) | [Radar de Java 22 a 25](docs/Temario.md#26-java25) | Radar 25 · multi-módulo | `language25`, `apis25`, `concurrency25`, `jvm25`, `ffm` | ✅ 5 de 5 (fase B12) |
 
 ## Versiones
 
@@ -192,6 +192,8 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 75 | [`language25`](docs/lessons/26-java25/01-language25.md) | `_`, flexible constructors, archivos compactos, varios archivos, `import module`, patrones primitivos, Javadoc en Markdown (JDK 25) | 25 | — |
 | 76 | [`apis25`](docs/lessons/26-java25/02-apis25.md) | Gatherers, ClassFile API, Stable Values, KDF, ML-KEM, ML-DSA y PEM (JDK 25) | 25 | — |
 | 77 | [`concurrency25`](docs/lessons/26-java25/03-concurrency25.md) | Scoped values, structured concurrency con joiners y cancelación, sin pinning en `synchronized` (JDK 25) | 25 | — |
+| 78 | [`jvm25`](docs/lessons/26-java25/04-jvm25.md) | Compact Object Headers medidos, la caché AOT de Leyden, ZGC solo generacional y Shenandoah generacional, JFR method-timing y lo que se cierra (Unsafe, SecurityManager) | 25 | — |
+| 79 | [`ffm`](docs/lessons/26-java25/05-ffm.md) | Arenas y segmentos con límites y dueño, layouts de structs, downcalls a strlen y qsort con un upcall, métodos restringidos | 25 | — |
 
 Lo que cubre cada una de las 79 entradas ya está en el [temario](docs/Temario.md#mapa-general), y su fase en
 [`CHECKLIST.md`](CHECKLIST.md#lecciones).

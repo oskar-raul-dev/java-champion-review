@@ -2185,7 +2185,7 @@ Viene de `loom` y `logging`.
 ### 26 · `jvm25` — La JVM de 22 a 25
 
 **Pregunta:** ¿Qué cambió dentro de la JVM de 21 a 25 y cómo se mide?
-**Lección:** 78 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** pendiente
+**Lección:** 78 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** listo · **Guía:** [`04-jvm25.md`](lessons/26-java25/04-jvm25.md)
 **⚡:** El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning
 
 Viene de `classloading`, `memory`, `gc`, `clidiagnostics` y `versions`.
@@ -2202,7 +2202,7 @@ Viene de `classloading`, `memory`, `gc`, `clidiagnostics` y `versions`.
 ### 26 · `ffm` — Memoria fuera del heap y código nativo
 
 **Pregunta:** ¿Cómo salgo del heap y llamo código nativo?
-**Lección:** 79 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** pendiente
+**Lección:** 79 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** listo · **Guía:** [`05-ffm.md`](lessons/26-java25/05-ffm.md)
 **⚡:** Binding a una librería C (sqlite3 o zlib) sin JNI
 
 Viene de `04-jvm-internals`: la FFM API es final desde Java 22, así que vive aquí.
@@ -2483,8 +2483,8 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 75 | `language25` | Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana | 25 | B12 | listo |
 | 76 | `apis25` | Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana | 25 | B12 | listo |
 | 77 | `concurrency25` | El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning | 25 | B12 | listo |
-| 78 | `jvm25` | El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning | — | B12 | pendiente |
-| 79 | `ffm` | Binding a una librería C (sqlite3 o zlib) sin JNI | — | B12 | pendiente |
+| 78 | `jvm25` | El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning | 25 | B12 | listo |
+| 79 | `ffm` | Binding a una librería C (sqlite3 o zlib) sin JNI | 25 | B12 | listo |
 
 ---
 

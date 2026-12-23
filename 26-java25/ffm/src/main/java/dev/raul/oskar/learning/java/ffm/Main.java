@@ -1,16 +1,17 @@
 package dev.raul.oskar.learning.java.ffm;
 
-/**
- * Punto de entrada de la lección {@code ffm}.
- *
- * <p>Por ahora solo marca el paquete; el recorrido de la lección se agrega al desarrollarla.
- */
+import java.util.Arrays;
+
+/** Recorrido de la lección {@code ffm}: memoria fuera del heap y dos funciones de libc, sin JNI. */
 public final class Main {
 
     private Main() {
     }
 
-    public static void main(String[] args) {
-        System.out.println("Lección ffm: en construcción");
+    public static void main(String[] args) throws Throwable {
+        System.out.println("suma fuera del heap: " + OffHeap.sum(1, 2, 3, 4));
+        System.out.println("struct point: " + OffHeap.point(3, 4));
+        System.out.println("strlen(\"Tienda\") = " + Libc.strlen("Tienda"));
+        System.out.println("qsort: " + Arrays.toString(Libc.qsort(5, 3, 9, 1, 7)));
     }
 }

@@ -52,8 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 4 · JVM: `26 · jvm25`.
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 10 · Completa: las 12 lecciones de la decisión 21 y el 🐉.
+La ruta 4 quedó completa (tag `ruta-4`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
+abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -239,8 +240,8 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 | 5 | [7 · Diseño](docs/Rutas.md#7--diseño-pruebas-y-calidad) | 7 | `peaa`, `architecture`, `mockito`, `testingtools`, `pitest`, `coverage`, `codequality` | B9 | ✅ |
 | 6 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework) | 6 | `reflection`, `annotations`, `mapping`, `httpraw`, `dataaccess`, `logging` | — | ✅ |
 | 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | ✅ |
-| 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | 🟡 |
-| 9 | [10 · Completa](docs/Rutas.md#10--completa) | 12 + 🐉 | Las 12 de la decisión 21 (`08-jdk-apis`, `10-gui`, `apache`, `annotationprocessing`, `codegen`) y el jefe final | B6, B7, B8, B12 | ⬜️ |
+| 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | ✅ |
+| 9 | [10 · Completa](docs/Rutas.md#10--completa) | 12 + 🐉 | Las 12 de la decisión 21 (`08-jdk-apis`, `10-gui`, `apache`, `annotationprocessing`, `codegen`) y el jefe final | B6, B7, B8, B12 | 🟡 |
 
 Notas:
 
@@ -307,7 +308,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
 | [`24-ci`](#24-ci) | ✅ | ⬜️ Docker | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
 | [`25-interview`](#25-interview) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
-| [`26-java25`](#26-java25) | ✅ | ✅ Maven 25 | 🟡 3/5 | 🟡 3/5 | 🟡 3/5 | ➖ | B12 | `EN CREACIÓN` |
+| [`26-java25`](#26-java25) | ✅ | ✅ Maven 25 | ✅ 5/5 | ✅ 5/5 | ✅ 5/5 | ➖ | B12 | `LISTO` |
 
 ## Lecciones
 
@@ -586,8 +587,8 @@ Radar de Java 22 a 25.
 | 75 | `language25` | ✅ | ✅ 14 | ✅ 25 | ✅ enunciado | ✅ | B12 | `LISTO` |
 | 76 | `apis25` | ✅ | ✅ 11 | ✅ 25 | ✅ enunciado | ✅ | B12 | `LISTO` |
 | 77 | `concurrency25` | ✅ | ✅ 9 | ✅ 25 | ✅ enunciado | ✅ | B12 | `LISTO` |
-| 78 | `jvm25` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
-| 79 | `ffm` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
+| 78 | `jvm25` | ✅ | ✅ 7 | ✅ 25 | ✅ enunciado | ✅ | B12 | `LISTO` |
+| 79 | `ffm` | ✅ | ✅ 7 | ✅ 25 | ✅ enunciado | ✅ | B12 | `LISTO` |
 
 ### 🐉 Jefe final
 
@@ -773,3 +774,5 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 4: tutorial `04-clidiagnostics` (README con nueve secciones sobre `jcmd`, `jinfo`, `jstat`, histogramas y dumps, NMT, JFR con `jfr view`, hilos en JSON, JMX y `jhsdb`; `check.sh` con 24 comprobaciones contra `HeapLeak` y `Deadlock`; 25 ejercicios + ⚡ tablero en la terminal).
 - **2026-12-23** · Ruta 4: tutorial `06-climisc` (`keytool` con SAN, `jarsigner` y un JAR alterado que no pasa, `jwebserver`, `serialver`, módulos y `jimage`, y el cementerio comparado con la JDK 8; `check.sh` con 19 comprobaciones; 25 ejercicios + ⚡). Los seis tutoriales listos. Fase B5 completa. Tag `phase-b5`.
 - **2026-12-23** · Ruta 4: lección `agents` (`CountingAgent` con `premain` y `agentmain`, `CountingTransformer` con ASM, `ShopApp` con cuatro modos; 7 pruebas en JVMs hijas: premain, `getObjectSize`, manifiesto inválido, Attach API con el aviso de JEP 451 y sin él, redefinición en caliente; 25 ejercicios + ⚡; guía).
+- **2026-12-23** · Ruta 4: lección `jvm25` (`ObjectSizes`, `AotDemo`, `UnsafeMemory`; 7 pruebas con JDK 25 en JVMs hijas: compact headers, caché AOT, GC, JFR method-timing, `Unsafe` y SecurityManager; 25 ejercicios + ⚡; guía).
+- **2026-12-23** · Ruta 4 · JVM completa: lección `ffm` (`OffHeap` con arenas, segmentos y el struct `point`; `Libc` con `strlen` y `qsort` con upcall; 7 pruebas con JDK 25; 25 ejercicios + ⚡ binding a sqlite3 o zlib; guía). Con JDK 25, `26-java25` suma 53 pruebas. Tag `ruta-4`.
