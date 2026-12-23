@@ -418,7 +418,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 ### 02 · `oop` — Clases, herencia e inicialización
 
 **Pregunta:** ¿En qué orden se inicializa todo y cómo se modela bien?
-**Lección:** 10 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**Lección:** 10 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** listo · **Guía:** [`03-oop.md`](lessons/02-language/03-oop.md)
 **⚡:** Evaluador de expresiones con records + sealed + switch, sin Visitor
 **🎯 Prioritaria** (ruta corta): contrato `equals`/`hashCode`, orden de inicialización, records y sealed
 
@@ -2300,7 +2300,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 |---|---|---|---|---|---|
 | 8 | `basics` 🎯 | Calculadora de precisión arbitraria con parser de expresiones y `BigDecimal` | 29 | B3 | listo |
 | 9 | `strings` 🎯 | Pool de interning propio con `WeakReference`, comparado contra `String.intern` con JMH | 30 | B2 | listo |
-| 10 | `oop` 🎯 | Evaluador de expresiones con records + sealed + switch, sin Visitor | — | B3 | pendiente |
+| 10 | `oop` 🎯 | Evaluador de expresiones con records + sealed + switch, sin Visitor | 28 | B3 | listo |
 | 11 | `immutability` | `Money` y `Order` inmutables a prueba de todo: copias defensivas, colecciones no modificables y builders que validan, con una batería de pruebas que intenta romperlos (reflexión excluida) y una prueba de publicación segura entre hilos | — | B3 | pendiente |
 | 12 | `patterns` | Evaluador de expresiones con records + sealed + switch, sin Visitor | — | B3 | pendiente |
 | 13 | `generics` | Contenedor de dependencias tipado con type tokens y super type tokens (`TypeRef<List<Order>>`), cotas recursivas y PECS en su API, sin un solo cast sin comprobar ni `@SuppressWarnings` en el código de usuario | — | B3 | pendiente |
