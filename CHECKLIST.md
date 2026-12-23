@@ -52,15 +52,16 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 2 · Lenguaje: `02 · serialization`.
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 2 · Lenguaje: `26 · language25` (JDK 25).
+`02-language` quedó completa (B3 cerrada). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
+abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
 | **B0 · Temario cerrado** | Decisiones 9 a 14 resueltas, 🎯 marcados, las 17 ⚡ que faltan, `docs/Casos.md`, revisión con el usuario | — | A | — | ✅ |
 | B1 · Tutoriales de inicio | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` con README, ejercicios y `check.sh` | 3 | B0 | Vineflower 1.12.0 y CFR 0.152 | ✅ 2026-12-23 (tag `phase-b1`) |
-| B2 · Pruebas y lección piloto | `01-unit-testing` y `02 · strings`: código, pruebas, ejercicios, ⚡ y la primera guía; valida el formato | 2 | B0 | JMH (el ⚡ de `strings`) | ⬜️ |
-| B3 · Lenguaje | El resto de `02-language` | 11 | B2 | — | ⬜️ |
+| B2 · Pruebas y lección piloto | `01-unit-testing` y `02 · strings`: código, pruebas, ejercicios, ⚡ y la primera guía; valida el formato | 2 | B0 | JMH (el ⚡ de `strings`) | 🟡 las dos lecciones listas; falta la revisión del piloto (paso 5) |
+| B3 · Lenguaje | El resto de `02-language` | 11 | B2 | — | ✅ 2026-12-23 (tag `phase-b3`) |
 | B4 · Concurrencia | `03-concurrency` | 7 | B3 | jcstress (solo para el ⚡ de `locks`, al resolverlo) | ✅ 2026-12-23 (tag `phase-b4`) |
 | B5 · JVM y diagnóstico | `04-jvm-internals`, tutoriales `04-clidiagnostics`, `05-clidebug`, `06-climisc` y las apps víctima de `22-cli-labs` | 8 | B3 | JOL, ASM; herramientas externas (decisión 12) | ⬜️ |
 | B6 · Metaprogramación, JAR y módulos | `05-metaprogramming`, `06-packaging`, `07-modules` | 8 | B5 | ByteBuddy, Lombok, MapStruct, JavaPoet, plugins de empaquetado | ⬜️ |
@@ -283,7 +284,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 |---|---|---|---|---|---|---|---|---|
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 4/6 | 🟡 4/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B2 | `LISTO` |
-| [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 11/12 | 🟡 11/12 | 🟡 11/12 | ➖ | B2, B3 | `EN CREACIÓN` |
+| [`02-language`](#02-language) | ✅ | ✅ Maven | ✅ 12/12 | ✅ 12/12 | ✅ 12/12 | ➖ | B2, B3 | `LISTO` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ✅ 7/7 | ✅ 7/7 | ✅ 7/7 | ➖ | B4 | `LISTO` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 2/5 | 🟡 2/5 | 🟡 2/5 | ➖ | B5 | `EN CREACIÓN` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -355,7 +356,7 @@ Lenguaje de 8 a 25.
 | 16 | `functional` | ✅ | ✅ 24 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 17 | `datetime` | ✅ | ✅ 20 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 18 | `io` | ✅ | ✅ 14 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
-| 19 | `serialization` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
+| 19 | `serialization` | ✅ | ✅ 13 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
 
 ### 03-concurrency
 
@@ -739,3 +740,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 2: tutorial `03-decompile` (README con 6 apartados, `Constructs.java` con diez construcciones, `check.sh` con 20 comprobaciones, 25 ejercicios + ⚡ catálogo; Vineflower 1.12.0 y CFR 0.152 fijados). B1 completa: tag `phase-b1`.
 - **2026-12-23** · Ruta 2: lección `datetime` (`TimeTypes`, `Dst`, `Formats`, `Shipping` con `Clock`, `Legacy`; 20 pruebas; 25 ejercicios + ⚡ calendario de entregas; guía).
 - **2026-12-23** · Ruta 2: lección `io` (`Encodings`, `Buffers`, `Paths2`, `StreamsApi`, `Watching`; 14 pruebas; 25 ejercicios + ⚡ tail -f y grep; guía).
+- **2026-12-23** · Ruta 2: lección `serialization` (`Streams` con flujos forjados, `Order`, `Ranges`, `Singletons`, `DangerousReadObject`; 13 pruebas; 25 ejercicios + ⚡ explotar y blindar; guía). `02-language` completa: B3 cerrada, tag `phase-b3`.

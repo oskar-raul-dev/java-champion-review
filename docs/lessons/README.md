@@ -60,6 +60,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | 09 | [`functional` — Lambdas y Streams](02-language/09-functional.md) | 24 | 25 |
 | 10 | [`datetime` — `java.time` bien usado](02-language/10-datetime.md) | 20 | 25 |
 | 11 | [`io` — `java.io`, NIO y NIO.2](02-language/11-io.md) | 14 | 25 |
+| 12 | [`serialization` — Serialización nativa y sus riesgos](02-language/12-serialization.md) | 13 | 25 |
 
 ### `03-concurrency`
 

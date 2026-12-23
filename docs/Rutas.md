@@ -82,10 +82,10 @@ El lenguaje de 8 a 21 a fondo, con su bytecode; es la base de todas las demás r
 |---|---|---|
 | 1 | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` | Todos sus ejercicios |
 | 2 | `01-unit-testing`: desde aquí todo se demuestra con pruebas | Todo |
-| 3 | `strings`, `basics`, `oop`, `immutability` **(B3)** | Núcleo + ⚡ |
-| 4 | `patterns`, `generics`, `exceptions` **(B3)** | Núcleo + ⚡ |
-| 5 | `collections`, `functional` **(B3)** | Núcleo + ⚡ |
-| 6 | `datetime`, `io`, `serialization` **(B3)** | Núcleo + ⚡ |
+| 3 | `strings`, `basics`, `oop`, `immutability` | Núcleo + ⚡ |
+| 4 | `patterns`, `generics`, `exceptions` | Núcleo + ⚡ |
+| 5 | `collections`, `functional` | Núcleo + ⚡ |
+| 6 | `datetime`, `io`, `serialization` | Núcleo + ⚡ |
 | 7 | `26 · language25` y `apis25` (lo que viene después de 21) **(B12)** | Opcional |
 
 **Al terminar:** escribes Java 21 idiomático y sabes qué genera javac para cada construcción. **Sigue con:** la ruta
@@ -206,7 +206,7 @@ sección).
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` | Todo |
-| 2 | `01-unit-testing` y las 12 lecciones de `02-language` **(B2, B3)** | Todo |
+| 2 | `01-unit-testing` y las 12 lecciones de `02-language` | Todo |
 | 3 | `03-concurrency` | Todo |
 | 4 | `04-jvm-internals`, tutoriales `04` a `06` y `22-cli-labs` **(B5)** | Todo |
 | 5 | `05-metaprogramming`, `06-packaging`, `07-modules` **(B6)** | Todo |
