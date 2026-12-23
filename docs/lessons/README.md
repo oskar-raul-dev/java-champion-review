@@ -39,7 +39,7 @@ guía es lo que se lee para aprender. Mismo formato que las guías de `kotlin-fo
 
 ### `tutorials` (sin guía: el README de cada tutorial es el recorrido)
 
-[`jshell`](../../tutorials/01-jshell/README.md) (listo) · `clibuild` · `decompile` (fase B1) · `clidiagnostics` · `clidebug` · `climisc` (fase B5). Se enlazan aquí
+[`jshell`](../../tutorials/01-jshell/README.md) (listo) · `clibuild` · `decompile` (fase B1) · `clidiagnostics` · [`clidebug`](../../tutorials/05-clidebug/README.md) (listo) · `climisc` (fase B5). Se enlazan aquí
 cuando existan; índice en [`tutorials/README.md`](../../tutorials/README.md).
 
 Cada sección agrega aquí su tabla cuando escribe su primera lección (`#` es el orden dentro de la sección, el del

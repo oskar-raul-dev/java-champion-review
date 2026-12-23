@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 15 (`T · clidebug`): las 18 entradas de
+👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 16 (`12 · persistence`): las 18 entradas de
 la ruta corta, con `strings` (lista) como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
@@ -221,7 +221,7 @@ ajuste con ella se aplica a las siguientes.
 | 12 | `03 · concurrencyproblems` | B4 | — | ✅ |
 | 13 | `04 · memory` | B5 | JOL | ✅ |
 | 14 | `04 · gc` | B5 | — | ✅ |
-| 15 | `T · clidebug` y sus apps víctima en `22-cli-labs` | B5 | — | ⬜️ |
+| 15 | `T · clidebug` y sus apps víctima en `22-cli-labs` | B5 | — | ✅ |
 | 16 | `12 · persistence` | B8 | Driver JDBC y base de pruebas | ⬜️ |
 | 17 | `15 · solid` | B9 | — | ⬜️ |
 | 18 | `15 · gof` | B9 | — | ⬜️ |
@@ -259,7 +259,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 
 | Sección | Estructura | Build base | Código | Pruebas | Ejercicios | Tutorial / docs | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 1/6 | 🟡 1/6 | B1, B5 | `EN CREACIÓN` |
+| [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 2/6 | 🟡 2/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B2 | `PENDIENTE` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 6/12 | 🟡 6/12 | 🟡 6/12 | ➖ | B2, B3 | `EN CREACIÓN` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | 🟡 5/7 | 🟡 5/7 | 🟡 5/7 | ➖ | B4 | `EN CREACIÓN` |
@@ -281,7 +281,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`19-gradle`](#19-gradle) | ✅ | ✅ Gradle ×3 | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
 | [`20-ant`](#20-ant) | ✅ | ✅ Ant | ⬜️ | ➖ | ⬜️ | ⬜️ | B10 | `PENDIENTE` |
 | [`21-docs`](#21-docs) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
-| [`22-cli-labs`](#22-cli-labs) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ➖ | ➖ | B5 | `PENDIENTE` |
+| [`22-cli-labs`](#22-cli-labs) | ✅ | ✅ Maven | 🟡 víctimas | ✅ 9 | ➖ | ➖ | B5 | `EN CREACIÓN` |
 | [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B11 | `PENDIENTE` |
 | [`24-ci`](#24-ci) | ✅ | ⬜️ Docker | ➖ | ➖ | ⬜️ | ➖ | B11 | `PENDIENTE` |
 | [`25-interview`](#25-interview) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B11 | `PENDIENTE` |
@@ -305,7 +305,7 @@ Tutoriales de herramientas del JDK.
 | 2 | `02-clibuild` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B1 | `PENDIENTE` |
 | 3 | `03-decompile` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B1 | `PENDIENTE` |
 | 4 | `04-clidiagnostics` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B5 | `PENDIENTE` |
-| 5 | `05-clidebug` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B5 | `PENDIENTE` |
+| 5 | `05-clidebug` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B5 | `LISTO` |
 | 6 | `06-climisc` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B5 | `PENDIENTE` |
 
 ### 01-unit-testing
@@ -528,7 +528,7 @@ Sin lecciones propias: material práctico de los tutoriales `04` a `06` y del la
 
 | Pieza | Listo | Fase | Estado |
 |---|---|---|---|
-| Apps víctima | ⬜️ | B5 | `PENDIENTE` |
+| Apps víctima (9, con `VictimsTest`; las usa `tutorials/05-clidebug`) | ✅ | B5 | `LISTO` |
 | Scripts por JDK (`gc/`, `cli/`, `debug/`, `jar/`) | ⬜️ | B5 | `PENDIENTE` |
 
 ### 23-legacy-jdks
@@ -698,3 +698,4 @@ Radar de Java 22 a 25.
   6 🎤) y el ⚡ de los ascensores; guía `06-concurrencyproblems.md` (10 apartados, 10 enlaces). 299 pruebas.
 - **2026-12-23** · RC 13: lección `memory` (`ObjectSizes` con JOL 0.17, `MemoryAreas`, `References`, `Leaks`, `HeapHog` en JVM hija; 15 pruebas; 25 ejercicios + ⚡ parser HPROF; guía). JOL fijada en `docs/Versions.md`.
 - **2026-12-23** · RC 14: lección `gc` (`GcKind`, `GcLog` para logs de 8 y de 21, `ChildJvm`, `Jdks`, `GarbageWorkload`, `FlagMigration`; 19 pruebas con JVMs hijas, estables en tres corridas; 25 ejercicios + ⚡ Olimpiadas GC; guía).
+- **2026-12-23** · RC 15: tutorial `05-clidebug` (README con 12 apartados, `check.sh` con 34 comprobaciones, 25 ejercicios + ⚡ Forense JVM) y las apps víctima de `22-cli-labs` (`BuggyCheckout`, `Deadlock`, `Contention`, `CpuHog`, `HeapLeak`, `MetaspaceLeak`, `DirectLeak`, `FdLeak`, `PinnedVirtualThreads`; `VictimsTest` con 9 pruebas, estables en tres corridas).

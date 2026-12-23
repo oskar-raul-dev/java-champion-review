@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 333 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 258 de las lecciones); con JDK 25
+Estado actual: 342 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 267 de las lecciones); con JDK 25
 se suman las 5 de humo de `26-java25`. Verificado el 22 de diciembre de 2026.
 
 ## Índice de secciones
@@ -81,7 +81,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 
 | Sección | Tema | Build | Lecciones | Estado |
 |---|---|---|---|---|
-| [`tutorials/`](tutorials/) | [Tutoriales de herramientas del JDK](docs/Temario.md#tutorials) | 0 · sin build | `01-jshell`, `02-clibuild`, `03-decompile`, `04-clidiagnostics`, `05-clidebug`, `06-climisc` | 🟡 1 de 6 (fase B1, B5) |
+| [`tutorials/`](tutorials/) | [Tutoriales de herramientas del JDK](docs/Temario.md#tutorials) | 0 · sin build | `01-jshell`, `02-clibuild`, `03-decompile`, `04-clidiagnostics`, `05-clidebug`, `06-climisc` | 🟡 2 de 6 (fase B1, B5) |
 | [`01-unit-testing/`](01-unit-testing/) | [Pruebas unitarias desde el día uno](docs/Temario.md#01-unit-testing) | 1 · Maven simple | `unittesting` | ⬜️ fase B2 |
 | [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | 🟡 6 de 12 (fase B2, B3) |
 | [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | 🟡 5 de 7 (fase B4) |
@@ -103,7 +103,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`19-gradle/`](19-gradle/) | [Gradle](docs/Temario.md#19-gradle) | 4 · Gradle | `gradle`, `gradleadvanced` | ⬜️ fase B10 |
 | [`20-ant/`](20-ant/) | [Apache Ant](docs/Temario.md#20-ant) | 4 · Ant | `ant` | ⬜️ fase B10 |
 | [`21-docs/`](21-docs/) | [Documentación](docs/Temario.md#21-docs) | 4 · herramientas | `javadoc` | ⬜️ fase B10 |
-| [`22-cli-labs/`](22-cli-labs/) | [Labs de CLI](docs/Temario.md#22-cli-labs) | 5 · CLI | — (apps víctima y scripts) | ⬜️ fase B5 |
+| [`22-cli-labs/`](22-cli-labs/) | [Labs de CLI](docs/Temario.md#22-cli-labs) | 5 · CLI | — (apps víctima y scripts) | 🟡 apps víctima (fase B5) |
 | [`23-legacy-jdks/`](23-legacy-jdks/) | [Versiones y migraciones](docs/Temario.md#23-legacy-jdks) | 5 · CLI | `versions` | ⬜️ fase B11 |
 | [`24-ci/`](24-ci/) | [Integración continua](docs/Temario.md#24-ci) | 5 · Docker | `jenkins` | ⬜️ fase B11 |
 | [`25-interview/`](25-interview/) | [Remate de entrevista](docs/Temario.md#25-interview) | 1 · Maven simple | `livecoding` | ⬜️ fase B11 |
@@ -227,6 +227,8 @@ como en el curso de Kotlin:
   (carga o fuga), 21 (la JVM en un contenedor).
 - `gc`: 03 (leer una línea de G1), 06 (¿qué recolector elijo?), 09 (flags que rompen el arranque), 12 (una pausa larga
   sin errores en el log), 16 (CMS y su *concurrent mode failure*), 20 (lab de migración de flags en cinco JDKs).
+- `tutorials/05-clidebug`: 04 (thread dump frente a heap dump), 07 (CPU al 100 %), 10 (fuga de descriptores con
+  sockets), 13 (lento, parece colgado y la CPU baja), 17 (heap dump de una fuga), 21 (un incidente en cinco partes).
 
 No hace falta hacer el curso entero: [`docs/Rutas.md`](docs/Rutas.md) propone 10 recorridos según el objetivo
 (corta para entrevista, lenguaje moderno, concurrencia, JVM y diagnóstico, backend sin framework, build, diseño,
