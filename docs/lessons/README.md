@@ -167,3 +167,4 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`reflection` — Reflexión en runtime](05-metaprogramming/01-reflection.md) | 17 | 25 |
+| 02 | [`annotations` — Definir y leer anotaciones](05-metaprogramming/02-annotations.md) | 10 | 25 |

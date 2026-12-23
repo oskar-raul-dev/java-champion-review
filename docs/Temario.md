@@ -886,7 +886,7 @@ Lombok y MapStruct quedan aislados en `mapping/` para no contaminar al resto.
 ### 05 · `annotations` — Definir y leer anotaciones
 
 **Pregunta:** ¿Cómo se definen y leen anotaciones?
-**Lección:** 33 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** pendiente
+**Lección:** 33 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** listo · **Guía:** [`02-annotations.md`](lessons/05-metaprogramming/02-annotations.md)
 **⚡:** Mini contenedor de DI con scopes, detección de ciclos y proxies
 
 - Declaración, elementos, valores por defecto, `@Retention`, `@Target`, `@Inherited`, `@Documented`.
@@ -2338,7 +2338,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
 | 32 | `reflection` | Mini contenedor de DI con scopes, detección de ciclos y proxies | 25 | B6 | listo |
-| 33 | `annotations` | Mini contenedor de DI con scopes, detección de ciclos y proxies | — | B6 | pendiente |
+| 33 | `annotations` | Mini contenedor de DI con scopes, detección de ciclos y proxies | 25 | B6 | listo |
 | 34 | `annotationprocessing` | Generador de builders y mappers con errores de compilación propios | — | B6 | pendiente |
 | 35 | `mapping` | Mapper propio en tres sabores (reflexión, `MethodHandle`, generado al compilar) medido con JMH contra MapStruct y ModelMapper | — | B6 | pendiente |
 | 36 | `codegen` | Generador de DTOs y mappers para la tienda a partir de un esquema JSON propio, en dos versiones (JavaPoet emitiendo fuentes y ClassFile API emitiendo bytecode), con pruebas que compilan en memoria lo generado | — | B6 | pendiente |
