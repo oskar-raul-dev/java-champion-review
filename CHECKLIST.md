@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 4 · JVM: `tutorials/04-clidiagnostics`.
-`04-jvm-internals` quedó completa. La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y
-no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 4 · JVM: `tutorials/06-climisc`.
+La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -282,7 +281,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 
 | Sección | Estructura | Build base | Código | Pruebas | Ejercicios | Tutorial / docs | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 4/6 | 🟡 4/6 | B1, B5 | `EN CREACIÓN` |
+| [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 5/6 | 🟡 5/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B2 | `LISTO` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | ✅ 12/12 | ✅ 12/12 | ✅ 12/12 | ➖ | B2, B3 | `LISTO` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ✅ 7/7 | ✅ 7/7 | ✅ 7/7 | ➖ | B4 | `LISTO` |
@@ -327,7 +326,7 @@ Tutoriales de herramientas del JDK.
 | 1 | `01-jshell` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B1 | `LISTO` |
 | 2 | `02-clibuild` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B1 | `LISTO` |
 | 3 | `03-decompile` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B1 | `LISTO` |
-| 4 | `04-clidiagnostics` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B5 | `PENDIENTE` |
+| 4 | `04-clidiagnostics` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B5 | `LISTO` |
 | 5 | `05-clidebug` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B5 | `LISTO` |
 | 6 | `06-climisc` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B5 | `PENDIENTE` |
 
@@ -771,3 +770,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 4: lección `classloading` (`InitOrder` con los usos activos, `Loaders` con `ChildFirst`; 11 pruebas con plugins compilados en el momento: clases distintas con el mismo nombre, hot reload, una fuga de classloader, `ServiceLoader`, clases ocultas y AppCDS en una JVM hija; 25 ejercicios + ⚡; guía).
 - **2026-12-23** · Ruta 4: lección `bytecode` (`ClassFileReader` a mano, `Samples` mirado con `javap` en el mismo proceso, `Generated` con ASM para generar, romper y transformar; 10 pruebas; 25 ejercicios + ⚡ ofuscador; guía). ASM 9.11.1 fijado.
 - **2026-12-23** · Ruta 4: lección `jit` (`JitLab` con cinco cargas; 7 pruebas en JVMs hijas que leen `PrintCompilation` y `PrintInlining`: niveles, OSR, desoptimización, inlining, intrínsecos y escape analysis en bytes, en JDK 21 y 25; 25 ejercicios + ⚡; guía). `04-jvm-internals` completa.
+- **2026-12-23** · Ruta 4: tutorial `04-clidiagnostics` (README con nueve secciones sobre `jcmd`, `jinfo`, `jstat`, histogramas y dumps, NMT, JFR con `jfr view`, hilos en JSON, JMX y `jhsdb`; `check.sh` con 24 comprobaciones contra `HeapLeak` y `Deadlock`; 25 ejercicios + ⚡ tablero en la terminal).
