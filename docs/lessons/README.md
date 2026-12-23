@@ -139,6 +139,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`junit` — De JUnit 3 a JUnit 6](16-testing/01-junit.md) | 47 | 25 |
+| 02 | [`mockito` — Dobles de prueba y Mockito por dentro](16-testing/02-mockito.md) | 21 | 25 |
 
 ### `20-ant`
 
