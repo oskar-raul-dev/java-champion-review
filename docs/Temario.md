@@ -496,7 +496,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 ### 02 · `collections` — Colecciones por dentro
 
 **Pregunta:** ¿Cómo está hecho `HashMap` por dentro?
-**Lección:** 15 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**Lección:** 15 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** listo · **Guía:** [`08-collections.md`](lessons/02-language/08-collections.md)
 **⚡:** `HashMap` propio con treeify, comparado con el del JDK
 **🎯 Prioritaria** (ruta corta): `HashMap` por dentro, treeify, iteradores fail-fast y LRU con `LinkedHashMap`
 
@@ -2305,7 +2305,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 12 | `patterns` | Evaluador de expresiones con records + sealed + switch, sin Visitor | — | B3 | pendiente |
 | 13 | `generics` | Contenedor de dependencias tipado con type tokens y super type tokens (`TypeRef<List<Order>>`), cotas recursivas y PECS en su API, sin un solo cast sin comprobar ni `@SuppressWarnings` en el código de usuario | — | B3 | pendiente |
 | 14 | `exceptions` 🎯 | Jerarquía de errores de la tienda con traducción entre capas y un `Result<T, E>` sellado; un registro de fallos que conserva `cause` y `suppressed`, comparado con JMH contra excepciones sin stack trace | 25 | B3 | listo |
-| 15 | `collections` 🎯 | `HashMap` propio con treeify, comparado con el del JDK | — | B3 | pendiente |
+| 15 | `collections` 🎯 | `HashMap` propio con treeify, comparado con el del JDK | 26 | B3 | listo |
 | 16 | `functional` 🎯 | Librería de Gatherers propios (ventanas, dedupe, rate limit) | — | B3 | pendiente |
 | 17 | `datetime` | Calendario de entregas de la tienda: días hábiles por país con festivos, horario de verano, corte a las 14:00 en la zona del almacén y promesas de entrega calculadas con un `Clock` inyectado, probado en las transiciones de DST | — | B3 | pendiente |
 | 18 | `io` | `tail -f` y `grep` de los logs de la tienda en Java puro: `WatchService`, `FileChannel` y `MappedByteBuffer` sobre un archivo de 1 GB, con lectura por líneas en UTF-8 sin cargarlo entero y una medición frente a `BufferedReader` | — | B3 | pendiente |

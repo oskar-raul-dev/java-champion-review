@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 6 (`02 · collections`): las 18 entradas de
+👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 7 (`02 · functional`): las 18 entradas de
 la ruta corta, con `strings` (lista) como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
@@ -212,7 +212,7 @@ ajuste con ella se aplica a las siguientes.
 | 3 | `02 · basics` | B3 | — | ✅ |
 | 4 | `02 · oop` | B3 | — | ✅ |
 | 5 | `02 · exceptions` | B3 | — | ✅ |
-| 6 | `02 · collections` | B3 | — | ⬜️ |
+| 6 | `02 · collections` | B3 | — | ✅ |
 | 7 | `02 · functional` | B3 | — | ⬜️ |
 | 8 | `03 · jmm` | B4 | — | ⬜️ |
 | 9 | `03 · locks` | B4 | — | ⬜️ |
@@ -261,7 +261,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 |---|---|---|---|---|---|---|---|---|
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 1/6 | 🟡 1/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B2 | `PENDIENTE` |
-| [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 4/12 | 🟡 4/12 | 🟡 4/12 | ➖ | B2, B3 | `EN CREACIÓN` |
+| [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 5/12 | 🟡 5/12 | 🟡 5/12 | ➖ | B2, B3 | `EN CREACIÓN` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B4 | `PENDIENTE` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B5 | `PENDIENTE` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -329,7 +329,7 @@ Lenguaje de 8 a 25.
 | 12 | `patterns` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 | 13 | `generics` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 | 14 | `exceptions` | ✅ | ✅ 19 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
-| 15 | `collections` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
+| 15 | `collections` | ✅ | ✅ 24 | ✅ 26 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 16 | `functional` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 | 17 | `datetime` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 | 18 | `io` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
@@ -658,3 +658,9 @@ Radar de Java 22 a 25.
   `HelpfulNpe`; `ExceptionsTest` con 19 pruebas; `Exercises.md` con 25 ejercicios (6 🎯, 6 🎤) y el ⚡ de
   `Result` y el registro de fallos; guía `07-exceptions.md` (7 apartados, 9 enlaces). Medido: los mensajes exactos
   de los helpful NPE con y sin `-g`, y `-Xlint:try` y `-Xlint:finally` (suprimidos donde son el ejemplo). 185 pruebas.
+- **2026-12-22** · **RC 6 · `collections` lista**: `HashMapInternals` (las cuentas de `HashMap` replicadas sin
+  abrir sus campos, colisiones con `"Aa"`/`"BB"`), `LruCache`, `ShopQueries` (`merge`, top-k con heap, bandas con
+  `TreeMap`), `Ordering` y `FailFast`; `CollectionsTest` con 24 pruebas (incluida una de 20,000 llaves en un mismo
+  cubo en menos de 2 s); `Exercises.md` con 26 ejercicios (6 🎯, 6 🎤) y el ⚡ del `HashMap` con treeify; guía
+  `08-collections.md` (11 apartados, 10 enlaces). Medido: el penúltimo elemento que se quita en un for-each sin CME.
+  209 pruebas.
