@@ -52,8 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 6 · Build: `19 · gradleadvanced`.
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 6 · Build: `21 · javadoc`.
+`19-gradle` quedó completa. La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no
+bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -300,7 +301,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`16-testing`](#16-testing) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
 | [`17-quality`](#17-quality) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B9 | `LISTO` |
 | [`18-maven`](#18-maven) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B10 | `LISTO` |
-| [`19-gradle`](#19-gradle) | ✅ | ✅ Gradle ×3 | 🟡 1/2 | 🟡 1/2 | 🟡 1/2 | ➖ | B10 | `EN CREACIÓN` |
+| [`19-gradle`](#19-gradle) | ✅ | ✅ Gradle ×3 | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B10 | `LISTO` |
 | [`20-ant`](#20-ant) | ✅ | ✅ Ant | ✅ 1/1 | ➖ | ✅ 1/1 | ✅ tutorial y `check.sh` | B10 | `LISTO` |
 | [`21-docs`](#21-docs) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
 | [`22-cli-labs`](#22-cli-labs) | ✅ | ✅ Maven | 🟡 víctimas | ✅ 9 | ➖ | ➖ | B5 | `EN CREACIÓN` |
@@ -524,7 +525,7 @@ Gradle.
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | 68 | `gradle` | ✅ | ✅ `check.sh` (20) | ✅ 25 | ✅ enunciado | ✅ | B10 | `LISTO` |
-| 69 | `gradleadvanced` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B10 | `PENDIENTE` |
+| 69 | `gradleadvanced` | ✅ | ✅ 8 (TestKit) | ✅ 25 | ✅ enunciado | ✅ | B10 | `LISTO` |
 
 ### 20-ant
 
@@ -764,3 +765,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 6: lección `maven` (`MavenRunner` corre el Maven del wrapper con repositorio temporal y el `~/.m2` como mirror, `FakeRepo` y `Poms`; 11 pruebas sin red; 25 ejercicios + ⚡; guía).
 - **2026-12-23** · Ruta 6: lección `mavenadvanced` (`18-maven/extensions` con `stamp-maven-plugin` y `guard-extension`, en el agregador antes de `18-maven`; `Consumer`; 5 pruebas que instalan los dos en un repo temporal y los usan; 25 ejercicios + ⚡; guía). `18-maven` completa.
 - **2026-12-23** · Ruta 6: lección `gradle` (`mirror` multiproyecto en DSL de Kotlin con catálogo, `api`/`implementation`, conflicto de SLF4J y `strictly`, y el espejo de `unittesting` que compara pruebas con Maven; `groovy` en DSL de Groovy; `check.sh` con 20 comprobaciones; 25 ejercicios + ⚡; guía).
+- **2026-12-23** · Ruta 6: lección `gradleadvanced` (`19-gradle/extensions` con un plugin binario en Java: `ChecksumExtension`, `ChecksumTask` incremental y cacheable, `ChecksumPlugin`; 8 pruebas con TestKit; 25 ejercicios + ⚡; guía). `19-gradle` completa.

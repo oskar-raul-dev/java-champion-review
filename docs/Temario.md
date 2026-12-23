@@ -1918,7 +1918,7 @@ misma dependencia?
 ### 19 · `gradleadvanced` — Plugins, caché y extensiones de Gradle
 
 **Pregunta:** ¿Cómo extiendo Gradle con tareas, plugins y caché?
-**Lección:** 69 de 79 · **Sección:** `19-gradle` · **Fase:** B10 · **Estado:** pendiente
+**Lección:** 69 de 79 · **Sección:** `19-gradle` · **Fase:** B10 · **Estado:** listo · **Guía:** [`02-gradleadvanced.md`](lessons/19-gradle/02-gradleadvanced.md)
 **⚡:** Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable
 
 Vive en `19-gradle/extensions/`, un proyecto sencillo hecho solo para escribir y probar plugins.
@@ -2444,7 +2444,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
 | 68 | `gradle` | Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable | 25 | B10 | listo |
-| 69 | `gradleadvanced` | Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable | — | B10 | pendiente |
+| 69 | `gradleadvanced` | Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable | 25 | B10 | listo |
 
 **`20-ant`**
 

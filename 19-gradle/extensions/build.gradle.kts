@@ -1,6 +1,6 @@
-// 19-gradle/extensions: proyecto Gradle con DSL de Kotlin. Se agregan plugins a medida que avance la sección.
+// 19-gradle/extensions: un plugin binario de Gradle escrito en Java (la lección gradleadvanced), probado con TestKit.
 plugins {
-    java
+    `java-gradle-plugin` // empaqueta el plugin, genera su descriptor y deja el classpath listo para TestKit
 }
 
 group = "dev.raul.oskar.learning.java"
@@ -16,11 +16,26 @@ repositories {
     mavenCentral()
 }
 
+gradlePlugin {
+    plugins {
+        create("checksums") {
+            id = "dev.raul.oskar.checksums"
+            implementationClass = "dev.raul.oskar.learning.java.gradleadvanced.ChecksumPlugin"
+            displayName = "Checksums de la Tienda"
+            description = "Calcula un checksum por archivo, de forma incremental y cacheable"
+        }
+    }
+}
+
 dependencies {
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("org.assertj:assertj-core:3.27.7")
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.compilerArgs.add("-Xlint:all")
 }
 
 tasks.test {

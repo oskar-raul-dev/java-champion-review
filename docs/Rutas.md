@@ -150,7 +150,7 @@ Del `javac` a pelo a un pipeline de CI, pasando por JAR, módulos, Maven, Gradle
 | 1 | `tutorials/02-clibuild` | Todo |
 | 2 | `06 · jar`, `07 · modules` | Núcleo + ⚡ de `jar` |
 | 3 | `18 · maven`, `mavenadvanced` | Núcleo + ⚡ |
-| 4 | `19 · gradle`, `20 · ant`; `gradleadvanced` **(B10)** | Núcleo |
+| 4 | `19 · gradle`, `gradleadvanced`, `20 · ant` | Núcleo |
 | 5 | `17 · coverage`, `codequality` y `21 · javadoc` **(B10)** | Núcleo |
 | 6 | `24 · jenkins` **(B11)** | Núcleo + ⚡ |
 

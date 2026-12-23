@@ -140,6 +140,9 @@
       <module name="data" options="-Xlint:all" />
       <module name="design" options="-Xlint:all" />
       <module name="docs-tools" options="-Xlint:all" />
+      <module name="gradle-extensions" options="-Xlint:all" />
+      <module name="gradle-extensions.main" options="-Xlint:all" />
+      <module name="gradle-extensions.test" options="-Xlint:all" />
       <module name="gradle-mirror.lesson" options="-Xlint:all" />
       <module name="gradle-mirror.lesson.main" options="-Xlint:all" />
       <module name="gradle-mirror.lesson.test" options="-Xlint:all" />
