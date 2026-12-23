@@ -52,11 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [RC](#rc-en-detalle) quedó completa el 23 de diciembre de 2026: las 18 entradas de la ruta corta están
-listas y la [ruta 1](docs/Rutas.md#1--corta) se puede estudiar entera. Lo siguiente es la **revisión del piloto con el
-usuario** ([B2, paso 5](#b2-en-detalle)): `strings` y las lecciones de RC como muestra del formato. Lo que cambie se
-aplica a la plantilla, a `CLAUDE.md` y a la definición de "lista". Después se retoman las fases en orden, desde
-[B1](#b1-en-detalle). B0 quedó cerrado el 22 de diciembre de 2026 (tag
+👉 **Sigue: [producción por rutas](#producción-por-rutas)** (decisión 23), ruta 9 · Entrevista: `25 · livecoding`.
+[RC](#rc-en-detalle) quedó completa el 23 de diciembre de 2026 (tag `rc-ruta-corta`). La revisión del piloto con el
+usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea. B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
 El contenido de cada lección está en [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice ⚡ y fase de cada
@@ -231,6 +229,33 @@ ajuste con ella se aplica a las siguientes.
 
 Las herramientas que solo necesita un ⚡ (JMH, jcstress) se fijan cuando se resuelve el ⚡ en `practice/`, no
 antes: el ⚡ es un enunciado.
+
+### Producción por rutas
+
+Después de RC, las rutas se producen de la más corta a la más larga (decisión 23). "Faltan" cuenta las entradas que
+le faltan a la ruta **en el momento de empezarla**, ya descontado lo que trajeron las anteriores. Cada ruta cerrada
+lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando están todas sus lecciones.
+
+| Orden | Ruta | Faltan | Entradas | Fases que cierra | Estado |
+|---|---|---|---|---|---|
+| 1 | [9 · Entrevista](docs/Rutas.md#9--entrevista) | 1 | `livecoding` | — | 🟡 |
+| 2 | [3 · Concurrencia](docs/Rutas.md#3--concurrencia-a-fondo) | 8 | `unittesting`, `immutability`, `patterns`, `generics`, `concurrentcollections`, `resilience`, `sockets`, `concurrency25` | B2, B4 | ⬜️ |
+| 3 | [2 · Lenguaje](docs/Rutas.md#2--lenguaje-moderno) | 7 | `clibuild`, `decompile`, `datetime`, `io`, `serialization`, `language25`, `apis25` | B1, B3 | ⬜️ |
+| 4 | [8 · Legacy](docs/Rutas.md#8--legacy-y-migraciones) | 5 | `modules`, `servlets`, `junit`, `ant`, `versions` | — | ⬜️ |
+| 5 | [7 · Diseño](docs/Rutas.md#7--diseño-pruebas-y-calidad) | 7 | `peaa`, `architecture`, `mockito`, `testingtools`, `pitest`, `coverage`, `codequality` | B9 | ⬜️ |
+| 6 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework) | 6 | `reflection`, `annotations`, `mapping`, `httpraw`, `dataaccess`, `logging` | — | ⬜️ |
+| 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | ⬜️ |
+| 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | ⬜️ |
+| 9 | [10 · Completa](docs/Rutas.md#10--completa) | 12 + 🐉 | Las 12 de la decisión 21 (`08-jdk-apis`, `10-gui`, `apache`, `annotationprocessing`, `codegen`) y el jefe final | B6, B7, B8, B12 | ⬜️ |
+
+Notas:
+
+- **Ruta 9**: su paso 2 (los 🎤 de todas las lecciones) crece con el curso. La ruta cuenta como completa cuando
+  existen todas las lecciones que nombra; los 🎤 se suman solos a medida que nacen las demás.
+- **Empates**: la 2 va antes que la 8 (las dos con 5 entradas obligatorias) porque es la base de las demás y acorta
+  la 5 (`datetime`, `io`); la 7 antes que la 5 porque trae `architecture`, que la 5 también necesita.
+- **Versiones**: cada lección fija lo que usa al escribirse (como JOL, H2 e Hibernate en RC), en `docs/Versions.md`.
+- La cadencia y la definición de "lista" son las de RC.
 
 ### B1 en detalle
 
@@ -706,3 +731,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · RC 17: lección `solid` (`LegacyOrderService` con seams y pruebas de caracterización, `Pricing` sellado, `OrderPlacement`, `ShopWiring`, `Shapes`, `Warehouse`, `Demeter`; 23 pruebas; 25 ejercicios + ⚡ rescate de legado parte 1; guía).
 - **2026-12-23** · RC 18: lección `gof` (`Creational`, `Structural`, `Behavioral` con la Tienda y los patrones del JDK; 19 pruebas; 25 ejercicios + ⚡ rescate de legado parte 2; guía). **Ruta corta completa: 18 de 18.**
 - **2026-12-23** · Cierre de RC: `./mvnw verify` en verde con JDK 21 (408 pruebas) y con JDK 25. Con JDK 25, tres pruebas dependen ahora de la versión: `LoomTest` y `VictimsTest` comprueban que el pinning desapareció (JEP 491) y `GcTest` espera los beans de ZGC generacional (por defecto desde 23). `check.sh` de `01-jshell` (38) y `05-clidebug` (34) en verde. Siguiente paso: la revisión del piloto con el usuario.
+- **2026-12-23** · Tag `rc-ruta-corta`. Decisión 23: producción por rutas de la más corta a la más larga (9, 3, 2, 8, 7, 5, 6, 4, 10), con el plan en [Producción por rutas](#producción-por-rutas). Empieza la ruta 9 con `livecoding`.

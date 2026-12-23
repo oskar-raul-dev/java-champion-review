@@ -7,6 +7,7 @@ falta hacer el curso entero: elige una ruta y, cuando la termines, sigue por la 
   [`lessons/`](lessons/README.md). Qué existe hoy y en qué fase llega lo demás: [`CHECKLIST.md`](../CHECKLIST.md#fase-b).
 - Las lecciones marcadas **(Bn)** todavía no existen: llegan en esa fase. Las que no llevan marca ya están listas.
   La producción fue primero por la ruta corta (decisión 22): la **ruta 1** quedó completa el 23 de diciembre de 2026.
+  Después se producen las demás de la más corta a la más larga (decisión 23): 9, 3, 2, 8, 7, 5, 6, 4 y 10.
 - La **ruta corta** son las 17 lecciones 🎯 (decisión 10 de [`Decisions.md`](Decisions.md)), sacadas de las
   [preguntas tipo entrevista](Temario.md#preguntas-tipo-entrevista); cada una marca de 0 a 6 ejercicios 🎯 al
   escribirse su `Exercises.md`.
