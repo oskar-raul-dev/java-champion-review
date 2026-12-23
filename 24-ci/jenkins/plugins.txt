@@ -1,0 +1,8 @@
+# Plugins del Jenkins de 24-ci, fijados (jenkins-plugin-cli resuelve sus dependencias). Ver docs/Versions.md
+configuration-as-code:2165.vcf993974c8eb_
+job-dsl:3759.v91c1108cc4dd
+workflow-aggregator:608.v67378e9d3db_1
+git:5.11.1
+junit:1458.1460.vd53b_087eeb_2c
+timestamper:1042.v7996c05c9c96
+pipeline-stage-view:2.41

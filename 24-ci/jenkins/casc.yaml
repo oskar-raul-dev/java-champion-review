@@ -1,0 +1,39 @@
+# Configuration as Code: el Jenkins completo en un archivo (usuario, permisos, mensaje y el job del pipeline).
+jenkins:
+  systemMessage: "Jenkins de java-champion-review (24-ci), configurado por código"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: ${ADMIN_PASSWORD}
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: http://localhost:8080/
+
+# El job se crea con Job DSL: un pipeline que lee 24-ci/Jenkinsfile del repo montado en /repo
+jobs:
+  - script: >
+      pipelineJob('champion') {
+        description('El pipeline del curso: 24-ci/Jenkinsfile')
+        parameters {
+          stringParam('SECTIONS', '01-unit-testing', 'Secciones a construir separadas por coma, o all')
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('file:///repo') }
+                branch('*/main')
+              }
+            }
+            scriptPath('24-ci/Jenkinsfile')
+            lightweight(false)
+          }
+        }
+      }

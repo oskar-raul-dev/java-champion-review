@@ -1,0 +1,77 @@
+// El pipeline del curso, declarativo. Lo corre el Jenkins de 24-ci/jenkins (job "champion").
+// SECTIONS elige qué construir: "01-unit-testing" por defecto (rápido) o "all" para el agregador completo.
+pipeline {
+    agent any
+
+    options {
+        timeout(time: 30, unit: 'MINUTES')
+        timestamps()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+        disableConcurrentBuilds()
+    }
+
+    parameters {
+        string(name: 'SECTIONS', defaultValue: '01-unit-testing', description: 'Secciones separadas por coma, o all')
+    }
+
+    environment {
+        MAVEN_OPTS = '-Xmx1g'
+    }
+
+    stages {
+        stage('Versiones') {
+            steps {
+                sh 'java -version 2>&1 | head -1'
+                sh './mvnw -B -q -v | head -1'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                script {
+                    def modules = params.SECTIONS == 'all' ? '' : "-pl ${params.SECTIONS}"
+                    sh "./mvnw -B ${modules} verify"
+                }
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: '**/target/surefire-reports/TEST-*.xml'
+                }
+            }
+        }
+
+        stage('Revisiones') {
+            // matrix: las mismas etapas en paralelo para cada valor de los ejes (aquí, dos revisiones rápidas)
+            matrix {
+                axes {
+                    axis {
+                        name 'CHECK'
+                        values 'manifiestos', 'ejercicios'
+                    }
+                }
+                stages {
+                    stage('Revisión') {
+                        steps {
+                            script {
+                                if (env.CHECK == 'manifiestos') {
+                                    sh 'test -f pom.xml && grep -c "<module>" pom.xml'
+                                } else {
+                                    sh 'find . -name Exercises.md -not -path "*/target/*" | wc -l'
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            archiveArtifacts artifacts: '**/target/*.jar', allowEmptyArchive: true, fingerprint: true
+        }
+        always {
+            echo "Resultado: ${currentBuild.currentResult}"
+        }
+    }
+}
