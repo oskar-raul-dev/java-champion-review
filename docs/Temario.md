@@ -481,7 +481,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 ### 02 · `exceptions` — Checked, try-with-resources y causas
 
 **Pregunta:** ¿Cómo se manejan los errores sin perder información?
-**Lección:** 14 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**Lección:** 14 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** listo · **Guía:** [`07-exceptions.md`](lessons/02-language/07-exceptions.md)
 **⚡:** Jerarquía de errores de la tienda con traducción entre capas y un `Result<T, E>` sellado; un registro de fallos que conserva `cause` y `suppressed`, comparado con JMH contra excepciones sin stack trace
 **🎯 Prioritaria** (ruta corta): try-with-resources y `suppressed`, `finally` que se traga excepciones, traducción entre capas
 
@@ -2304,7 +2304,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 11 | `immutability` | `Money` y `Order` inmutables a prueba de todo: copias defensivas, colecciones no modificables y builders que validan, con una batería de pruebas que intenta romperlos (reflexión excluida) y una prueba de publicación segura entre hilos | — | B3 | pendiente |
 | 12 | `patterns` | Evaluador de expresiones con records + sealed + switch, sin Visitor | — | B3 | pendiente |
 | 13 | `generics` | Contenedor de dependencias tipado con type tokens y super type tokens (`TypeRef<List<Order>>`), cotas recursivas y PECS en su API, sin un solo cast sin comprobar ni `@SuppressWarnings` en el código de usuario | — | B3 | pendiente |
-| 14 | `exceptions` 🎯 | Jerarquía de errores de la tienda con traducción entre capas y un `Result<T, E>` sellado; un registro de fallos que conserva `cause` y `suppressed`, comparado con JMH contra excepciones sin stack trace | — | B3 | pendiente |
+| 14 | `exceptions` 🎯 | Jerarquía de errores de la tienda con traducción entre capas y un `Result<T, E>` sellado; un registro de fallos que conserva `cause` y `suppressed`, comparado con JMH contra excepciones sin stack trace | 25 | B3 | listo |
 | 15 | `collections` 🎯 | `HashMap` propio con treeify, comparado con el del JDK | — | B3 | pendiente |
 | 16 | `functional` 🎯 | Librería de Gatherers propios (ventanas, dedupe, rate limit) | — | B3 | pendiente |
 | 17 | `datetime` | Calendario de entregas de la tienda: días hábiles por país con festivos, horario de verano, corte a las 14:00 en la zona del almacén y promesas de entrega calculadas con un `Clock` inyectado, probado en las transiciones de DST | — | B3 | pendiente |

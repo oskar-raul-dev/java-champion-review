@@ -52,3 +52,4 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | 01 | [`basics` — Primitivos, boxing y números](02-language/01-basics.md) | 36 | 29 |
 | 02 | [`strings` — Inmutabilidad, pool, intern y regex](02-language/02-strings.md) | 36 | 30 |
 | 03 | [`oop` — Clases, herencia e inicialización](02-language/03-oop.md) | 19 | 28 |
+| 07 | [`exceptions` — Checked, try-with-resources y causas](02-language/07-exceptions.md) | 19 | 25 |

@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 166 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 91 de las lecciones); con JDK 25
+Estado actual: 185 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 110 de las lecciones); con JDK 25
 se suman las 5 de humo de `26-java25`. Verificado el 22 de diciembre de 2026.
 
 ## Índice de secciones
@@ -83,7 +83,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 |---|---|---|---|---|
 | [`tutorials/`](tutorials/) | [Tutoriales de herramientas del JDK](docs/Temario.md#tutorials) | 0 · sin build | `01-jshell`, `02-clibuild`, `03-decompile`, `04-clidiagnostics`, `05-clidebug`, `06-climisc` | 🟡 1 de 6 (fase B1, B5) |
 | [`01-unit-testing/`](01-unit-testing/) | [Pruebas unitarias desde el día uno](docs/Temario.md#01-unit-testing) | 1 · Maven simple | `unittesting` | ⬜️ fase B2 |
-| [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | 🟡 3 de 12 (fase B2, B3) |
+| [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | 🟡 4 de 12 (fase B2, B3) |
 | [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | ⬜️ fase B4 |
 | [`04-jvm-internals/`](04-jvm-internals/) | [La JVM por dentro](docs/Temario.md#04-jvm-internals) | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | ⬜️ fase B5 |
 | [`05-metaprogramming/`](05-metaprogramming/) | [Metaprogramación](docs/Temario.md#05-metaprogramming) | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | ⬜️ fase B6 |
@@ -135,6 +135,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 8 | [`basics`](docs/lessons/02-language/01-basics.md) | Primitivos, overflow y aritmética exacta, `double` y numérico extremo, `BigDecimal` y `Money`, autoboxing | 29 | 01, 04, 10, 12, 15, 22 |
 | 9 | [`strings`](docs/lessons/02-language/02-strings.md) | Inmutabilidad, pool e `intern`, Compact Strings, concatenación con `invokedynamic`, regex y Unicode | 30 | 03, 10, 13, 16, 19, 22 |
 | 10 | [`oop`](docs/lessons/02-language/03-oop.md) | Orden de inicialización, clases anidadas, contrato de `equals`/`hashCode`, records, sealed y enums | 28 | 02, 08, 11, 14, 17, 23 |
+| 14 | [`exceptions`](docs/lessons/02-language/07-exceptions.md) | try-with-resources y suprimidas, trampas de `finally`, rethrow preciso, traducción entre capas, costo de la pila, helpful NPE | 25 | 03, 06, 11, 14, 18, 21 |
 
 Lo que cubre cada una de las 79 entradas ya está en el [temario](docs/Temario.md#mapa-general), y su fase en
 [`CHECKLIST.md`](CHECKLIST.md#lecciones).
@@ -195,6 +196,8 @@ como en el curso de Kotlin:
   centavos), 15 (el ternario que desenvuelve), 22 (numérico extremo: Poisson).
 - `oop`: 02 (orden de inicialización), 08 (`equals` y `hashCode`), 11 (simetría con herencia), 14 (records con
   validación), 17 (tipo algebraico para resultados), 23 (entidad JPA sin JPA).
+- `exceptions`: 03 (orden de cierre), 06 (`return` en `finally`), 11 (traducir entre capas), 14 (suprimidas a
+  mano), 18 (revisión: el `finally` que se traga todo), 21 (reintentos con causa).
 
 No hace falta hacer el curso entero: [`docs/Rutas.md`](docs/Rutas.md) propone 10 recorridos según el objetivo
 (corta para entrevista, lenguaje moderno, concurrencia, JVM y diagnóstico, backend sin framework, build, diseño,
