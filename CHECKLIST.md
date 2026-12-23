@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 12 (`03 · concurrencyproblems`): las 18 entradas de
+👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 13 (`04 · memory`): las 18 entradas de
 la ruta corta, con `strings` (lista) como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
@@ -218,7 +218,7 @@ ajuste con ella se aplica a las siguientes.
 | 9 | `03 · locks` | B4 | — | ✅ |
 | 10 | `03 · executors` | B4 | — | ✅ |
 | 11 | `03 · loom` | B4 | — | ✅ |
-| 12 | `03 · concurrencyproblems` | B4 | — | ⬜️ |
+| 12 | `03 · concurrencyproblems` | B4 | — | ✅ |
 | 13 | `04 · memory` | B5 | JOL | ⬜️ |
 | 14 | `04 · gc` | B5 | — | ⬜️ |
 | 15 | `T · clidebug` y sus apps víctima en `22-cli-labs` | B5 | — | ⬜️ |
@@ -262,7 +262,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 1/6 | 🟡 1/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B2 | `PENDIENTE` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 6/12 | 🟡 6/12 | 🟡 6/12 | ➖ | B2, B3 | `EN CREACIÓN` |
-| [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | 🟡 4/7 | 🟡 4/7 | 🟡 4/7 | ➖ | B4 | `EN CREACIÓN` |
+| [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | 🟡 5/7 | 🟡 5/7 | 🟡 5/7 | ➖ | B4 | `EN CREACIÓN` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B5 | `PENDIENTE` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -346,7 +346,7 @@ Concurrencia.
 | 22 | `concurrentcollections` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
 | 23 | `executors` | ✅ | ✅ 16 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 24 | `loom` | ✅ | ✅ 7 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
-| 25 | `concurrencyproblems` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
+| 25 | `concurrencyproblems` | ✅ | ✅ 11 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 26 | `resilience` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
 
 ### 04-jvm-internals
@@ -690,3 +690,9 @@ Radar de Java 22 a 25.
   guía `05-loom.md` (9 apartados, 7 enlaces). Medido en esta máquina (8 núcleos): 10,000 tareas de 100 ms en 139 ms
   con hilos virtuales; pinning con `synchronized` + `sleep` en 598 ms frente a 24 ms con `ReentrantLock`; 1,000
   llamadas simultáneas sin semáforo. 288 pruebas.
+- **2026-12-22** · **RC 12 · `concurrencyproblems` lista** (con ella, el paso 3 de la ruta corta: las cinco
+  lecciones de concurrencia): `CheckThenAct`, `SingleFlightCache`, `TokenBucket`, `DiningPhilosophers`, `Outbox`
+  (el evento publicado antes de un commit que falla, y el relevo al menos una vez) e `IdempotentPayments` (cobro
+  doble con réplicas y `tryClaim`); `ConcurrencyProblemsTest` con 11 pruebas, estables en tres corridas tras agrandar
+  la ventana de carrera a 1 ms (con `onSpinWait` el duplicado no aparecía); `Exercises.md` con 25 ejercicios (6 🎯,
+  6 🎤) y el ⚡ de los ascensores; guía `06-concurrencyproblems.md` (10 apartados, 10 enlaces). 299 pruebas.

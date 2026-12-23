@@ -706,7 +706,7 @@ pools?"
 ### 03 · `concurrencyproblems` — Problemas clásicos y patrones de concurrencia
 
 **Pregunta:** ¿Cómo resuelvo los problemas clásicos y cómo pruebo una carrera?
-**Lección:** 25 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**Lección:** 25 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** listo · **Guía:** [`06-concurrencyproblems.md`](lessons/03-concurrency/06-concurrencyproblems.md)
 **⚡:** **Ascensores**: 10 pisos, N cabinas, despachador single-writer, fallas de cabina y prueba de carga que demuestre que ninguna petición se atiende dos veces
 **🎯 Prioritaria** (ruta corta): ascensores, outbox tras publicar el evento, duplicados en un worker con réplicas
 
@@ -2320,7 +2320,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 22 | `concurrentcollections` | Inventario concurrente de la tienda: reservas y liberaciones de stock con `ConcurrentHashMap.compute`, sin sobreventa bajo 64 hilos, comparado con `synchronizedMap` y con una versión rota de check-then-act que la prueba atrapa | — | B4 | pendiente |
 | 23 | `executors` 🎯 | Thread pool propio con work stealing | 25 | B4 | listo |
 | 24 | `loom` 🎯 | Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga | 25 | B4 | listo |
-| 25 | `concurrencyproblems` 🎯 | **Ascensores**: 10 pisos, N cabinas, despachador single-writer, fallas de cabina y prueba de carga que demuestre que ninguna petición se atiende dos veces | — | B4 | pendiente |
+| 25 | `concurrencyproblems` 🎯 | **Ascensores**: 10 pisos, N cabinas, despachador single-writer, fallas de cabina y prueba de carga que demuestre que ninguna petición se atiende dos veces | 25 | B4 | listo |
 | 26 | `resilience` | Mini Resilience4j: timeout, retry con jitter, circuit breaker y bulkhead componibles, con un proveedor lento simulado y métricas | — | B4 | pendiente |
 
 **`04-jvm-internals`**

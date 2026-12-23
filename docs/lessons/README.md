@@ -64,3 +64,4 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | 02 | [`locks` — Sincronización](03-concurrency/02-locks.md) | 19 | 25 |
 | 04 | [`executors` — Pools y `CompletableFuture`](03-concurrency/04-executors.md) | 16 | 25 |
 | 05 | [`loom` — Hilos virtuales](03-concurrency/05-loom.md) | 7 | 25 |
+| 06 | [`concurrencyproblems` — Problemas clásicos y patrones de concurrencia](03-concurrency/06-concurrencyproblems.md) | 11 | 25 |
