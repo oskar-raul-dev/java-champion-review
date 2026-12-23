@@ -51,7 +51,8 @@ se fijan aquí **al empezar su fase**, no antes; la columna dice qué hay que fi
 | `05-metaprogramming` | Base, multi-módulo | ByteBuddy, ASM, Lombok, MapStruct, JavaPoet (B6) |
 | `06-packaging`, `07-modules`, `09-sockets` | Base y wrapper propio en `06` y `09` | Plugins de empaquetado: shade, assembly, source, javadoc, gpg, jlink, jpackage (B6, B7) |
 | `08-jdk-apis`, `10-gui` | Base | OpenJFX (B7) |
-| `11-web`, `12-data`, `13-logging`, `14-libraries` | Base | Servlet API, Tomcat y Jetty embebidos, drivers JDBC, Hibernate, JDBI, MyBatis, jOOQ, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika (B8) |
+| `12-data` | Base + **H2 2.6.260** y **Hibernate ORM 7.4.18.Final** (Jakarta Persistence 3.2; `h2.version`, `hibernate.version`; fijadas en RC 16 para `persistence`) | Drivers de PostgreSQL y MySQL, Testcontainers, HikariCP, JDBI, MyBatis, jOOQ (B8, `dataaccess`) |
+| `11-web`, `13-logging`, `14-libraries` | Base | Servlet API, Tomcat y Jetty embebidos, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika (B8) |
 | `16-testing`, `17-quality` | Base | JUnit 4 (legacy), Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless (B9) |
 | `18-maven`, `19-gradle`, `20-ant`, `21-docs` | Base, Gradle 9.9.0 | Maven Plugin API, Ant, Ivy (B10) |
 | `22-cli-labs`, `23-legacy-jdks` | Base | Ninguna: usan las JDK de la tabla de arriba (B5, B11) |

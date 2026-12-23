@@ -40,7 +40,7 @@ La fase en que se completa cada ruta está en [`CHECKLIST.md`](../CHECKLIST.md#r
 
 | Ruta | Para quién | Secciones | Hoy |
 |---|---|---|---|
-| [1 · Corta](#1--corta) | Quien tiene una entrevista senior en pocos días | `tutorials`, `02`, `03`, `04`, `12`, `15` | 🟡 15 de 18 |
+| [1 · Corta](#1--corta) | Quien tiene una entrevista senior en pocos días | `tutorials`, `02`, `03`, `04`, `12`, `15` | 🟡 16 de 18 |
 | [2 · Lenguaje moderno](#2--lenguaje-moderno) | La base de todas las demás: de Java 8 a 21 | `tutorials`, `01`, `02` | ⬜️ (B1–B3) |
 | [3 · Concurrencia a fondo](#3--concurrencia-a-fondo) | Quien escribe código concurrente | `02`, `03`, `09`, `26` | ⬜️ (B2–B12) |
 | [4 · JVM y diagnóstico](#4--jvm-y-diagnóstico) | Rendimiento, memoria, GC e incidentes en producción | `tutorials`, `04`, `05`, `22`, `26` | ⬜️ (B1–B12) |
@@ -67,7 +67,7 @@ Lo que más se pregunta en una entrevista senior de Java, en el menor tiempo: la
 | 2 | `strings`, `basics` (dinero, boxing), `oop` (`equals`/`hashCode`), `collections` (`HashMap`), `exceptions`, `functional` | 🎯 y 🎤 |
 | 3 | `jmm`, `locks`, `executors`, `loom`, `concurrencyproblems` | 🎯 y 🎤 |
 | 4 | `memory`, `gc` y `tutorials/05-clidebug` (el incidente en cinco partes) | 🎯 y 🎤 |
-| 5 | `persistence` (`@Transactional`, N+1) **(B8)** | 🎯 y 🎤 |
+| 5 | `persistence` (`@Transactional`, N+1) | 🎯 y 🎤 |
 | 6 | `solid`, `gof` (la revisión del `OrderService`) **(B9)** | 🎯 y 🎤 |
 
 **Al terminar:** respuestas con código detrás para las preguntas de lenguaje, concurrencia, memoria e incidentes que

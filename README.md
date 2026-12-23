@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 342 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 267 de las lecciones); con JDK 25
+Estado actual: 366 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 291 de las lecciones); con JDK 25
 se suman las 5 de humo de `26-java25`. Verificado el 22 de diciembre de 2026.
 
 ## Índice de secciones
@@ -93,7 +93,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`09-sockets/`](09-sockets/) | [Sockets: cliente-servidor frente a I/O asíncrono](docs/Temario.md#09-sockets) | 3 · multi-módulo | `sockets` | ⬜️ fase B7 |
 | [`10-gui/`](10-gui/) | [GUI de escritorio](docs/Temario.md#10-gui) | 2 · Maven + deps | `awt`, `swing`, `javafx` | ⬜️ fase B7 |
 | [`11-web/`](11-web/) | [Web desde las tripas](docs/Temario.md#11-web) | 2 · Maven + deps | `httpraw`, `servlets` | ⬜️ fase B8 |
-| [`12-data/`](12-data/) | [Persistencia](docs/Temario.md#12-data) | 2 · Maven + deps | `persistence`, `dataaccess` | ⬜️ fase B8 |
+| [`12-data/`](12-data/) | [Persistencia](docs/Temario.md#12-data) | 2 · Maven + deps | `persistence`, `dataaccess` | 🟡 1 de 2 (fase B8) |
 | [`13-logging/`](13-logging/) | [Logging](docs/Temario.md#13-logging) | Multi-módulo | `logging` | ⬜️ fase B8 |
 | [`14-libraries/`](14-libraries/) | [Apache y librerías casi core](docs/Temario.md#14-libraries) | 2 · Maven + deps | `apache` | ⬜️ fase B8 |
 | [`15-design/`](15-design/) | [Diseño: SOLID, patrones y arquitectura en core Java](docs/Temario.md#15-design) | 1 · Maven simple | `solid`, `gof`, `peaa`, `architecture` | ⬜️ fase B9 |
@@ -145,6 +145,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 25 | [`concurrencyproblems`](docs/lessons/03-concurrency/06-concurrencyproblems.md) | Cómo probar una carrera, check-then-act, single-flight, token bucket, filósofos, outbox, idempotencia con réplicas | 25 | 03, 07, 11, 14, 18, 22 |
 | 29 | [`memory`](docs/lessons/04-jvm-internals/03-memory.md) | Áreas de la JVM, tamaño de objetos con JOL, referencias y `Cleaner`, catálogo de fugas, carga frente a fuga, contenedores | 25 | 03, 08, 11, 14, 17, 21 |
 | 30 | [`gc`](docs/lessons/04-jvm-internals/04-gc.md) | Recolectores y versiones, ergonomía, leer logs de 8 y de 21, la misma carga con cada GC, flags de 8 que rompen 17 | 25 | 03, 06, 09, 12, 16, 20 |
+| 52 | [`persistence`](docs/lessons/12-data/01-persistence.md) | JDBC a mano, aislamiento y sus anomalías, locking optimista y pesimista, contexto de persistencia, N+1, `@Transactional` por dentro, outbox | 25 | 03, 06, 09, 13, 16, 20 |
 
 Lo que cubre cada una de las 79 entradas ya está en el [temario](docs/Temario.md#mapa-general), y su fase en
 [`CHECKLIST.md`](CHECKLIST.md#lecciones).
@@ -229,6 +230,9 @@ como en el curso de Kotlin:
   sin errores en el log), 16 (CMS y su *concurrent mode failure*), 20 (lab de migración de flags en cinco JDKs).
 - `tutorials/05-clidebug`: 04 (thread dump frente a heap dump), 07 (CPU al 100 %), 10 (fuga de descriptores con
   sockets), 13 (lento, parece colgado y la CPU baja), 17 (heap dump de una fuga), 21 (un incidente en cinco partes).
+- `persistence`: 03 (los niveles de aislamiento), 06 (¿qué hace `@Transactional`?), 09 (N+1 en tres formas), 13 (una
+  transferencia con cada estrategia), 16 (`REQUIRED` frente a `REQUIRES_NEW` y rollback-only), 20 (revisión del
+  `OrderService`).
 
 No hace falta hacer el curso entero: [`docs/Rutas.md`](docs/Rutas.md) propone 10 recorridos según el objetivo
 (corta para entrevista, lenguaje moderno, concurrencia, JVM y diagnóstico, backend sin framework, build, diseño,

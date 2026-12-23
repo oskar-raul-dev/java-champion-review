@@ -1290,7 +1290,7 @@ SQLite y H2 en memoria para correr sin nada instalado; PostgreSQL y MySQL con Do
 ### 12 · `persistence` — JDBC, JPA y Hibernate por dentro
 
 **Pregunta:** ¿Qué hacen JDBC, JPA y `@Transactional` por debajo?
-**Lección:** 52 de 79 · **Sección:** `12-data` · **Fase:** B8 · **Estado:** pendiente
+**Lección:** 52 de 79 · **Sección:** `12-data` · **Fase:** B8 · **Estado:** listo · **Guía:** [`01-persistence.md`](lessons/12-data/01-persistence.md)
 **⚡:** Reproducir y arreglar los bugs del `OrderService`: duplicados por check-then-act, publicar antes del commit, `@Data` en entidades, N+1
 **🎯 Prioritaria** (ruta corta): `@Transactional` por dentro, N+1, aislamiento y locking optimista
 
@@ -2392,7 +2392,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 52 | `persistence` 🎯 | Reproducir y arreglar los bugs del `OrderService`: duplicados por check-then-act, publicar antes del commit, `@Data` en entidades, N+1 | — | B8 | pendiente |
+| 52 | `persistence` 🎯 | Reproducir y arreglar los bugs del `OrderService`: duplicados por check-then-act, publicar antes del commit, `@Data` en entidades, N+1 | 25 | B8 | listo |
 | 53 | `dataaccess` | La misma app con JDBC, JDBI, MyBatis, jOOQ, JPA y JDO: SQL generado, consultas por petición y benchmark | — | B8 | pendiente |
 
 **`13-logging`**

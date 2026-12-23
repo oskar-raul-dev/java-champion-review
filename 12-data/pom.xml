@@ -23,6 +23,10 @@
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <exec-maven-plugin.version>3.7.0</exec-maven-plugin.version>
 
+        <!-- Fijadas en RC 16 para persistence (docs/Versions.md) -->
+        <h2.version>2.6.260</h2.version>
+        <hibernate.version>7.4.18.Final</hibernate.version>
+
         <!-- Lección que corre exec:java por defecto; se cambia con -Dlesson=<paquete> -->
         <lesson>persistence</lesson>
     </properties>
@@ -40,6 +44,18 @@
     </dependencyManagement>
 
     <dependencies>
+        <!-- Base en memoria para JDBC y JPA sin nada instalado; trae también un pool simple (JdbcConnectionPool) -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>${h2.version}</version>
+        </dependency>
+        <!-- Hibernate ORM 7: implementa Jakarta Persistence 3.2 (trae jakarta.persistence-api) -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>${hibernate.version}</version>
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
