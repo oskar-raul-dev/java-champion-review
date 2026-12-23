@@ -2137,7 +2137,7 @@ la lección del núcleo donde nace el tema.
 ### 26 · `language25` — El lenguaje después de 21
 
 **Pregunta:** ¿Qué cambió en el lenguaje después de 21?
-**Lección:** 75 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** pendiente
+**Lección:** 75 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** listo · **Guía:** [`01-language25.md`](lessons/26-java25/01-language25.md)
 **⚡:** Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana
 
 Viene de `patterns`, `oop` y del tutorial de `jshell`.
@@ -2480,7 +2480,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 75 | `language25` | Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana | — | B12 | pendiente |
+| 75 | `language25` | Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana | 25 | B12 | listo |
 | 76 | `apis25` | Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana | — | B12 | pendiente |
 | 77 | `concurrency25` | El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning | 25 | B12 | listo |
 | 78 | `jvm25` | El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning | — | B12 | pendiente |

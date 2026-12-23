@@ -116,4 +116,5 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
+| 01 | [`language25` — El lenguaje después de 21](26-java25/01-language25.md) | 14 | 25 |
 | 03 | [`concurrency25` — Concurrencia después de 21](26-java25/03-concurrency25.md) | 9 | 25 |

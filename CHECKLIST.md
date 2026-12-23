@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 2 · Lenguaje: `26 · language25` (JDK 25).
-`02-language` quedó completa (B3 cerrada). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
-abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 2 · Lenguaje: `26 · apis25` (JDK 25).
+La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -308,7 +307,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B11 | `PENDIENTE` |
 | [`24-ci`](#24-ci) | ✅ | ⬜️ Docker | ➖ | ➖ | ⬜️ | ➖ | B11 | `PENDIENTE` |
 | [`25-interview`](#25-interview) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
-| [`26-java25`](#26-java25) | ✅ | ✅ Maven 25 | 🟡 1/5 | 🟡 1/5 | 🟡 1/5 | ➖ | B12 | `EN CREACIÓN` |
+| [`26-java25`](#26-java25) | ✅ | ✅ Maven 25 | 🟡 2/5 | 🟡 2/5 | 🟡 2/5 | ➖ | B12 | `EN CREACIÓN` |
 
 ## Lecciones
 
@@ -584,7 +583,7 @@ Radar de Java 22 a 25.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 75 | `language25` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
+| 75 | `language25` | ✅ | ✅ 14 | ✅ 25 | ✅ enunciado | ✅ | B12 | `LISTO` |
 | 76 | `apis25` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
 | 77 | `concurrency25` | ✅ | ✅ 9 | ✅ 25 | ✅ enunciado | ✅ | B12 | `LISTO` |
 | 78 | `jvm25` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
@@ -741,3 +740,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 2: lección `datetime` (`TimeTypes`, `Dst`, `Formats`, `Shipping` con `Clock`, `Legacy`; 20 pruebas; 25 ejercicios + ⚡ calendario de entregas; guía).
 - **2026-12-23** · Ruta 2: lección `io` (`Encodings`, `Buffers`, `Paths2`, `StreamsApi`, `Watching`; 14 pruebas; 25 ejercicios + ⚡ tail -f y grep; guía).
 - **2026-12-23** · Ruta 2: lección `serialization` (`Streams` con flujos forjados, `Order`, `Ranges`, `Singletons`, `DangerousReadObject`; 13 pruebas; 25 ejercicios + ⚡ explotar y blindar; guía). `02-language` completa: B3 cerrada, tag `phase-b3`.
+- **2026-12-23** · Ruta 2: lección `language25` (`Unnamed`, `FlexibleConstructors`, `PrimitivePatterns`, `ModuleImports` y tres ejemplos de línea de comandos; 14 pruebas con JDK 25; 25 ejercicios + ⚡ parte 1; guía).

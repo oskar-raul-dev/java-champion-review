@@ -70,7 +70,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
 Estado actual: 595 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 520 de las lecciones); con JDK 25
-se suman las 14 de `26-java25` (5 de humo y 9 de `concurrency25`). Verificado con las dos JDKs el 23 de diciembre de 2026.
+se suman las 28 de `26-java25` (5 de humo, 9 de `concurrency25` y 14 de `language25`). Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
 
@@ -107,7 +107,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`23-legacy-jdks/`](23-legacy-jdks/) | [Versiones y migraciones](docs/Temario.md#23-legacy-jdks) | 5 · CLI | `versions` | ⬜️ fase B11 |
 | [`24-ci/`](24-ci/) | [Integración continua](docs/Temario.md#24-ci) | 5 · Docker | `jenkins` | ⬜️ fase B11 |
 | [`25-interview/`](25-interview/) | [Remate de entrevista](docs/Temario.md#25-interview) | 1 · Maven simple | `livecoding` | ✅ 1 de 1 (fase B11) |
-| [`26-java25/`](26-java25/) | [Radar de Java 22 a 25](docs/Temario.md#26-java25) | Radar 25 · multi-módulo | `language25`, `apis25`, `concurrency25`, `jvm25`, `ffm` | 🟡 1 de 5 (fase B12) |
+| [`26-java25/`](26-java25/) | [Radar de Java 22 a 25](docs/Temario.md#26-java25) | Radar 25 · multi-módulo | `language25`, `apis25`, `concurrency25`, `jvm25`, `ffm` | 🟡 2 de 5 (fase B12) |
 
 ## Versiones
 
@@ -159,6 +159,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 56 | [`solid`](docs/lessons/15-design/01-solid.md) | Los cinco principios sobre la revisión de un `OrderService` legado: caracterización con seams, refactor, LSP en el JDK, Demeter | 25 | 02, 06, 09, 12, 16, 20 |
 | 57 | [`gof`](docs/lessons/15-design/02-gof.md) | Los nueve patrones más preguntados en Java 21, Composite, Command, State, Chain, Visitor frente a sealed, los 23 en el JDK, antipatrones | 25 | 01, 05, 08, 12, 16, 20 |
 | 74 | [`livecoding`](docs/lessons/25-interview/01-livecoding.md) | Protocolo de 35 minutos, pruebas sin JUnit, kit de plataforma, top-k, ventanas, streaming y map-reduce, revisión de PRs | 25 | — |
+| 75 | [`language25`](docs/lessons/26-java25/01-language25.md) | `_`, flexible constructors, archivos compactos, varios archivos, `import module`, patrones primitivos, Javadoc en Markdown (JDK 25) | 25 | — |
 | 77 | [`concurrency25`](docs/lessons/26-java25/03-concurrency25.md) | Scoped values, structured concurrency con joiners y cancelación, sin pinning en `synchronized` (JDK 25) | 25 | — |
 
 Lo que cubre cada una de las 79 entradas ya está en el [temario](docs/Temario.md#mapa-general), y su fase en
