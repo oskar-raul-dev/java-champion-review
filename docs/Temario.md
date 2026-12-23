@@ -1883,7 +1883,7 @@ Fuera del agregador de Maven: `mirror/` (DSL de Kotlin, recibe código del curso
 ### 19 · `gradle` — Gradle con DSL de Groovy y de Kotlin
 
 **Pregunta:** ¿Cómo funciona Gradle y en qué se diferencia de Maven?
-**Lección:** 68 de 79 · **Sección:** `19-gradle` · **Fase:** B10 · **Estado:** pendiente
+**Lección:** 68 de 79 · **Sección:** `19-gradle` · **Fase:** B10 · **Estado:** listo · **Guía:** [`01-gradle.md`](lessons/19-gradle/01-gradle.md)
 **⚡:** Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable
 
 Versión de referencia al 2026-11-10: **Gradle 9.9.0**. Vive en `19-gradle/mirror/` (DSL de Kotlin) y
@@ -2443,7 +2443,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 68 | `gradle` | Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable | — | B10 | pendiente |
+| 68 | `gradle` | Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable | 25 | B10 | listo |
 | 69 | `gradleadvanced` | Portar el `champion-maven-plugin` a un plugin binario de Gradle (Java y Kotlin), con TestKit y tarea cacheable | — | B10 | pendiente |
 
 **`20-ant`**

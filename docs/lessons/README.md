@@ -190,3 +190,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 |---|---|---|---|
 | 01 | [`maven` — Maven a fondo](18-maven/01-maven.md) | 11 | 25 |
 | 02 | [`mavenadvanced` — Plugins, extensiones y el núcleo de Maven](18-maven/02-mavenadvanced.md) | 5 | 25 |
+
+### `19-gradle`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`gradle` — Gradle con DSL de Groovy y de Kotlin](19-gradle/01-gradle.md) | `check.sh` (20) | 25 |

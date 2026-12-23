@@ -1,6 +1,7 @@
-// 19-gradle/groovy: proyecto Gradle con DSL de Groovy. Se agregan plugins a medida que avance la sección.
+// 19-gradle/groovy: el build básico de la lección gradle con DSL de Groovy, para compararlo con el de Kotlin (mirror).
+// Groovy es dinámico: comillas simples, paréntesis opcionales y propiedades resueltas en runtime.
 plugins {
-    id 'java'
+    id 'application'
 }
 
 group = 'dev.raul.oskar.learning.java'
@@ -12,9 +13,16 @@ java {
     }
 }
 
+application {
+    mainClass = 'dev.raul.oskar.learning.java.gradle.Main'
+}
+
 repositories {
     mavenCentral()
 }
+
+// una propiedad "extra" a la Groovy: en Kotlin sería val o extra["iva"]
+ext.iva = 16
 
 dependencies {
     testImplementation platform('org.junit:junit-bom:6.1.3')
@@ -25,4 +33,19 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    systemProperty 'tienda.iva', iva // la propiedad llega a las pruebas
+}
+
+tasks.named('run') {
+    args = ['32500']
+}
+
+// Una tarea propia: el trabajo va en doLast, no en el cuerpo del bloque
+tasks.register('receipt') {
+    group = 'tienda'
+    description = 'Imprime un recibo de prueba'
+    def total = 32500 + (32500 * iva).intdiv(100)
+    doLast {
+        println "Recibo: ${total} centavos (IVA ${iva} %)"
+    }
 }

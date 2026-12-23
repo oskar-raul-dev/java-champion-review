@@ -73,6 +73,12 @@
     <file url="file://$PROJECT_DIR$/16-testing/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/17-quality/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/17-quality/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/18-maven/extensions/guard-extension/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/18-maven/extensions/guard-extension/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/18-maven/extensions/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/18-maven/extensions/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/18-maven/extensions/stamp-maven-plugin/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/18-maven/extensions/stamp-maven-plugin/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/18-maven/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/18-maven/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/21-docs/src/main/java" charset="UTF-8" />

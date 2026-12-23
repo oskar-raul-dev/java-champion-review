@@ -61,6 +61,7 @@ sdk env                                                   # JDK 21
 ./mvnw -f 02-language/pom.xml exec:java -Dlesson=strings  # el Main de una lección
 JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw verify   # con JDK 25: suma 26-java25 (profile java25)
 (cd 19-gradle/mirror && ./gradlew build)                  # proyectos Gradle (fuera del agregador)
+19-gradle/check.sh                                        # las comprobaciones de la lección gradle
 ant -f 20-ant/build.xml                                   # Ant (fuera del agregador; sdk install ant)
 ```
 
@@ -100,7 +101,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`16-testing/`](16-testing/) | [Testing a fondo](docs/Temario.md#16-testing) | Multi-módulo | `junit`, `mockito`, `testingtools`, `pitest` | ✅ 4 de 4 (fase B9) |
 | [`17-quality/`](17-quality/) | [Calidad de código](docs/Temario.md#17-quality) | 4 · herramientas | `coverage`, `codequality` | ✅ 2 de 2 (fase B9) |
 | [`18-maven/`](18-maven/) | [Maven](docs/Temario.md#18-maven) | 4 · herramientas | `maven`, `mavenadvanced` | ✅ 2 de 2 (fase B10) |
-| [`19-gradle/`](19-gradle/) | [Gradle](docs/Temario.md#19-gradle) | 4 · Gradle | `gradle`, `gradleadvanced` | ⬜️ fase B10 |
+| [`19-gradle/`](19-gradle/) | [Gradle](docs/Temario.md#19-gradle) | 4 · Gradle | `gradle`, `gradleadvanced` | 🟡 1 de 2 (fase B10) |
 | [`20-ant/`](20-ant/) | [Apache Ant](docs/Temario.md#20-ant) | 4 · Ant | `ant` | ✅ 1 de 1 (fase B10) |
 | [`21-docs/`](21-docs/) | [Documentación](docs/Temario.md#21-docs) | 4 · herramientas | `javadoc` | ⬜️ fase B10 |
 | [`22-cli-labs/`](22-cli-labs/) | [Labs de CLI](docs/Temario.md#22-cli-labs) | 5 · CLI | — (apps víctima y scripts) | 🟡 apps víctima (fase B5) |
@@ -177,6 +178,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 65 | [`codequality`](docs/lessons/17-quality/02-codequality.md) | Checkstyle, PMD y CPD, SpotBugs, Error Prone y NullAway con JSpecify: qué ve cada una (texto, AST, javac, bytecode), en el build y sobre un archivo con olores | 25 | — |
 | 66 | [`maven`](docs/lessons/18-maven/01-maven.md) | Maven corrido en procesos hijos sobre proyectos de prueba: mediación, dependencyManagement, BOMs, exclusiones, scopes, enforcer, POM efectivo, ciclo de vida, reactor y perfiles | 25 | — |
 | 67 | [`mavenadvanced`](docs/lessons/18-maven/02-mavenadvanced.md) | Arquitectura de Maven, un mojo que genera código y su descriptor, una core extension que revisa el reactor, y cómo se prueban instalándolos en un repo temporal | 25 | — |
+| 68 | [`gradle`](docs/lessons/19-gradle/01-gradle.md) | Las tres fases, Kotlin frente a Groovy, catálogo de versiones, api frente a implementation, highest wins y strictly, y el espejo de una lección de Maven | 25 | — |
 | 70 | [`ant`](docs/lessons/20-ant/01-ant.md) | Targets y `depends`, propiedades inmutables, filesets, `macrodef`, Ivy y antrun, migrar a Maven y Gradle (tutorial con `build.xml`) | 25 | — |
 | 72 | [`versions`](docs/lessons/23-legacy-jdks/01-versions.md) | Qué rompe en cada salto de 8 a 25 medido en las cinco LTS, `jdeps`, `jdeprscan`, `--release`, Spring y el calendario | 25 | — |
 | 74 | [`livecoding`](docs/lessons/25-interview/01-livecoding.md) | Protocolo de 35 minutos, pruebas sin JUnit, kit de plataforma, top-k, ventanas, streaming y map-reduce, revisión de PRs | 25 | — |

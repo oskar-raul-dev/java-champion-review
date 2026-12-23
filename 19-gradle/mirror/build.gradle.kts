@@ -1,28 +1,13 @@
-// 19-gradle/mirror: proyecto Gradle con DSL de Kotlin. Se agregan plugins a medida que avance la sección.
-plugins {
-    java
-}
+// La raíz no tiene código: solo lo que comparten los proyectos, sin allprojects/subprojects (un antipatrón).
+// Cada proyecto aplica el plugin que necesita.
 
-group = "dev.raul.oskar.learning.java"
-version = "0.1.0-SNAPSHOT"
+// Fase de configuración: el cuerpo del script corre en CADA build, se pida lo que se pida
+println("[configuración] el cuerpo del script corre en cada build")
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+// tasks.register es perezoso: su bloque de configuración solo corre si alguien necesita la tarea
+tasks.register("lazyTask") {
+    println("[configuración perezosa] solo si alguien pide lazyTask")
+    doLast {
+        println("[ejecución] lazyTask") // el trabajo de verdad va en doLast (fase de ejecución)
     }
-}
-
-repositories {
-    mavenCentral()
-}
-
-dependencies {
-    testImplementation(platform("org.junit:junit-bom:6.1.3"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testImplementation("org.assertj:assertj-core:3.27.7")
-}
-
-tasks.test {
-    useJUnitPlatform()
 }
