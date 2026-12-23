@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 3 · Concurrencia: `03 · concurrentcollections`.
-El bloque común de lenguaje quedó completo. La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle))
-sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 3 · Concurrencia: `03 · resilience`.
+La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -285,7 +284,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 2/6 | 🟡 2/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B2 | `LISTO` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 9/12 | 🟡 9/12 | 🟡 9/12 | ➖ | B2, B3 | `EN CREACIÓN` |
-| [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | 🟡 5/7 | 🟡 5/7 | 🟡 5/7 | ➖ | B4 | `EN CREACIÓN` |
+| [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | 🟡 6/7 | 🟡 6/7 | 🟡 6/7 | ➖ | B4 | `EN CREACIÓN` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 2/5 | 🟡 2/5 | 🟡 2/5 | ➖ | B5 | `EN CREACIÓN` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -366,7 +365,7 @@ Concurrencia.
 |---|---|---|---|---|---|---|---|---|
 | 20 | `jmm` | ✅ | ✅ 13 | ✅ 25 | ➡️ `locks` | ✅ | B4 | `LISTO` |
 | 21 | `locks` | ✅ | ✅ 19 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
-| 22 | `concurrentcollections` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
+| 22 | `concurrentcollections` | ✅ | ✅ 13 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 23 | `executors` | ✅ | ✅ 16 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 24 | `loom` | ✅ | ✅ 7 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 25 | `concurrencyproblems` | ✅ | ✅ 11 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
@@ -732,3 +731,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 3: lección `immutability` (`FakeImmutable`, `Order`, `Views`, `ThisEscape`, `ValueBased`; 11 pruebas; 25 ejercicios + ⚡; guía).
 - **2026-12-23** · Ruta 3: lección `patterns` (`Switches`, `Payments`, `Orders`, `Expr`; 19 pruebas, con javac en memoria para lo que no compila; 25 ejercicios + ⚡ parte 2 del evaluador; guía).
 - **2026-12-23** · Ruta 3: lección `generics` (`Erasure`, `Variance`, `HeapPollution`, `TypeTokens`, `Bounds`; 17 pruebas; 25 ejercicios + ⚡ contenedor tipado; guía). El bloque común de lenguaje queda completo.
+- **2026-12-23** · Ruta 3: lección `concurrentcollections` (`WordCounts`, `ComputeTraps`, `Iteration`, `Queues`; 13 pruebas, estables en tres corridas; 25 ejercicios + ⚡ inventario concurrente; guía).
