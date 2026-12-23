@@ -62,7 +62,7 @@ se fijan aquí **al empezar su fase**, no antes; la columna dice qué hay que fi
 | `18-maven` | Base; `18-maven/extensions` con **maven-plugin-api** y **maven-core 3.10.0** (provided, la versión del wrapper), **maven-plugin-annotations** y **maven-plugin-plugin 3.16.0** y **javax.inject 1** (fijados para `mavenadvanced`) | Invoker, plugin-testing-harness, Build Cache, CycloneDX: al resolver sus ejercicios |
 | `19-gradle`, `20-ant`, `21-docs` | Base, Gradle 9.9.0 (`mirror` con catálogo `gradle/libs.versions.toml`: JUnit 6.1.3, AssertJ 3.27.7, SLF4J 1.7.36 y 2.0.20; `extensions` con `java-gradle-plugin` y TestKit de Gradle) | Ivy, Kotlin para plugins: al resolver sus ejercicios |
 | `22-cli-labs`, `23-legacy-jdks` | Base | Ninguna: usan las JDK de la tabla de arriba (B5, B11) |
-| `24-ci` | — | Imágenes de Jenkins (controller y agente) por digest (B11) |
+| `24-ci` | **jenkins/jenkins:2.580.3-lts-jdk21** y los plugins fijados en `24-ci/jenkins/plugins.txt` (configuration-as-code, job-dsl, workflow-aggregator, git, junit, timestamper, pipeline-stage-view; fijados para `jenkins`) | Agentes por JDK, Warnings NG, JaCoCo, PIT: al resolver sus ejercicios |
 | `26-java25` | Base con `release 25` | Ninguna por ahora (B12) |
 
 Bases de datos en Docker para `12-data`: PostgreSQL y MySQL, versiones a fijar en B8 ⚠️.

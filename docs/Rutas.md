@@ -46,7 +46,7 @@ La fase en que se completa cada ruta está en [`CHECKLIST.md`](../CHECKLIST.md#r
 | [3 · Concurrencia a fondo](#3--concurrencia-a-fondo) | Quien escribe código concurrente | `02`, `03`, `09`, `26` | ✅ |
 | [4 · JVM y diagnóstico](#4--jvm-y-diagnóstico) | Rendimiento, memoria, GC e incidentes en producción | `tutorials`, `04`, `05`, `22`, `26` | ⬜️ (B1–B12) |
 | [5 · Backend sin framework](#5--backend-sin-framework) | Entender lo que Spring hace por debajo | `03`, `05`, `11`, `12`, `13`, `15` | ✅ |
-| [6 · Build, empaquetado y herramientas](#6--build-empaquetado-y-herramientas) | Quien mantiene builds y pipelines | `tutorials`, `06`, `07`, `17`–`21`, `24` | ⬜️ (B1–B11) |
+| [6 · Build, empaquetado y herramientas](#6--build-empaquetado-y-herramientas) | Quien mantiene builds y pipelines | `tutorials`, `06`, `07`, `17`–`21`, `24` | ✅ |
 | [7 · Diseño, pruebas y calidad](#7--diseño-pruebas-y-calidad) | Revisiones de código y diseño | `15`, `16`, `17`, Effective Java | ✅ |
 | [8 · Legacy y migraciones](#8--legacy-y-migraciones) | Proyectos en 8 u 11, `javax`, JUnit 4, Ant | `07`, `11`, `16`, `20`, `23` | ✅ |
 | [9 · Entrevista](#9--entrevista) | Preparar una entrevista senior completa | Las 🎤 de todo el curso, `25` | ✅ (sus 🎤 crecen con cada lección nueva) |
@@ -152,7 +152,7 @@ Del `javac` a pelo a un pipeline de CI, pasando por JAR, módulos, Maven, Gradle
 | 3 | `18 · maven`, `mavenadvanced` | Núcleo + ⚡ |
 | 4 | `19 · gradle`, `gradleadvanced`, `20 · ant` | Núcleo |
 | 5 | `17 · coverage`, `codequality` y `21 · javadoc` | Núcleo |
-| 6 | `24 · jenkins` **(B11)** | Núcleo + ⚡ |
+| 6 | `24 · jenkins` | Núcleo + ⚡ |
 
 **Al terminar:** el pipeline del repo en Jenkins, con matriz de JDK y quality gate.
 

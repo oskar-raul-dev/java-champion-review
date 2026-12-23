@@ -203,3 +203,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`javadoc` — Documentación del código y su HTML](21-docs/01-javadoc.md) | 8 | 25 |
+
+### `24-ci`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`jenkins` — Integración continua con Jenkins en un contenedor](24-ci/01-jenkins.md) | `check.sh` (13) | 25 |

@@ -2078,7 +2078,7 @@ Integración continua. **Build:** nivel 5 · **Fase:** B11 · 1 lección.
 ### 24 · `jenkins` — Integración continua con Jenkins en un contenedor
 
 **Pregunta:** ¿Cómo armo un pipeline de CI reproducible para un repo Java?
-**Lección:** 73 de 79 · **Sección:** `24-ci` · **Fase:** B11 · **Estado:** pendiente
+**Lección:** 73 de 79 · **Sección:** `24-ci` · **Fase:** B11 · **Estado:** listo · **Guía:** [`01-jenkins.md`](lessons/24-ci/01-jenkins.md)
 **⚡:** Pipeline completo del repo en Jenkins dockerizado: matriz de JDK 8–25, espejo Gradle verificado, quality gate y labs de CLI
 
 Vive en `24-ci/`: un Jenkins en Docker que construye este mismo repo.
@@ -2468,7 +2468,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 73 | `jenkins` | Pipeline completo del repo en Jenkins dockerizado: matriz de JDK 8–25, espejo Gradle verificado, quality gate y labs de CLI | — | B11 | pendiente |
+| 73 | `jenkins` | Pipeline completo del repo en Jenkins dockerizado: matriz de JDK 8–25, espejo Gradle verificado, quality gate y labs de CLI | 25 | B11 | listo |
 
 **`25-interview`**
 

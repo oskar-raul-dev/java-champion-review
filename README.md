@@ -106,7 +106,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`21-docs/`](21-docs/) | [Documentación](docs/Temario.md#21-docs) | 4 · herramientas | `javadoc` | ✅ 1 de 1 (fase B10) |
 | [`22-cli-labs/`](22-cli-labs/) | [Labs de CLI](docs/Temario.md#22-cli-labs) | 5 · CLI | — (apps víctima y scripts) | 🟡 apps víctima (fase B5) |
 | [`23-legacy-jdks/`](23-legacy-jdks/) | [Versiones y migraciones](docs/Temario.md#23-legacy-jdks) | 5 · CLI | `versions` | ✅ 1 de 1 (fase B11) |
-| [`24-ci/`](24-ci/) | [Integración continua](docs/Temario.md#24-ci) | 5 · Docker | `jenkins` | ⬜️ fase B11 |
+| [`24-ci/`](24-ci/) | [Integración continua](docs/Temario.md#24-ci) | 5 · Docker | `jenkins` | ✅ 1 de 1 (fase B11) |
 | [`25-interview/`](25-interview/) | [Remate de entrevista](docs/Temario.md#25-interview) | 1 · Maven simple | `livecoding` | ✅ 1 de 1 (fase B11) |
 | [`26-java25/`](26-java25/) | [Radar de Java 22 a 25](docs/Temario.md#26-java25) | Radar 25 · multi-módulo | `language25`, `apis25`, `concurrency25`, `jvm25`, `ffm` | 🟡 3 de 5 (fase B12) |
 
@@ -183,6 +183,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 70 | [`ant`](docs/lessons/20-ant/01-ant.md) | Targets y `depends`, propiedades inmutables, filesets, `macrodef`, Ivy y antrun, migrar a Maven y Gradle (tutorial con `build.xml`) | 25 | — |
 | 71 | [`javadoc`](docs/lessons/21-docs/01-javadoc.md) | Etiquetas (y las del JDK que no son estándar), {@snippet} validado, -Xdoclint, enlaces al JDK, hoja de estilos, un taglet y un doclet propios | 25 | — |
 | 72 | [`versions`](docs/lessons/23-legacy-jdks/01-versions.md) | Qué rompe en cada salto de 8 a 25 medido en las cinco LTS, `jdeps`, `jdeprscan`, `--release`, Spring y el calendario | 25 | — |
+| 73 | [`jenkins`](docs/lessons/24-ci/01-jenkins.md) | Jenkins en Docker reproducible: plugins fijados, JCasC y Job DSL, un Jenkinsfile declarativo con parámetros, junit y matrix, validado y corrido por la API | 25 | — |
 | 74 | [`livecoding`](docs/lessons/25-interview/01-livecoding.md) | Protocolo de 35 minutos, pruebas sin JUnit, kit de plataforma, top-k, ventanas, streaming y map-reduce, revisión de PRs | 25 | — |
 | 75 | [`language25`](docs/lessons/26-java25/01-language25.md) | `_`, flexible constructors, archivos compactos, varios archivos, `import module`, patrones primitivos, Javadoc en Markdown (JDK 25) | 25 | — |
 | 76 | [`apis25`](docs/lessons/26-java25/02-apis25.md) | Gatherers, ClassFile API, Stable Values, KDF, ML-KEM, ML-DSA y PEM (JDK 25) | 25 | — |

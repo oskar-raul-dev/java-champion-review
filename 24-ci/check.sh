@@ -61,8 +61,8 @@ log="$(api "$url/job/champion/1/consoleText")"
 [[ "$result" == "SUCCESS" ]] && ok "el build #1 termina en SUCCESS" || { echo "$log" | tail -40; fail "build" "SUCCESS" "$result"; }
 has "corrió con la JDK 21 del contenedor" 'version "21.' "$log"
 has "el matrix corrió sus dos celdas" "Matrix - CHECK = 'ejercicios'" "$log"
-tests="$(api "$url/job/champion/1/testReport/api/json?tree=totalCount,failCount")"
+tests="$(api "$url/job/champion/1/testReport/api/json?tree=passCount,failCount")"
 has "Jenkins publicó los resultados de JUnit" '"failCount":0' "$tests"
-has "con todas las pruebas de la sección" '"totalCount":27' "$tests"
+has "con todas las pruebas de la sección" '"passCount":27' "$tests"
 
 echo "Listo: $pass comprobaciones."

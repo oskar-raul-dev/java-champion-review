@@ -52,9 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 6 · Build: `24 · jenkins`, la última de la ruta.
-La fase B10 quedó completa (tag `phase-b10`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle))
-sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 4 · JVM: `04 · classloading`.
+La ruta 6 y la fase B11 quedaron completas (tags `ruta-6` y `phase-b11`). La revisión del piloto con el usuario
+([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -69,7 +69,7 @@ sigue abierta y no bloquea.
 | B8 · Web, datos, logging y librerías | `11-web`, `12-data`, `13-logging`, `14-libraries` | 6 | B6 | Servlet API, Tomcat, Jetty, drivers JDBC, Hibernate, JDBI, MyBatis, jOOQ, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika; PostgreSQL y MySQL en Docker | ⬜️ |
 | B9 · Diseño, testing y calidad | `15-design`, `16-testing`, `17-quality` | 10 | B3 | JUnit 4, Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless | ✅ 2026-12-23 (tag `phase-b9`) |
 | B10 · Build y documentación | `18-maven`, `19-gradle`, `20-ant`, `21-docs` | 6 | B9 | Maven Plugin API, Ant, Ivy | ✅ 2026-12-23 (tag `phase-b10`) |
-| B11 · Legacy, CI y entrevista | `23-legacy-jdks`, `24-ci`, `25-interview` | 3 | B10 | Toolchains de Maven, imágenes de Jenkins | ⬜️ |
+| B11 · Legacy, CI y entrevista | `23-legacy-jdks`, `24-ci`, `25-interview` | 3 | B10 | Toolchains de Maven, imágenes de Jenkins | ✅ 2026-12-23 (tag `phase-b11`) |
 | B12 · Radar y cierre | `26-java25` y el 🐉 (intérprete de bytecode) | 5 + 🐉 | B5, B11 | — | ⬜️ |
 
 **Total:** 79 entradas (6 tutoriales y 73 lecciones) y el 🐉. Las versiones se fijan en
@@ -239,8 +239,8 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 | 4 | [8 · Legacy](docs/Rutas.md#8--legacy-y-migraciones) | 5 | `modules`, `servlets`, `junit`, `ant`, `versions` | — | ✅ |
 | 5 | [7 · Diseño](docs/Rutas.md#7--diseño-pruebas-y-calidad) | 7 | `peaa`, `architecture`, `mockito`, `testingtools`, `pitest`, `coverage`, `codequality` | B9 | ✅ |
 | 6 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework) | 6 | `reflection`, `annotations`, `mapping`, `httpraw`, `dataaccess`, `logging` | — | ✅ |
-| 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | 🟡 |
-| 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | ⬜️ |
+| 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | ✅ |
+| 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | 🟡 |
 | 9 | [10 · Completa](docs/Rutas.md#10--completa) | 12 + 🐉 | Las 12 de la decisión 21 (`08-jdk-apis`, `10-gui`, `apache`, `annotationprocessing`, `codegen`) y el jefe final | B6, B7, B8, B12 | ⬜️ |
 
 Notas:
@@ -306,7 +306,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`21-docs`](#21-docs) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B10 | `LISTO` |
 | [`22-cli-labs`](#22-cli-labs) | ✅ | ✅ Maven | 🟡 víctimas | ✅ 9 | ➖ | ➖ | B5 | `EN CREACIÓN` |
 | [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
-| [`24-ci`](#24-ci) | ✅ | ⬜️ Docker | ➖ | ➖ | ⬜️ | ➖ | B11 | `PENDIENTE` |
+| [`24-ci`](#24-ci) | ✅ | ⬜️ Docker | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
 | [`25-interview`](#25-interview) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
 | [`26-java25`](#26-java25) | ✅ | ✅ Maven 25 | 🟡 3/5 | 🟡 3/5 | 🟡 3/5 | ➖ | B12 | `EN CREACIÓN` |
 
@@ -568,7 +568,7 @@ Integración continua.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 73 | `jenkins` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B11 | `PENDIENTE` |
+| 73 | `jenkins` | ✅ | ✅ `check.sh` (13) | ✅ 25 | ✅ enunciado | ✅ | B11 | `LISTO` |
 
 ### 25-interview
 
@@ -767,3 +767,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 6: lección `gradle` (`mirror` multiproyecto en DSL de Kotlin con catálogo, `api`/`implementation`, conflicto de SLF4J y `strictly`, y el espejo de `unittesting` que compara pruebas con Maven; `groovy` en DSL de Groovy; `check.sh` con 20 comprobaciones; 25 ejercicios + ⚡; guía).
 - **2026-12-23** · Ruta 6: lección `gradleadvanced` (`19-gradle/extensions` con un plugin binario en Java: `ChecksumExtension`, `ChecksumTask` incremental y cacheable, `ChecksumPlugin`; 8 pruebas con TestKit; 25 ejercicios + ⚡; guía). `19-gradle` completa.
 - **2026-12-23** · Ruta 6: lección `javadoc` (`Catalog` y `Price` documentados con todas las etiquetas y dos `{@snippet}`, `JavaVersionTaglet`, `CoverageDoclet`; 8 pruebas con javadoc en el mismo proceso; 25 ejercicios + ⚡; guía). Fase B10 completa (`18-maven`, `19-gradle`, `20-ant`, `21-docs`). Tag `phase-b10`.
+- **2026-12-23** · Ruta 6 · Build completa: lección `jenkins` (`24-ci/jenkins` con imagen fija, plugins fijados, JCasC y Job DSL; `24-ci/Jenkinsfile` declarativo; `check.sh` con 13 comprobaciones que levantan el Jenkins, validan el Jenkinsfile y corren el pipeline sobre este repo; 25 ejercicios + ⚡; guía). Fase B11 completa. Tags `ruta-6` y `phase-b11`.
