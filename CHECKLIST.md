@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 6 · Build: `06 · jar`.
-La ruta 5 quedó completa (tag `ruta-5`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
-abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 6 · Build: `18 · maven`.
+La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -288,7 +287,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ✅ 7/7 | ✅ 7/7 | ✅ 7/7 | ➖ | B4 | `LISTO` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 2/5 | 🟡 2/5 | 🟡 2/5 | ➖ | B5 | `EN CREACIÓN` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | 🟡 3/6 | 🟡 3/6 | 🟡 3/6 | ➖ | B6 | `EN CREACIÓN` |
-| [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
+| [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
 | [`07-modules`](#07-modules) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
 | [`08-jdk-apis`](#08-jdk-apis) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
 | [`09-sockets`](#09-sockets) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B7 | `LISTO` |
@@ -403,7 +402,7 @@ Empaquetado: el JAR por dentro.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 38 | `jar` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
+| 38 | `jar` | ✅ | ✅ 14 | ✅ 25 | ✅ enunciado | ✅ | B6 | `LISTO` |
 
 ### 07-modules
 
@@ -761,3 +760,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 5: lección `httpraw` (`HttpParser` y `HttpResponse` a mano, `RawServer` sobre `ServerSocket` con keep-alive y executor intercambiable, `JdkServers` con `HttpServer` y `SimpleFileServer`; 9 pruebas, con 100 peticiones lentas en pool frente a hilos virtuales; 25 ejercicios + ⚡ mini servlet container; guía). `11-web` completa.
 - **2026-12-23** · Ruta 5: lección `dataaccess` (`Catalog` con JDBC, JDBI, MyBatis y jOOQ, el SQL de cada uno anotado por un `DataSource` proxy; HikariCP y Flyway con dos migraciones; 18 pruebas; 25 ejercicios + ⚡; guía). `12-data` completa. Al revisar sin `-q` aparecieron avisos de compilación que `-q` escondía: arreglados en `generics` (`HeapPollution`), `victims` (`VictimsTest`), `persistence` (`SqlCounter`) y `mapping`; la regla quedó en `CLAUDE.md`.
 - **2026-12-23** · Ruta 5 · Backend completa: lección `logging` (cuatro módulos: `jul`, `logback`, `log4j2` y `conflicts` con classpaths rotos en JVMs hijas; 22 pruebas; 25 ejercicios + ⚡ fachada propia; guía). SLF4J, Logback, Log4j 2 y Commons Logging fijados. Con JDK 25 y sin `-q` aparecieron los avisos de preview de `26-java25` (ahora `-Xlint:-preview`) y un `this-escape` intencional en `language25`. Tag `ruta-5`.
+- **2026-12-23** · Ruta 6: lección `jar` (`ZipReader` lee el central directory sin `java.util.zip`, `Jars` escribe JARs reproducibles, `SafeUnzip`; 14 pruebas con JVMs hijas para `-jar` frente a `-cp`, duplicados y el shebang; 25 ejercicios + ⚡ inspector de JARs; guía). `06-packaging` completa.

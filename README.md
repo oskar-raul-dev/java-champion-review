@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 860 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 785 de las lecciones); con JDK 25
+Estado actual: 874 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 799 de las lecciones); con JDK 25
 se suman las 39 de `26-java25` (5 de humo, 14 de `language25`, 11 de `apis25` y 9 de `concurrency25`). Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
@@ -87,7 +87,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | ✅ 7 de 7 (fase B4) |
 | [`04-jvm-internals/`](04-jvm-internals/) | [La JVM por dentro](docs/Temario.md#04-jvm-internals) | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | 🟡 2 de 5 (fase B5) |
 | [`05-metaprogramming/`](05-metaprogramming/) | [Metaprogramación](docs/Temario.md#05-metaprogramming) | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | 🟡 3 de 6 (fase B6) |
-| [`06-packaging/`](06-packaging/) | [Empaquetado: el JAR por dentro](docs/Temario.md#06-packaging) | 3 · empaquetado | `jar` | ⬜️ fase B6 |
+| [`06-packaging/`](06-packaging/) | [Empaquetado: el JAR por dentro](docs/Temario.md#06-packaging) | 3 · empaquetado | `jar` | ✅ 1 de 1 (fase B6) |
 | [`07-modules/`](07-modules/) | [Módulos (JPMS)](docs/Temario.md#07-modules) | 3 · multi-módulo | `modules` | ✅ 1 de 1 (fase B6) |
 | [`08-jdk-apis/`](08-jdk-apis/) | [Paqueterías especiales del JDK](docs/Temario.md#08-jdk-apis) | 2 · Maven + deps | `imaging`, `sound`, `networking`, `security`, `xmltext`, `platform` | ⬜️ fase B7 |
 | [`09-sockets/`](09-sockets/) | [Sockets: cliente-servidor frente a I/O asíncrono](docs/Temario.md#09-sockets) | 3 · multi-módulo | `sockets` | ✅ 1 de 1 (fase B7) |
@@ -157,6 +157,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 32 | [`reflection`](docs/lessons/05-metaprogramming/01-reflection.md) | Class y miembros, setAccessible frente al encapsulamiento fuerte, genéricos en runtime, records y sellados, MethodHandles y un @Transactional casero con Proxy | 25 | — |
 | 33 | [`annotations`](docs/lessons/05-metaprogramming/02-annotations.md) | Elementos y defaults, retención SOURCE/CLASS/RUNTIME vista en el bytecode, @Inherited, @Repeatable, anotaciones de tipo, records, validador y meta-anotaciones | 25 | — |
 | 35 | [`mapping`](docs/lessons/05-metaprogramming/03-mapping.md) | Lombok por dentro y sus trampas, @Value frente a record, MapStruct generado al compilar, ModelMapper que adivina en runtime, Jackson y el mapeo a mano | 25 | — |
+| 38 | [`jar`](docs/lessons/06-packaging/01-jar.md) | El ZIP leído a mano, el manifiesto y sus trampas, -jar frente a -cp, clases duplicadas, multi-release, reproducibles, shebang, zip slip | 25 | — |
 | 39 | [`modules`](docs/lessons/07-modules/01-modules.md) | Directivas de `module-info`, servicios con `ServiceLoader`, encapsulamiento fuerte, classpath frente a module path, migrar de 8 a 17 | 25 | — |
 | 46 | [`sockets`](docs/lessons/09-sockets/01-sockets.md) | TCP desde Java, framing, los seis modelos de servidor (iterativo a hilos virtuales), reactor y proactor, generador de carga | 25 | — |
 | 50 | [`httpraw`](docs/lessons/11-web/01-httpraw.md) | HTTP/1.1 a mano sobre ServerSocket: cabeceras, Content-Length y chunked, keep-alive, pool frente a hilos virtuales, HttpServer y jwebserver | 25 | — |

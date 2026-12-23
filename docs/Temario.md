@@ -970,7 +970,7 @@ Proyecto con todos los plugins de empaquetado y su propio `mvnw`, porque produce
 ### 06 · `jar` — Anatomía de un JAR
 
 **Pregunta:** ¿Qué hay dentro de un JAR y cómo lo lee la JVM?
-**Lección:** 38 de 79 · **Sección:** `06-packaging` · **Fase:** B6 · **Estado:** pendiente
+**Lección:** 38 de 79 · **Sección:** `06-packaging` · **Fase:** B6 · **Estado:** listo · **Guía:** [`01-jar.md`](lessons/06-packaging/01-jar.md)
 **⚡:** Inspector de JARs: parser del ZIP y del manifiesto, detector de clases duplicadas en el classpath y verificador de reproducibilidad
 
 - Un JAR es un ZIP: local file headers, data descriptors y **central directory**; leerlo con `unzip -lv`,
@@ -2348,7 +2348,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 38 | `jar` | Inspector de JARs: parser del ZIP y del manifiesto, detector de clases duplicadas en el classpath y verificador de reproducibilidad | — | B6 | pendiente |
+| 38 | `jar` | Inspector de JARs: parser del ZIP y del manifiesto, detector de clases duplicadas en el classpath y verificador de reproducibilidad | 25 | B6 | listo |
 
 **`07-modules`**
 

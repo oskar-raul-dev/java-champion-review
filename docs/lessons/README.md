@@ -177,3 +177,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`logging` — Logging desde el principio y por dentro](13-logging/01-logging.md) | 22 | 25 |
+
+### `06-packaging`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`jar` — Anatomía de un JAR](06-packaging/01-jar.md) | 14 | 25 |
