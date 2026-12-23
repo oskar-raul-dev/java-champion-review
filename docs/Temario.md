@@ -10,12 +10,13 @@ demos que corren, pruebas, de 25 a 40 ejercicios graduados **sin soluciones** y 
 tutoriales numerados en `tutorials/`; las guías de estudio en `docs/lessons/`; el avance y el plan por fases en
 `CHECKLIST.md`; y las decisiones, versiones y rutas en `docs/`.
 
-> **Estado:** temario casi cerrado (12 de diciembre de 2026). La estructura del repo y los builds existen (fase A
-> cerrada); ninguna lección tiene contenido todavía. Lo que falta decidir antes de cerrar B0 está en
-> [`Decisions.md`](Decisions.md#pendientes).
+> **Estado:** temario cerrado (B0, 22 de diciembre de 2026): las 79 entradas tienen su ⚡ y las 17 lecciones 🎯 están
+> marcadas; la producción empieza por ellas ([`CHECKLIST.md`](../CHECKLIST.md#rc-en-detalle)).
+> La estructura del repo y los builds existen (fase A cerrada); ninguna lección tiene contenido todavía. El caso de
+> estudio común está en [`Casos.md`](Casos.md).
 
 - Avance y orden de las fases: [`CHECKLIST.md`](../CHECKLIST.md#fase-b). Decisiones: [`Decisions.md`](Decisions.md).
-  Versiones fijadas: [`Versions.md`](Versions.md). Rutas de estudio: [`Rutas.md`](Rutas.md). JDK viejas y
+  Versiones fijadas: [`Versions.md`](Versions.md). Rutas de estudio: [`Rutas.md`](Rutas.md). Caso común: [`Casos.md`](Casos.md). JDK viejas y
   migraciones: [`LegacyJdks.md`](LegacyJdks.md). Guías de estudio: [`lessons/`](lessons/README.md).
 - Este documento describe **qué** se enseña; el código, las pruebas, los ejercicios y las guías se escriben de B1 en
   adelante, fase por fase.
@@ -224,7 +225,7 @@ Se lee al empezar: da un REPL gratis sobre todo el curso.
 
 **Pregunta:** ¿Cómo compilo, empaqueto y distribuyo sin IDE?
 **Lección:** 2 de 79 · **Sección:** `tutorials` · **Fase:** B1 · **Estado:** pendiente · **Tutorial:** `tutorials/02-clibuild/`
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Construir y distribuir la tienda sin Maven: script que compila con `javac` y `@argfiles`, empaqueta un JAR ejecutable, arma un runtime con `jlink` y un instalador con `jpackage`; `check.sh` verifica que el runtime pesa menos de 60 MB y arranca
 
 | Herramienta | Qué se practica |
 |---|---|
@@ -267,7 +268,7 @@ Se usa desde `02-language` (boxing, concatenación, lambdas) y es la base de
 
 **Pregunta:** ¿Cómo miro una JVM viva?
 **Lección:** 4 de 79 · **Sección:** `tutorials` · **Fase:** B5 · **Estado:** pendiente · **Tutorial:** `tutorials/04-clidiagnostics/`
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** **Tablero de una JVM en la terminal**: script que, con solo `jcmd` y `jstat`, muestra cada pocos segundos heap, GC, hilos, clases cargadas y la grabación JFR de una app víctima, y avisa cuando el old gen crece entre ciclos
 
 | Herramienta | Qué se practica |
 |---|---|
@@ -290,6 +291,7 @@ Se usa desde `02-language` (boxing, concatenación, lambdas) y es la base de
 **Pregunta:** ¿Cómo depuro a pelo y respondo a un incidente?
 **Lección:** 5 de 79 · **Sección:** `tutorials` · **Fase:** B5 · **Estado:** pendiente · **Tutorial:** `tutorials/05-clidebug/`
 **⚡:** **Forense JVM**: una víctima en "producción" y solo puedes usar la CLI del JDK
+**🎯 Prioritaria** (ruta corta): el incidente en cinco partes, thread dump frente a heap dump, CPU al 100 % y fuga de descriptores
 
 - **`jdb`**: breakpoints, `step`, `locals`, `watch`, `catch`, hilos; sin IDE.
 - JDWP (`-agentlib:jdwp`, `address=*:5005` desde 9), debug remoto, adjuntarse a un contenedor.
@@ -320,7 +322,7 @@ contención, inanición y memoria?" Repregunta: "¿Thread dump en un contenedor 
 
 **Pregunta:** ¿Qué más trae el `bin/` del JDK?
 **Lección:** 6 de 79 · **Sección:** `tutorials` · **Fase:** B5 · **Estado:** pendiente · **Tutorial:** `tutorials/06-climisc/`
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Tienda servida en HTTPS de punta a punta con la CLI: almacén y certificado con `keytool`, JAR firmado y verificado con `jarsigner`, sitio estático con `jwebserver`; `check.sh` falla si la firma o el certificado no validan
 
 - `keytool` y `jarsigner`, `jwebserver` [18], `serialver`, `rmiregistry`.
 - Cementerio: `jjs` (Nashorn) [rm 15], `javah` [rm 10], `native2ascii` [rm 9], `jaotc` [rm 17], `appletviewer` [rm 11].
@@ -368,6 +370,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 **Pregunta:** ¿Qué pasa de verdad con primitivos, boxing y números?
 **Lección:** 8 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
 **⚡:** Calculadora de precisión arbitraria con parser de expresiones y `BigDecimal`
+**🎯 Prioritaria** (ruta corta): dinero con `BigDecimal`, caché de `Integer` y `==`, overflow y numérico extremo
 
 - Primitivos, rangos, literales (`1_000`, `0b`, `0x`), widening y narrowing, promoción numérica en expresiones.
 - Overflow silencioso y `Math.addExact`/`multiplyExact` [8]; `Math.abs(Integer.MIN_VALUE)`; `(long) x * y`
@@ -394,6 +397,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 **Pregunta:** ¿Por qué `String` es como es, dónde vive y cómo uso regex?
 **Lección:** 9 de 79 · **Sección:** `02-language` · **Fase:** B2 · **Estado:** pendiente
 **⚡:** Pool de interning propio con `WeakReference`, comparado contra `String.intern` con JMH
+**🎯 Prioritaria** (ruta corta): pool e `intern`, concatenación, regex compilada y Unicode (la palabra con mayor puntaje)
 
 - Por qué `String` es inmutable: seguridad, hash cacheado, uso como llave.
 - **String pool**: literales, `intern()`, su paso de PermGen al heap [7], `-XX:StringTableSize`, `jcmd VM.stringtable`.
@@ -416,6 +420,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 **Pregunta:** ¿En qué orden se inicializa todo y cómo se modela bien?
 **Lección:** 10 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
 **⚡:** Evaluador de expresiones con records + sealed + switch, sin Visitor
+**🎯 Prioritaria** (ruta corta): contrato `equals`/`hashCode`, orden de inicialización, records y sealed
 
 - **Orden de inicialización**: bloques `static`, campos, bloques de instancia, constructores, y llamar un método
   sobrescrito desde el constructor (el campo todavía vale `null`).
@@ -438,7 +443,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 
 **Pregunta:** ¿Qué es inmutable de verdad?
 **Lección:** 11 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** `Money` y `Order` inmutables a prueba de todo: copias defensivas, colecciones no modificables y builders que validan, con una batería de pruebas que intenta romperlos (reflexión excluida) y una prueba de publicación segura entre hilos
 
 - `final` no es inmutable: referencias mutables, copias defensivas, fuga de `this` en el constructor.
 - `Collections.unmodifiableList` (vista) frente a `List.of` [9] y `List.copyOf` [10] (copia, sin `null`).
@@ -464,7 +469,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 
 **Pregunta:** ¿Qué borra el erasure y qué sobrevive?
 **Lección:** 13 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Contenedor de dependencias tipado con type tokens y super type tokens (`TypeRef<List<Order>>`), cotas recursivas y PECS en su API, sin un solo cast sin comprobar ni `@SuppressWarnings` en el código de usuario
 
 - Erasure: qué se borra, qué queda en la firma (`Signature` en el `.class`), bridge methods con `javap`.
 - Invarianza, comodines, PECS, captura de comodines.
@@ -477,7 +482,8 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 
 **Pregunta:** ¿Cómo se manejan los errores sin perder información?
 **Lección:** 14 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Jerarquía de errores de la tienda con traducción entre capas y un `Result<T, E>` sellado; un registro de fallos que conserva `cause` y `suppressed`, comparado con JMH contra excepciones sin stack trace
+**🎯 Prioritaria** (ruta corta): try-with-resources y `suppressed`, `finally` que se traga excepciones, traducción entre capas
 
 - Checked frente a unchecked, y el debate.
 - Try-with-resources [7], con variables efectivamente finales [9], `suppressed`, orden de cierre.
@@ -492,6 +498,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 **Pregunta:** ¿Cómo está hecho `HashMap` por dentro?
 **Lección:** 15 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
 **⚡:** `HashMap` propio con treeify, comparado con el del JDK
+**🎯 Prioritaria** (ruta corta): `HashMap` por dentro, treeify, iteradores fail-fast y LRU con `LinkedHashMap`
 
 - `HashMap` por dentro: tabla, hash perturbado, resize, **treeify** a partir de 8 elementos [8], ataques de colisión;
   `HashMap` compartido entre hilos se corrompe (y en 7 podía entrar en un ciclo infinito al hacer resize).
@@ -514,6 +521,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 **Pregunta:** ¿Qué es una lambda en bytecode y cómo fluye un Stream?
 **Lección:** 16 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
 **⚡:** Librería de Gatherers propios (ventanas, dedupe, rate limit)
+**🎯 Prioritaria** (ruta corta): lambdas en bytecode, pereza de los streams y parallel streams frente al common pool
 
 - Interfaces funcionales del JDK, `@FunctionalInterface`, method references (las cuatro formas).
 - **Lambdas por dentro**: `invokedynamic`, `LambdaMetafactory`, clases ocultas [15], captura y "efectivamente final".
@@ -527,7 +535,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 
 **Pregunta:** ¿`java.time` bien usado y por qué `Date` no?
 **Lección:** 17 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Calendario de entregas de la tienda: días hábiles por país con festivos, horario de verano, corte a las 14:00 en la zona del almacén y promesas de entrega calculadas con un `Clock` inyectado, probado en las transiciones de DST
 
 - `java.time` [8]: `Instant`, `LocalDate`, `ZonedDateTime`, `OffsetDateTime`, `Duration` frente a `Period`.
 - `Clock` inyectado para pruebas, zonas y horario de verano, `uuuu` frente a `yyyy` con `ResolverStyle.STRICT`.
@@ -537,7 +545,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 
 **Pregunta:** ¿`java.io`, NIO y NIO.2: cuál, cuándo y por qué?
 **Lección:** 18 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** `tail -f` y `grep` de los logs de la tienda en Java puro: `WatchService`, `FileChannel` y `MappedByteBuffer` sobre un archivo de 1 GB, con lectura por líneas en UTF-8 sin cargarlo entero y una medición frente a `BufferedReader`
 
 - Streams de bytes y de caracteres, decoradores, `BufferedReader`, codificaciones.
 - NIO: `ByteBuffer` (posición, límite, `flip`), heap frente a directo, `FileChannel`, `transferTo` (zero-copy).
@@ -551,7 +559,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 
 **Pregunta:** ¿Por qué la serialización nativa es peligrosa?
 **Lección:** 19 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Explotar y blindar: una gadget chain de juguete que ejecuta código al deserializar, el filtro (JEP 290 / 415) que la bloquea y la migración del mismo `Order` a JSON con versionado de esquema
 
 - `Serializable`, `serialVersionUID` (y `serialver`), `transient`, `writeObject`/`readObject`.
 - `readResolve` para singletons, `Externalizable`, serialización de records [16].
@@ -569,6 +577,7 @@ Concurrencia. **Build:** nivel 1 · **Fase:** B4 · 7 lecciones.
 **Pregunta:** ¿Qué garantiza el Java Memory Model?
 **Lección:** 20 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
 **⚡:** Pruebas jcstress que demuestran reordenamientos reales
+**🎯 Prioritaria** (ruta corta): happens-before, `volatile` que no basta para un contador, publicación segura
 
 - Los tres problemas: **atomicidad, visibilidad y ordenación**, y qué resuelve cada uno.
 - Reordenamiento por compilador y CPU, demostrado; reglas de **happens-before**: orden del programa, monitor,
@@ -591,6 +600,7 @@ Concurrencia. **Build:** nivel 1 · **Fase:** B4 · 7 lecciones.
 **Pregunta:** ¿Qué primitiva de sincronización uso?
 **Lección:** 21 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
 **⚡:** Pruebas jcstress que demuestran reordenamientos reales
+**🎯 Prioritaria** (ruta corta): `synchronized` frente a `ReentrantLock`, deadlock y cómo verlo en un thread dump
 
 - `synchronized`, monitores, reentrancia; el mark word y los estados del lock; biased locking [dep 15, rm 18].
 - `wait`/`notify` siempre en `while`: despertares espurios y el hilo que se adelanta entre el `notify` y la
@@ -617,7 +627,7 @@ Concurrencia. **Build:** nivel 1 · **Fase:** B4 · 7 lecciones.
 
 **Pregunta:** ¿Qué colecciones son seguras entre hilos y qué sigue sin ser atómico?
 **Lección:** 22 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Inventario concurrente de la tienda: reservas y liberaciones de stock con `ConcurrentHashMap.compute`, sin sobreventa bajo 64 hilos, comparado con `synchronizedMap` y con una versión rota de check-then-act que la prueba atrapa
 
 - `Collections.synchronizedMap`: iterar exige sincronizar a mano; atomicidad de cada operación, no de la
   secuencia.
@@ -639,6 +649,7 @@ Concurrencia. **Build:** nivel 1 · **Fase:** B4 · 7 lecciones.
 **Pregunta:** ¿Cómo funcionan los pools y `CompletableFuture`?
 **Lección:** 23 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
 **⚡:** Thread pool propio con work stealing
+**🎯 Prioritaria** (ruta corta): `ThreadPoolExecutor` core/max/cola paso a paso, tamaño de pools y `CompletableFuture`
 
 - `ThreadPoolExecutor` por dentro, **orden real de crecimiento**: hilos hasta core → cola → hilos hasta max →
   rechazo. Con cola sin límite nunca pasa de core (`newFixedThreadPool` y su `LinkedBlockingQueue` infinita).
@@ -675,6 +686,7 @@ pools?"
 **Pregunta:** ¿Qué cambian los hilos virtuales?
 **Lección:** 24 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
 **⚡:** Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga
+**🎯 Prioritaria** (ruta corta): hilos virtuales, pinning y límite de concurrencia con semáforos
 
 - Hilos virtuales [21]: carriers (un `ForkJoinPool` propio), montaje y desmontaje, continuations; las pilas
   viven en el heap como `StackChunk`.
@@ -696,6 +708,7 @@ pools?"
 **Pregunta:** ¿Cómo resuelvo los problemas clásicos y cómo pruebo una carrera?
 **Lección:** 25 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
 **⚡:** **Ascensores**: 10 pisos, N cabinas, despachador single-writer, fallas de cabina y prueba de carga que demuestre que ninguna petición se atiende dos veces
+**🎯 Prioritaria** (ruta corta): ascensores, outbox tras publicar el evento, duplicados en un worker con réplicas
 
 Cada problema se resuelve de varias maneras y se mide; todos llevan una prueba que fuerza la carrera.
 
@@ -780,6 +793,7 @@ El lab de GC y las apps víctima viven en `22-cli-labs/`.
 **Pregunta:** ¿Dónde vive cada cosa y cuánto pesa un objeto?
 **Lección:** 29 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** pendiente
 **⚡:** Detector de fugas: analizar un heap dump con la API de `jhsdb` o un parser HPROF propio
+**🎯 Prioritaria** (ruta corta): qué cambió de 8 a 21 en memoria, tamaño de objetos y fugas lentas
 
 - Áreas: heap (jóvenes y viejas), stacks, metaspace (PermGen removido en [8]), code cache (segmentado [9],
   JEP 197), memoria directa y nativa; el flag y el `OutOfMemoryError` de cada una (los siete OOM).
@@ -809,6 +823,7 @@ El lab de GC y las apps víctima viven en `22-cli-labs/`.
 **Pregunta:** ¿Qué GC elijo, en qué versión y cómo lo leo?
 **Lección:** 30 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** pendiente
 **⚡:** **Olimpiadas GC**: misma carga × cada GC × cinco JDKs, parseo de logs y reporte
+**🎯 Prioritaria** (ruta corta): qué recolector elegir, flags que rompen el arranque en 17 y leer un log de GC
 
 - Teoría: generaciones, marcado, barreras, remembered sets, pausas frente a throughput frente a footprint.
 - Serial, Parallel, **CMS** [dep 9, rm 14] (fragmentación, *concurrent mode failure*), **G1** (por defecto desde
@@ -830,7 +845,7 @@ El lab de GC y las apps víctima viven en `22-cli-labs/`.
 
 **Pregunta:** ¿Qué optimiza la JVM mientras corre?
 **Lección:** 31 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Laboratorio JMH de la JIT: inlining, megamorfismo, escape analysis y eliminación de bounds checks, cada uno con un benchmark, el log de `PrintCompilation`/`PrintInlining` que lo explica y la flag que lo desactiva
 
 - Intérprete, C1, C2, compilación escalonada (tiered) y sus niveles.
 - `-XX:+PrintCompilation`, `-XX:+PrintInlining`, desoptimización, OSR.
@@ -924,7 +939,7 @@ funcionan.
 
 **Pregunta:** ¿Qué otras formas hay de generar código?
 **Lección:** 36 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Generador de DTOs y mappers para la tienda a partir de un esquema JSON propio, en dos versiones (JavaPoet emitiendo fuentes y ClassFile API emitiendo bytecode), con pruebas que compilan en memoria lo generado
 
 - JavaPoet (Palantir) para emitir Java legible.
 - ClassFile API y ByteBuddy para emitir bytecode.
@@ -1000,7 +1015,7 @@ Módulos (JPMS). **Build:** nivel 3 + multi-módulo · **Fase:** B6 · 1 lecció
 
 **Pregunta:** ¿Qué resolvió JPMS y qué rompió?
 **Lección:** 39 de 79 · **Sección:** `07-modules` · **Fase:** B6 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** La tienda modularizada: `domain`, `persistence` y `app` con `module-info`, un `ServiceLoader` para los medios de pago, un JAR multi-release y un runtime con `jlink`; prueba de que `app` no puede tocar internos de `domain`
 
 - `module-info.java`: `requires`, `requires transitive`, `requires static`, `exports`, `opens`, `uses`, `provides`.
 - Módulos con nombre, automáticos y el módulo sin nombre; classpath frente a module path.
@@ -1066,7 +1081,7 @@ Arranca con `java --list-modules` y no deja módulo sin visitar.
 
 **Pregunta:** ¿XML seguro e internacionalización correcta?
 **Lección:** 44 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Importador de catálogo XML de 500 MB con StAX validado contra XSD y blindado contra XXE, más facturas en tres idiomas con `MessageFormat`, `NumberFormat` y orden con `Collator`
 
 - DOM, SAX, StAX: memoria y velocidad comparadas con un archivo grande.
 - XPath, XSLT (`javax.xml.transform`), validación con XSD.
@@ -1079,7 +1094,7 @@ Arranca con `java --list-modules` y no deja módulo sin visitar.
 
 **Pregunta:** ¿Qué otros módulos del JDK existen y sirven?
 **Lección:** 45 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Consola de operación de la tienda por JMX: MBeans propios con métricas y operaciones (vaciar caché, cambiar nivel de log), notificaciones y un cliente JMX remoto que los consulta
 
 - JMX: MBeans propios, `ManagementFactory`, JMX remoto.
 - `ProcessBuilder`, `ProcessHandle` [9]; trampas de `Runtime.exec`.
@@ -1277,6 +1292,7 @@ SQLite y H2 en memoria para correr sin nada instalado; PostgreSQL y MySQL con Do
 **Pregunta:** ¿Qué hacen JDBC, JPA y `@Transactional` por debajo?
 **Lección:** 52 de 79 · **Sección:** `12-data` · **Fase:** B8 · **Estado:** pendiente
 **⚡:** Reproducir y arreglar los bugs del `OrderService`: duplicados por check-then-act, publicar antes del commit, `@Data` en entidades, N+1
+**🎯 Prioritaria** (ruta corta): `@Transactional` por dentro, N+1, aislamiento y locking optimista
 
 Las entrevistas preguntan por transacciones y JPA aunque el puesto sea "Java"; aquí se ven sin Spring y luego se
 explica lo que Spring agrega.
@@ -1506,6 +1522,7 @@ clásica, la versión con Java moderno (lambdas, records, sealed, enums) y **dó
 **Pregunta:** ¿Cómo aplico SOLID y detecto cuándo se viola?
 **Lección:** 56 de 79 · **Sección:** `15-design` · **Fase:** B9 · **Estado:** pendiente
 **⚡:** Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones
+**🎯 Prioritaria** (ruta corta): los cinco principios aplicados a la revisión de un `OrderService`
 
 - **SRP, OCP, LSP, ISP, DIP**, cada uno con un ejemplo que lo viola, el refactor y la prueba que lo protege.
 - LSP en el propio JDK: `List.of(...).add(...)` lanza `UnsupportedOperationException`; `Stack extends Vector`;
@@ -1524,6 +1541,7 @@ clásica, la versión con Java moderno (lambdas, records, sealed, enums) y **dó
 **Pregunta:** ¿Qué patrón uso, cómo se ve en Java moderno y dónde está en el JDK?
 **Lección:** 57 de 79 · **Sección:** `15-design` · **Fase:** B9 · **Estado:** pendiente
 **⚡:** Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones
+**🎯 Prioritaria** (ruta corta): los nueve patrones más preguntados y cuándo no usarlos
 
 | Grupo | Patrón → dónde vive en el JDK |
 |---|---|
@@ -1660,7 +1678,7 @@ Multi-módulo: `junit-legacy` (JUnit 3 y 4 + Vintage), `junit-modern` (JUnit 6, 
 
 **Pregunta:** ¿Qué más necesito para probar de verdad?
 **Lección:** 62 de 79 · **Sección:** `16-testing` · **Fase:** B9 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Suite de pruebas completa del `OrderService`: propiedades con jqwik, integración con Testcontainers (PostgreSQL), HTTP simulado con WireMock, asincronía con Awaitility y reglas de capas con ArchUnit
 
 - Aserciones: **AssertJ** (fluent, soft assertions, aserciones propias generadas), Hamcrest, Truth.
 - Cobertura y análisis estático tienen lecciones propias: `coverage` y `codequality`.
@@ -2032,7 +2050,7 @@ Versiones y migraciones. **Build:** nivel 5 · **Fase:** B11 · 1 lección.
 
 **Pregunta:** ¿Qué cambió de 6 a 25 y cómo se migra?
 **Lección:** 72 de 79 · **Sección:** `23-legacy-jdks` · **Fase:** B11 · **Estado:** pendiente
-**⚡:** ⚠️ por definir (ver [Decisions.md](Decisions.md#pendientes))
+**⚡:** Migrar de punta a punta una app de pedidos escrita en Java 8 (JAXB, `javax`, Nashorn, flags de CMS) a 21: inventario con `jdeps` y `jdeprscan`, una prueba de humo en cada LTS y un informe de rupturas
 
 - Matriz de **6 a 25**: qué se agregó, qué se deprecó y qué se removió en cada versión. Ver
   [matriz de LTS](LegacyJdks.md#qué-trajo-cada-lts). Java 6 y 7 entran porque todavía hay sistemas legados que migrar desde ahí.
@@ -2226,8 +2244,10 @@ recorrido para leer. Los ejercicios siguen el ciclo stub → rojo → verde.
 
 ## Preguntas tipo entrevista
 
-Ideas de preguntas y retos típicos de una entrevista senior de Java y la lección que los cubre. Sirven para
-marcar 🎯.
+Ideas de preguntas y retos típicos de una entrevista senior de Java y la lección que los cubre. De aquí salen las
+17 lecciones 🎯 (decisión 10 de [`Decisions.md`](Decisions.md)): `basics`, `strings`, `oop`, `collections`,
+`exceptions`, `functional`, `jmm`, `locks`, `executors`, `loom`, `concurrencyproblems`, `memory`, `gc`, `clidebug`,
+`persistence`, `solid` y `gof`. Cada una marca de 0 a 6 ejercicios 🎯 en su `Exercises.md`.
 
 | Pregunta o reto | Lección |
 |---|---|
@@ -2255,18 +2275,18 @@ marcar 🎯.
 
 Una fila por entrada del temario, agrupada por sección: su número global, su ⚡ (el miniproyecto que la cierra), cuántos ejercicios tiene su `Exercises.md` (— mientras no existe), la fase en que se escribe y su estado. Las ⚡ compartidas (`oop` / `patterns`, `jmm` / `locks`…) son un solo miniproyecto que cierra las dos lecciones. Cuando una lección cambia de estado se actualizan esta tabla, su entrada y [`CHECKLIST.md`](../CHECKLIST.md) en el mismo cambio.
 
-**Revisión de consistencia (2026-12-12):** las 79 entradas tienen pregunta, sección, fase y estado; 62 tienen ⚡ y 17 quedan ⚠️ por definir (decisión 13 de [`Decisions.md`](Decisions.md#pendientes)). Comprobado con un script, no a ojo.
+**Revisión de consistencia (2026-12-12):** las 79 entradas tienen pregunta, sección, fase y estado; las 79 tienen ⚡ (las 17 que faltaban se definieron al cerrar B0, decisión 13 de [`Decisions.md`](Decisions.md)). Comprobado con un script, no a ojo.
 
 **`tutorials`**
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
 | 1 | `jshell` | REPL propio con la API de JShell que carga las clases de una sección y trae comandos del curso (`/lesson strings`) | — | B1 | pendiente |
-| 2 | `clibuild` | ⚠️ por definir | — | B1 | pendiente |
+| 2 | `clibuild` | Construir y distribuir la tienda sin Maven: script que compila con `javac` y `@argfiles`, empaqueta un JAR ejecutable, arma un runtime con `jlink` y un instalador con `jpackage`; `check.sh` verifica que el runtime pesa menos de 60 MB y arranca | — | B1 | pendiente |
 | 3 | `decompile` | Catálogo "qué genera javac": 20 construcciones con su bytecode y su decompilación en tres decompiladores, verificado con pruebas | — | B1 | pendiente |
-| 4 | `clidiagnostics` | ⚠️ por definir | — | B5 | pendiente |
-| 5 | `clidebug` | **Forense JVM**: una víctima en "producción" y solo puedes usar la CLI del JDK | — | B5 | pendiente |
-| 6 | `climisc` | ⚠️ por definir | — | B5 | pendiente |
+| 4 | `clidiagnostics` | **Tablero de una JVM en la terminal**: script que, con solo `jcmd` y `jstat`, muestra cada pocos segundos heap, GC, hilos, clases cargadas y la grabación JFR de una app víctima, y avisa cuando el old gen crece entre ciclos | — | B5 | pendiente |
+| 5 | `clidebug` 🎯 | **Forense JVM**: una víctima en "producción" y solo puedes usar la CLI del JDK | — | B5 | pendiente |
+| 6 | `climisc` | Tienda servida en HTTPS de punta a punta con la CLI: almacén y certificado con `keytool`, JAR firmado y verificado con `jarsigner`, sitio estático con `jwebserver`; `check.sh` falla si la firma o el certificado no validan | — | B5 | pendiente |
 
 **`01-unit-testing`**
 
@@ -2278,29 +2298,29 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 8 | `basics` | Calculadora de precisión arbitraria con parser de expresiones y `BigDecimal` | — | B3 | pendiente |
-| 9 | `strings` | Pool de interning propio con `WeakReference`, comparado contra `String.intern` con JMH | — | B2 | pendiente |
-| 10 | `oop` | Evaluador de expresiones con records + sealed + switch, sin Visitor | — | B3 | pendiente |
-| 11 | `immutability` | ⚠️ por definir | — | B3 | pendiente |
+| 8 | `basics` 🎯 | Calculadora de precisión arbitraria con parser de expresiones y `BigDecimal` | — | B3 | pendiente |
+| 9 | `strings` 🎯 | Pool de interning propio con `WeakReference`, comparado contra `String.intern` con JMH | — | B2 | pendiente |
+| 10 | `oop` 🎯 | Evaluador de expresiones con records + sealed + switch, sin Visitor | — | B3 | pendiente |
+| 11 | `immutability` | `Money` y `Order` inmutables a prueba de todo: copias defensivas, colecciones no modificables y builders que validan, con una batería de pruebas que intenta romperlos (reflexión excluida) y una prueba de publicación segura entre hilos | — | B3 | pendiente |
 | 12 | `patterns` | Evaluador de expresiones con records + sealed + switch, sin Visitor | — | B3 | pendiente |
-| 13 | `generics` | ⚠️ por definir | — | B3 | pendiente |
-| 14 | `exceptions` | ⚠️ por definir | — | B3 | pendiente |
-| 15 | `collections` | `HashMap` propio con treeify, comparado con el del JDK | — | B3 | pendiente |
-| 16 | `functional` | Librería de Gatherers propios (ventanas, dedupe, rate limit) | — | B3 | pendiente |
-| 17 | `datetime` | ⚠️ por definir | — | B3 | pendiente |
-| 18 | `io` | ⚠️ por definir | — | B3 | pendiente |
-| 19 | `serialization` | ⚠️ por definir | — | B3 | pendiente |
+| 13 | `generics` | Contenedor de dependencias tipado con type tokens y super type tokens (`TypeRef<List<Order>>`), cotas recursivas y PECS en su API, sin un solo cast sin comprobar ni `@SuppressWarnings` en el código de usuario | — | B3 | pendiente |
+| 14 | `exceptions` 🎯 | Jerarquía de errores de la tienda con traducción entre capas y un `Result<T, E>` sellado; un registro de fallos que conserva `cause` y `suppressed`, comparado con JMH contra excepciones sin stack trace | — | B3 | pendiente |
+| 15 | `collections` 🎯 | `HashMap` propio con treeify, comparado con el del JDK | — | B3 | pendiente |
+| 16 | `functional` 🎯 | Librería de Gatherers propios (ventanas, dedupe, rate limit) | — | B3 | pendiente |
+| 17 | `datetime` | Calendario de entregas de la tienda: días hábiles por país con festivos, horario de verano, corte a las 14:00 en la zona del almacén y promesas de entrega calculadas con un `Clock` inyectado, probado en las transiciones de DST | — | B3 | pendiente |
+| 18 | `io` | `tail -f` y `grep` de los logs de la tienda en Java puro: `WatchService`, `FileChannel` y `MappedByteBuffer` sobre un archivo de 1 GB, con lectura por líneas en UTF-8 sin cargarlo entero y una medición frente a `BufferedReader` | — | B3 | pendiente |
+| 19 | `serialization` | Explotar y blindar: una gadget chain de juguete que ejecuta código al deserializar, el filtro (JEP 290 / 415) que la bloquea y la migración del mismo `Order` a JSON con versionado de esquema | — | B3 | pendiente |
 
 **`03-concurrency`**
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 20 | `jmm` | Pruebas jcstress que demuestran reordenamientos reales | — | B4 | pendiente |
-| 21 | `locks` | Pruebas jcstress que demuestran reordenamientos reales | — | B4 | pendiente |
-| 22 | `concurrentcollections` | ⚠️ por definir | — | B4 | pendiente |
-| 23 | `executors` | Thread pool propio con work stealing | — | B4 | pendiente |
-| 24 | `loom` | Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga | — | B4 | pendiente |
-| 25 | `concurrencyproblems` | **Ascensores**: 10 pisos, N cabinas, despachador single-writer, fallas de cabina y prueba de carga que demuestre que ninguna petición se atiende dos veces | — | B4 | pendiente |
+| 20 | `jmm` 🎯 | Pruebas jcstress que demuestran reordenamientos reales | — | B4 | pendiente |
+| 21 | `locks` 🎯 | Pruebas jcstress que demuestran reordenamientos reales | — | B4 | pendiente |
+| 22 | `concurrentcollections` | Inventario concurrente de la tienda: reservas y liberaciones de stock con `ConcurrentHashMap.compute`, sin sobreventa bajo 64 hilos, comparado con `synchronizedMap` y con una versión rota de check-then-act que la prueba atrapa | — | B4 | pendiente |
+| 23 | `executors` 🎯 | Thread pool propio con work stealing | — | B4 | pendiente |
+| 24 | `loom` 🎯 | Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga | — | B4 | pendiente |
+| 25 | `concurrencyproblems` 🎯 | **Ascensores**: 10 pisos, N cabinas, despachador single-writer, fallas de cabina y prueba de carga que demuestre que ninguna petición se atiende dos veces | — | B4 | pendiente |
 | 26 | `resilience` | Mini Resilience4j: timeout, retry con jitter, circuit breaker y bulkhead componibles, con un proveedor lento simulado y métricas | — | B4 | pendiente |
 
 **`04-jvm-internals`**
@@ -2309,9 +2329,9 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 |---|---|---|---|---|---|
 | 27 | `classloading` | Hot reload de plugins con classloaders aislados | — | B5 | pendiente |
 | 28 | `bytecode` | Ofuscador simple con ASM (y su versión con la ClassFile API en `apis25`) | — | B5 | pendiente |
-| 29 | `memory` | Detector de fugas: analizar un heap dump con la API de `jhsdb` o un parser HPROF propio | — | B5 | pendiente |
-| 30 | `gc` | **Olimpiadas GC**: misma carga × cada GC × cinco JDKs, parseo de logs y reporte | — | B5 | pendiente |
-| 31 | `jit` | ⚠️ por definir | — | B5 | pendiente |
+| 29 | `memory` 🎯 | Detector de fugas: analizar un heap dump con la API de `jhsdb` o un parser HPROF propio | — | B5 | pendiente |
+| 30 | `gc` 🎯 | **Olimpiadas GC**: misma carga × cada GC × cinco JDKs, parseo de logs y reporte | — | B5 | pendiente |
+| 31 | `jit` | Laboratorio JMH de la JIT: inlining, megamorfismo, escape analysis y eliminación de bounds checks, cada uno con un benchmark, el log de `PrintCompilation`/`PrintInlining` que lo explica y la flag que lo desactiva | — | B5 | pendiente |
 
 **`05-metaprogramming`**
 
@@ -2321,7 +2341,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 33 | `annotations` | Mini contenedor de DI con scopes, detección de ciclos y proxies | — | B6 | pendiente |
 | 34 | `annotationprocessing` | Generador de builders y mappers con errores de compilación propios | — | B6 | pendiente |
 | 35 | `mapping` | Mapper propio en tres sabores (reflexión, `MethodHandle`, generado al compilar) medido con JMH contra MapStruct y ModelMapper | — | B6 | pendiente |
-| 36 | `codegen` | ⚠️ por definir | — | B6 | pendiente |
+| 36 | `codegen` | Generador de DTOs y mappers para la tienda a partir de un esquema JSON propio, en dos versiones (JavaPoet emitiendo fuentes y ClassFile API emitiendo bytecode), con pruebas que compilan en memoria lo generado | — | B6 | pendiente |
 | 37 | `agents` | Profiler-agente con ASM que inyecta medición de tiempos y escribe un flame graph | — | B6 | pendiente |
 
 **`06-packaging`**
@@ -2334,7 +2354,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 39 | `modules` | ⚠️ por definir | — | B6 | pendiente |
+| 39 | `modules` | La tienda modularizada: `domain`, `persistence` y `app` con `module-info`, un `ServiceLoader` para los medios de pago, un JAR multi-release y un runtime con `jlink`; prueba de que `app` no puede tocar internos de `domain` | — | B6 | pendiente |
 
 **`08-jdk-apis`**
 
@@ -2344,8 +2364,8 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 41 | `sound` | Sintetizador: notación de texto a WAV y MIDI | — | B7 | pendiente |
 | 42 | `networking` | Proxy HTTP con NIO | — | B7 | pendiente |
 | 43 | `security` | Bóveda de archivos cifrados con AES-GCM y llaves derivadas de contraseña | — | B7 | pendiente |
-| 44 | `xmltext` | ⚠️ por definir | — | B7 | pendiente |
-| 45 | `platform` | ⚠️ por definir | — | B7 | pendiente |
+| 44 | `xmltext` | Importador de catálogo XML de 500 MB con StAX validado contra XSD y blindado contra XXE, más facturas en tres idiomas con `MessageFormat`, `NumberFormat` y orden con `Collator` | — | B7 | pendiente |
+| 45 | `platform` | Consola de operación de la tienda por JMX: MBeans propios con métricas y operaciones (vaciar caché, cambiar nivel de log), notificaciones y un cliente JMX remoto que los consulta | — | B7 | pendiente |
 
 **`09-sockets`**
 
@@ -2372,7 +2392,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 52 | `persistence` | Reproducir y arreglar los bugs del `OrderService`: duplicados por check-then-act, publicar antes del commit, `@Data` en entidades, N+1 | — | B8 | pendiente |
+| 52 | `persistence` 🎯 | Reproducir y arreglar los bugs del `OrderService`: duplicados por check-then-act, publicar antes del commit, `@Data` en entidades, N+1 | — | B8 | pendiente |
 | 53 | `dataaccess` | La misma app con JDBC, JDBI, MyBatis, jOOQ, JPA y JDO: SQL generado, consultas por petición y benchmark | — | B8 | pendiente |
 
 **`13-logging`**
@@ -2391,8 +2411,8 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 56 | `solid` | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | — | B9 | pendiente |
-| 57 | `gof` | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | — | B9 | pendiente |
+| 56 | `solid` 🎯 | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | — | B9 | pendiente |
+| 57 | `gof` 🎯 | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | — | B9 | pendiente |
 | 58 | `peaa` | **Mini ORM** sobre JDBC: Data Mapper + Unit of Work + Identity Map + Lazy Load + Optimistic Lock, configurado con anotaciones | — | B9 | pendiente |
 | 59 | `architecture` | Hexagonal + DDD: el mismo dominio con adaptadores CLI, HTTP y JDBC, reglas en ArchUnit y circuit breaker propio | — | B9 | pendiente |
 
@@ -2402,7 +2422,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 |---|---|---|---|---|---|
 | 60 | `junit` | Extensión propia de JUnit que reemplaza una `@Rule` de JUnit 4, con migración de una suite legada de JUnit 3/4 a 6 | — | B9 | pendiente |
 | 61 | `mockito` | Mini Mockito: proxies con `Proxy` y ByteBuddy, `when/thenReturn`, `verify` y matchers, para entender el `ThreadLocal` y la pila de matchers | — | B9 | pendiente |
-| 62 | `testingtools` | ⚠️ por definir | — | B9 | pendiente |
+| 62 | `testingtools` | Suite de pruebas completa del `OrderService`: propiedades con jqwik, integración con Testcontainers (PostgreSQL), HTTP simulado con WireMock, asincronía con Awaitility y reglas de capas con ArchUnit | — | B9 | pendiente |
 | 63 | `pitest` | Llevar una lección del repo a 100 % de mutantes muertos (salvo equivalentes documentados) y meter PIT incremental en el build | — | B9 | pendiente |
 
 **`17-quality`**
@@ -2442,7 +2462,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 72 | `versions` | ⚠️ por definir | — | B11 | pendiente |
+| 72 | `versions` | Migrar de punta a punta una app de pedidos escrita en Java 8 (JAXB, `javax`, Nashorn, flags de CMS) a 21: inventario con `jdeps` y `jdeprscan`, una prueba de humo en cada LTS y un informe de rupturas | — | B11 | pendiente |
 
 **`24-ci`**
 

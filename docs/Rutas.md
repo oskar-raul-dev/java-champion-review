@@ -7,9 +7,9 @@ falta hacer el curso entero: elige una ruta y, cuando la termines, sigue por la 
   [`lessons/`](lessons/README.md). Qué existe hoy y en qué fase llega lo demás: [`CHECKLIST.md`](../CHECKLIST.md#fase-b).
 - Las lecciones marcadas **(Bn)** todavía no existen: llegan en esa fase. Hoy **ninguna lección tiene contenido**,
   así que todas las rutas están por empezar; el orden del plan (B1 → B12) hace que la ruta 2 sea la primera completa.
-- La **ruta corta** depende de los 🎯, que todavía no están marcados (decisión 10 de
-  [`Decisions.md`](Decisions.md#pendientes)). Por ahora usa las lecciones de las
-  [preguntas tipo entrevista](Temario.md#preguntas-tipo-entrevista).
+- La **ruta corta** son las 17 lecciones 🎯 (decisión 10 de [`Decisions.md`](Decisions.md)), sacadas de las
+  [preguntas tipo entrevista](Temario.md#preguntas-tipo-entrevista); cada una marca de 0 a 6 ejercicios 🎯 al
+  escribirse su `Exercises.md`.
 
 **Salto rápido:** [Cómo leer una ruta](#cómo-leer-una-ruta) · [Mapa](#mapa) · [1 · Corta](#1--corta) ·
 [2 · Lenguaje](#2--lenguaje-moderno) · [3 · Concurrencia](#3--concurrencia-a-fondo) ·
@@ -30,13 +30,17 @@ En cada paso se dice qué hacer en la lección con estas medidas, de menos a má
 | **Todo** | Todos los ejercicios y el ⚡ | De 26 a 41 |
 
 Las lecciones de un paso se hacen en el orden en que aparecen. En los tutoriales, "todo" son sus ejercicios y su
-`check.sh` en verde.
+`check.sh` en verde. Un paso puede acotar su medida cuando ninguna de la tabla encaja: "opcional", "solo 🎤",
+"🟠 y ⚡" o "hasta" un punto concreto del tutorial.
+
+La fase en que se completa cada ruta está en [`CHECKLIST.md`](../CHECKLIST.md#rutas-y-fases): la 2 en B3; la 1, 5 y
+7 en B9; la 6, 8 y 9 en B11; y la 3, 4 y 10 en B12.
 
 ## Mapa
 
 | Ruta | Para quién | Secciones | Hoy |
 |---|---|---|---|
-| [1 · Corta](#1--corta) | Quien tiene una entrevista senior en pocos días | `tutorials`, `02`, `03`, `04`, `12` | ⬜️ (B1–B8) |
+| [1 · Corta](#1--corta) | Quien tiene una entrevista senior en pocos días | `tutorials`, `02`, `03`, `04`, `12`, `15` | ⬜️ (B1–B9) |
 | [2 · Lenguaje moderno](#2--lenguaje-moderno) | La base de todas las demás: de Java 8 a 21 | `tutorials`, `01`, `02` | ⬜️ (B1–B3) |
 | [3 · Concurrencia a fondo](#3--concurrencia-a-fondo) | Quien escribe código concurrente | `02`, `03`, `09`, `26` | ⬜️ (B2–B12) |
 | [4 · JVM y diagnóstico](#4--jvm-y-diagnóstico) | Rendimiento, memoria, GC e incidentes en producción | `tutorials`, `04`, `05`, `22`, `26` | ⬜️ (B1–B12) |
@@ -53,17 +57,18 @@ Las rutas 3 a 8 comparten el [bloque común](#bloque-común-de-lenguaje); la 2 l
 
 ## 1 · Corta
 
-Lo que más se pregunta en una entrevista senior de Java, en el menor tiempo. Sale de las
-[preguntas tipo entrevista](Temario.md#preguntas-tipo-entrevista); cuando se marquen los 🎯 (decisión 10), la medida
-de cada paso baja a 🎯.
+Lo que más se pregunta en una entrevista senior de Java, en el menor tiempo: las 17 lecciones 🎯, sacadas de las
+[preguntas tipo entrevista](Temario.md#preguntas-tipo-entrevista). Qué cubre cada una en esta ruta está en la línea
+**🎯 Prioritaria** de su entrada del temario.
 
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | `tutorials/01-jshell` **(B1)** | Hasta abrir el curso en jshell |
-| 2 | `basics` (dinero, boxing), `strings`, `oop` (`equals`/`hashCode`), `collections` (`HashMap`), `exceptions` **(B2, B3)** | 🟢 y 🎤 |
-| 3 | `jmm`, `locks`, `executors`, `loom` **(B4)** | 🟢 y 🎤 |
-| 4 | `memory`, `gc` y `tutorials/05-clidebug` (el incidente en cinco partes) **(B5)** | 🎤 |
-| 5 | `persistence` (`@Transactional`, N+1) **(B8)** | 🎤 |
+| 2 | `strings` **(B2)**, `basics` (dinero, boxing), `oop` (`equals`/`hashCode`), `collections` (`HashMap`), `exceptions`, `functional` **(B3)** | 🎯 y 🎤 |
+| 3 | `jmm`, `locks`, `executors`, `loom`, `concurrencyproblems` **(B4)** | 🎯 y 🎤 |
+| 4 | `memory`, `gc` y `tutorials/05-clidebug` (el incidente en cinco partes) **(B5)** | 🎯 y 🎤 |
+| 5 | `persistence` (`@Transactional`, N+1) **(B8)** | 🎯 y 🎤 |
+| 6 | `solid`, `gof` (la revisión del `OrderService`) **(B9)** | 🎯 y 🎤 |
 
 **Al terminar:** respuestas con código detrás para las preguntas de lenguaje, concurrencia, memoria e incidentes que
 más salen. **Sigue con:** la [ruta 9](#9--entrevista).
@@ -110,7 +115,7 @@ La JVM por dentro y la CLI del JDK para mirar una JVM viva y responder a inciden
 
 | Paso | Qué | Medida |
 |---|---|---|
-| 1 | [Bloque común](#bloque-común-de-lenguaje) y `tutorials/03-decompile` | Núcleo |
+| 1 | [Bloque común](#bloque-común-de-lenguaje) y `tutorials/03-decompile` **(B1)** | Núcleo |
 | 2 | `classloading`, `bytecode`, `memory`, `gc`, `jit` **(B5)** | Núcleo + ⚡ |
 | 3 | `tutorials/04-clidiagnostics`, `05-clidebug`, `06-climisc` con las apps víctima de `22-cli-labs` **(B5)** | Todo |
 | 4 | `05 · agents` **(B6)** | Núcleo |

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="metaprogramming-agent" />
+        <module name="data" />
+        <module name="sockets-server" />
+        <module name="java25-jvm" />
+        <module name="logging-jul" />
+        <module name="language" />
+        <module name="testing-junit-legacy" />
+        <module name="jvm-internals" />
+        <module name="java25-language" />
+        <module name="testing-junit-modern" />
+        <module name="modules-api" />
+        <module name="web" />
+        <module name="logging-conflicts" />
+        <module name="design" />
+        <module name="legacy-jdks" />
+        <module name="metaprogramming-mapping" />
+        <module name="modules-app" />
+        <module name="sockets-protocol" />
+        <module name="cli-labs" />
+        <module name="metaprogramming-processor" />
+        <module name="jdk-apis" />
+        <module name="sockets-load-generator" />
+        <module name="unit-testing" />
+        <module name="modules-impl" />
+        <module name="maven" />
+        <module name="java25-concurrency" />
+        <module name="logging-log4j2" />
+        <module name="libraries" />
+        <module name="packaging" />
+        <module name="metaprogramming-processor-usage" />
+        <module name="concurrency" />
+        <module name="quality" />
+        <module name="sockets-client" />
+        <module name="java25-apis" />
+        <module name="java25-ffm" />
+        <module name="logging-logback" />
+        <module name="docs-tools" />
+        <module name="metaprogramming-core" />
+        <module name="gui" />
+        <module name="interview" />
+        <module name="testing-mutation" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="cli-labs" options="-Xlint:all" />
+      <module name="concurrency" options="-Xlint:all" />
+      <module name="data" options="-Xlint:all" />
+      <module name="design" options="-Xlint:all" />
+      <module name="docs-tools" options="-Xlint:all" />
+      <module name="gui" options="-Xlint:all" />
+      <module name="interview" options="-Xlint:all" />
+      <module name="java25" options="-Xlint:all --enable-preview" />
+      <module name="java25-apis" options="-Xlint:all --enable-preview" />
+      <module name="java25-concurrency" options="-Xlint:all --enable-preview" />
+      <module name="java25-ffm" options="-Xlint:all --enable-preview" />
+      <module name="java25-jvm" options="-Xlint:all --enable-preview" />
+      <module name="java25-language" options="-Xlint:all --enable-preview" />
+      <module name="jdk-apis" options="-Xlint:all" />
+      <module name="jvm-internals" options="-Xlint:all" />
+      <module name="language" options="-Xlint:all" />
+      <module name="legacy-jdks" options="-Xlint:all" />
+      <module name="libraries" options="-Xlint:all" />
+      <module name="logging" options="-Xlint:all" />
+      <module name="logging-conflicts" options="-Xlint:all" />
+      <module name="logging-jul" options="-Xlint:all" />
+      <module name="logging-log4j2" options="-Xlint:all" />
+      <module name="logging-logback" options="-Xlint:all" />
+      <module name="maven" options="-Xlint:all" />
+      <module name="metaprogramming" options="-Xlint:all" />
+      <module name="metaprogramming-agent" options="-Xlint:all" />
+      <module name="metaprogramming-core" options="-Xlint:all" />
+      <module name="metaprogramming-mapping" options="-Xlint:all" />
+      <module name="metaprogramming-processor" options="-Xlint:all" />
+      <module name="metaprogramming-processor-usage" options="-Xlint:all" />
+      <module name="modules" options="-Xlint:all" />
+      <module name="modules-api" options="-Xlint:all" />
+      <module name="modules-app" options="-Xlint:all" />
+      <module name="modules-impl" options="-Xlint:all" />
+      <module name="packaging" options="-Xlint:all" />
+      <module name="quality" options="-Xlint:all" />
+      <module name="sockets" options="-Xlint:all" />
+      <module name="sockets-client" options="-Xlint:all" />
+      <module name="sockets-load-generator" options="-Xlint:all" />
+      <module name="sockets-protocol" options="-Xlint:all" />
+      <module name="sockets-server" options="-Xlint:all" />
+      <module name="testing" options="-Xlint:all" />
+      <module name="testing-junit-legacy" options="-Xlint:all" />
+      <module name="testing-junit-modern" options="-Xlint:all" />
+      <module name="testing-mutation" options="-Xlint:all" />
+      <module name="unit-testing" options="-Xlint:all" />
+      <module name="web" options="-Xlint:all" />
+    </option>
+  </component>
+</project>

@@ -9,13 +9,13 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 **Estados:** `PENDIENTE` · `EN CREACIÓN` · `LISTO`
 
 **Salto rápido:** [Infraestructura](#infraestructura-del-repo) · [Estructura (fase A)](#estructura-fase-a) ·
-[Fase B](#fase-b) · [Secciones](#secciones) · [Lecciones](#lecciones) · [Bitácora](#bitácora)
+[Fase B](#fase-b) · [Roadmap](#roadmap-de-producción) · [Rutas y fases](#rutas-y-fases) · [Secciones](#secciones) · [Lecciones](#lecciones) · [Bitácora](#bitácora)
 
 ## Infraestructura del repo
 
 | Pieza | Listo | Estado | Notas |
 |---|---|---|---|
-| Repositorio git | ✅ | `LISTO` | Rama `main`, usuario local `Oskar Raúl Dev`; commits `5880ee9` y `d016c39`; sin remoto ni tags |
+| Repositorio git | ✅ | `LISTO` | Rama `main`, usuario local `Oskar Raúl Dev`; commits `5880ee9`, `d016c39` y `14e2da7` (cierre de la fase A); sin remoto ni tags |
 | `.gitignore` del ecosistema Java/JVM | ✅ | `LISTO` | Maven, Gradle, Ant, Kotlin, Groovy, Scala, IDEs, dumps de la JVM; `!core/` para el módulo de `05-metaprogramming` |
 | `.sdkmanrc` (JDK 21 Zulu, base del curso) | ✅ | `LISTO` | `sdk env` en la raíz; `26-java25/.sdkmanrc` con JDK 25 |
 | Maven 3.10.0 por Maven Wrapper 3.3.4 (raíz, `06-packaging`, `09-sockets`) | ✅ | `LISTO` | `./mvnw verify` en verde |
@@ -28,10 +28,11 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | `README.md` (índice general) | ✅ | `LISTO` | Documentos, requisitos, cómo se usa, índice de secciones, versiones, estructura, convenciones y cómo agregar una lección; crece con cada fase |
 | `CHECKLIST.md` | ✅ | `LISTO` | Este archivo: infraestructura, fases A y B, secciones, lecciones y bitácora |
 | `CLAUDE.md` | ✅ | `LISTO` | Guía para Claude Code con la estructura del de Kotlin: documentos y qué es dueño de qué, reglas de sincronía, idioma, versiones, comandos, arquitectura, ejercicios, agregar una lección, trampas y git |
-| `docs/Temario.md` | 🟡 | `EN CREACIÓN` | Las 79 entradas con pregunta, número, fase, estado y ⚡; mapa por sección y trazabilidad. Falta cerrar B0 ([detalle](#b0-en-detalle)) |
-| `docs/Decisions.md` | ✅ | `LISTO` | Decisiones del curso con su fecha; las pendientes, con su propuesta |
+| `docs/Temario.md` | ✅ | `LISTO` | Las 79 entradas con pregunta, número, fase, estado y ⚡ (las 79 definidas), las 17 lecciones 🎯; mapa por sección y trazabilidad. Cerrado con B0 (tag `phase-b0`); crece con el estado de cada lección |
+| `docs/Decisions.md` | ✅ | `LISTO` | Decisiones del curso con su fecha (1 a 20 y 22 resueltas); pendiente la 21 (lecciones fuera de las rutas), con su propuesta |
+| `docs/Casos.md` | ✅ | `LISTO` | El caso común, la Tienda (decisión 14): convenciones (`Money`, tiempo, ids), entidades, flujo, invariantes, datos y qué usa cada lección |
 | `docs/Versions.md` | ✅ | `LISTO` | Versiones de la base y de las JDK; qué se fija en cada fase y cómo actualizar |
-| `docs/Rutas.md` | ✅ | `LISTO` | 10 rutas de estudio por objetivo; se actualiza al nacer cada lección (sus marcas **(Bn)**) |
+| `docs/Rutas.md` | ✅ | `LISTO` | 10 rutas de estudio por objetivo; se actualiza al nacer cada lección (sus marcas **(Bn)**). Revisada el 2026-12-22 ([rutas y fases](#rutas-y-fases)) |
 | `docs/LegacyJdks.md` | ✅ | `LISTO` | Qué trajo cada LTS de 6 a 25, las JDK instaladas y cómo correrlas |
 | `docs/EffectiveJava.md` | ✅ | `LISTO` | Los 90 ítems mapeados a lecciones |
 | `docs/lessons/` (guías de estudio) | 🟡 | `EN CREACIÓN` | Índice, reglas y plantilla; las guías nacen con cada lección (la primera, `strings` en B2); `scripts/check-guide-links.sh` |
@@ -51,17 +52,19 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: B0** (cerrar el temario: decisiones 9 a 14 de [`docs/Decisions.md`](docs/Decisions.md#pendientes),
-[detalle](#b0-en-detalle)) y después **B1**. El orden es la propuesta de la decisión 9 (pendiente de confirmar): primero lo que hace falta para
-todo lo demás (jshell, pruebas y una lección piloto que valide el formato) y luego las secciones en bloques que
-respetan sus dependencias. El contenido de cada lección está en [`docs/Temario.md`](docs/Temario.md) (su
-trazabilidad dice ⚡ y fase de cada una) y las rutas que se abren con cada fase, en [`docs/Rutas.md`](docs/Rutas.md).
+👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22): las 18 entradas de la ruta corta, con
+`strings` como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
+`phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
+cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
+El contenido de cada lección está en [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice ⚡ y fase de cada
+una) y las rutas que se abren con cada fase, en [`docs/Rutas.md`](docs/Rutas.md) y en
+[Rutas y fases](#rutas-y-fases).
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
-| **B0 · Temario cerrado** | Decisiones 9 a 14 resueltas, 🎯 marcados, las 17 ⚡ que faltan, revisión con el usuario | — | A | — | 🟡 |
+| **B0 · Temario cerrado** | Decisiones 9 a 14 resueltas, 🎯 marcados, las 17 ⚡ que faltan, `docs/Casos.md`, revisión con el usuario | — | A | — | ✅ |
 | B1 · Tutoriales de inicio | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` con README, ejercicios y `check.sh` | 3 | B0 | Decompiladores (Vineflower o CFR) | ⬜️ |
-| B2 · Pruebas y lección piloto | `01-unit-testing` y `02 · strings` (con el autoboxing de `basics`): código, pruebas, ejercicios, ⚡ y la primera guía; valida el formato | 2 | B0 | JMH ⚠️ | ⬜️ |
+| B2 · Pruebas y lección piloto | `01-unit-testing` y `02 · strings`: código, pruebas, ejercicios, ⚡ y la primera guía; valida el formato | 2 | B0 | JMH (el ⚡ de `strings`) | ⬜️ |
 | B3 · Lenguaje | El resto de `02-language` | 11 | B2 | — | ⬜️ |
 | B4 · Concurrencia | `03-concurrency` | 7 | B3 | jcstress | ⬜️ |
 | B5 · JVM y diagnóstico | `04-jvm-internals`, tutoriales `04-clidiagnostics`, `05-clidebug`, `06-climisc` y las apps víctima de `22-cli-labs` | 8 | B3 | JOL, ASM; herramientas externas (decisión 12) | ⬜️ |
@@ -77,6 +80,78 @@ trazabilidad dice ⚡ y fase de cada una) y las rutas que se abren con cada fase
 [`docs/Versions.md`](docs/Versions.md) al empezar cada fase, sin subir nada que ya esté fijado. Son del orden de
 2,000 a 3,000 ejercicios a 25–40 por lección: por eso va por fases.
 
+### Roadmap de producción
+
+Propuesta del 22 de diciembre de 2026 para pasar del temario al contenido, a confirmar en el paso 7 de B0. No cambia
+el orden de la decisión 9: lo parte en **hitos con compuerta** (no se pasa al siguiente sin cumplir el anterior) y
+fija una **cadencia por tanda**, para que cada commit deje el curso usable y los documentos al día.
+
+| Hito | Al cerrar | Qué queda usable | Compuerta (criterio para seguir) | Tag |
+|---|---|---|---|---|
+| **H0 · Temario cerrado** | B0 | El plan completo | Revisión del temario y de este roadmap con el usuario; decisión 21 resuelta; cambios de B0 en un commit | `phase-b0` |
+| **H1 · Arranque** | B1 | Rutas 1, 2 y 6: su primer paso (los tres tutoriales de inicio) | Los tres `check.sh` en verde con JDK 21; decompiladores fijados en `docs/Versions.md` | `phase-b1` |
+| **H2 · Formato validado** | B2 | `unittesting` y `strings` completas, la primera guía | **Revisión del piloto con el usuario** ([B2, paso 5](#b2-en-detalle)): lo que cambie se aplica a la plantilla, a `CLAUDE.md` y a la definición de "lista" antes de escribir otra lección | `phase-b2` |
+| **H3 · Primera ruta completa** | B3 | **Ruta 2** de punta a punta y el bloque común de las rutas 3 a 8 | Las 12 lecciones de `02-language` cumplen la definición de "lista"; `./mvnw verify` en verde | `phase-b3` |
+| **H4 · Concurrencia y JVM** | B4, B5 | Ruta 4 hasta el paso 3; ruta 3 hasta el paso 2; los tutoriales de diagnóstico | jcstress, JOL, ASM y las herramientas externas fijadas; labs probados con las JDK 8, 11, 17 y 21 | `phase-b4`, `phase-b5` |
+| **H5 · Ruta corta completa** | B6 a B9 | **Rutas 1, 5 y 7** | Las 17 lecciones 🎯 listas, con sus ejercicios 🎯 marcados | `phase-b6` … `phase-b9` |
+| **H6 · Herramientas y entrevista** | B10, B11 | **Rutas 6, 8 y 9** | `19-gradle` y `20-ant` construyen fuera del agregador; Jenkins corre el pipeline del repo | `phase-b10`, `phase-b11` |
+| **H7 · Curso completo** | B12 | **Rutas 3, 4 y 10** y el 🐉 | `26-java25` revisado contra la JDK 25 vigente; `./mvnw verify` con JDK 21 y 25 en verde | `phase-b12` |
+
+**Cadencia.** Una **tanda** es una lección (o un tutorial) que cumple la [definición de "lista"](#cuándo-una-lección-está-lista-b1-en-adelante)
+y se cierra con un commit; una fase termina con su tag. Dentro de cada lección, el orden de trabajo es:
+
+1. Leer su entrada del temario, su fila de la trazabilidad y lo que le toca de [`docs/Casos.md`](docs/Casos.md).
+2. Fijar en [`docs/Versions.md`](docs/Versions.md) y en el `pom.xml` de la sección lo que la lección necesite, si
+   es la primera de su fase que lo usa.
+3. Código y `<Lección>Test` en verde, sin warnings de `-Xlint:all`; `Main` como recorrido corto.
+4. `Exercises.md` (25 a 40, graduados, con 🎤, `EJ-NN`, 🎯 si es prioritaria, y su ⚡).
+5. Guía en `docs/lessons/` y `scripts/check-guide-links.sh`.
+6. Sincronía en el mismo cambio: temario (entrada y trazabilidad), README, este checklist (celdas con conteo y
+   bitácora), las marcas **(Bn)** y la columna "Hoy" de [`docs/Rutas.md`](docs/Rutas.md).
+7. Commit de la tanda.
+
+Las ⚡ compartidas (`oop` / `patterns`, `jmm` / `locks`, `reflection` / `annotations`) se escriben con la segunda
+lección del par; la primera deja su celda ⚡ en `➡️ <otra>`.
+
+**Tandas de B3**, en el orden de la ruta 2 (pasos 3 a 6), para que la ruta avance con cada una: `basics`, `oop`,
+`immutability` → `patterns` (cierra el ⚡ de `oop`), `generics`, `exceptions` → `collections`, `functional` →
+`datetime`, `io`, `serialization`.
+
+### Rutas y fases
+
+Revisión de [`docs/Rutas.md`](docs/Rutas.md) del 22 de diciembre de 2026: hay **10 rutas** (corta, lenguaje,
+concurrencia, JVM, backend, build, diseño, legacy, entrevista y completa) y todas siguen en ⬜️ porque ninguna lección
+tiene contenido. Con el orden B1–B12, cada ruta queda completa al cerrar esta fase:
+
+| Fase | Rutas completas | Rutas que avanzan |
+|---|---|---|
+| B1 | — | 1, 2, 6 (paso 1) |
+| B2 | — | 2 (paso 2), bloque común (`unittesting`, `strings`) |
+| B3 | **2** (salvo su paso 7, opcional, en B12) | 1 (paso 2), bloque común completo |
+| B4 | — | 1 (paso 3), 3 (paso 2), 5 (`resilience`), 9 (paso 4) |
+| B5 | — | 1 (paso 4), 4 (pasos 1 a 3) |
+| B6 | — | 4 (paso 4), 5 (paso 2), 6 (paso 2), 8 (paso 2) |
+| B7 | — | 3 (paso 3) |
+| B8 | — | 1 (paso 5), 5 (pasos 3 a 5), 8 (paso 3) |
+| B9 | **1, 5, 7** | 6 (paso 5), 8 (paso 4) |
+| B10 | — | 6 (pasos 3 a 5), 8 (paso 5) |
+| B11 | **6, 8, 9** | — |
+| B12 | **3, 4, 10** | 2 (paso 7) |
+
+Hallazgos de la revisión:
+
+- **Lecciones fuera de toda ruta salvo la completa:** las seis de `08-jdk-apis` (`imaging`, `sound`, `networking`,
+  `security`, `xmltext`, `platform`), las tres de `10-gui`, `14 · apache`, `annotationprocessing` y `codegen` (12
+  lecciones; B6 a B8). Queda como **decisión 21** en [`docs/Decisions.md`](docs/Decisions.md#pendientes).
+- **La ruta corta (la prioritaria para entrevistas) se completa hasta B9**, porque `persistence` (B8) y `solid` /
+  `gof` (B9) dependen de metaprogramación y diseño. Es consecuencia de la decisión 9, no un error; sus pasos 1 a 4 ya
+  sirven al cerrar B5.
+- Corregido en `docs/Rutas.md`: a la ruta 4 le faltaba la marca **(B1)** de `tutorials/03-decompile`, y algunos
+  pasos usaban medidas que no estaban en la tabla ("Opcional", "🟠 y ⚡", "hasta abrir el curso en jshell"); ahora
+  la tabla dice que un paso puede acotar su medida.
+- Corregido aquí y en `docs/Versions.md`: JMH se fija en **B2** (lo pide el ⚡ de `strings`), no en B3; y la fila
+  de B2 ya no dice que `strings` lleva "el autoboxing de `basics`" (el temario lo deja en `basics`, B3).
+
 ### Riesgos
 
 - **Volumen.** 79 entradas con 25 a 40 ejercicios cada una; si el formato no se valida en B2, el retrabajo se
@@ -86,6 +161,11 @@ trazabilidad dice ⚡ y fase de cada una) y las rutas que se abren con cada fase
 - **Preview en `26-java25`.** Lo que hoy es preview en 25 puede cambiar o desaparecer en 26; esa sección se revisa
   contra la JDK al llegar a B12.
 - **IntelliJ y `26-java25`.** Sus módulos necesitan JDK 25 como SDK, elegido a mano; un reimport puede perderlo.
+- **Deriva de la sincronía.** Cada tanda toca hasta seis documentos; si uno se queda atrás, los conteos del README,
+  la trazabilidad y las rutas dejan de cuadrar. Por eso la sincronía es el paso 6 de cada tanda, no un pendiente de
+  fin de fase.
+- **`jpackage` y `jlink` en macOS.** El ⚡ de `clibuild` (B1) arma un instalador y un runtime de menos de 60 MB; el
+  `check.sh` tiene que tolerar lo que dependa del sistema operativo.
 
 ### Cuándo una lección está lista (B1 en adelante)
 
@@ -109,13 +189,70 @@ fecha y se actualizan el temario, este plan y [`docs/Rutas.md`](docs/Rutas.md).
 
 | Paso | Qué decide | Decisión | Estado |
 |---|---|---|---|
-| 1 | Orden de construcción: confirmar el plan B1–B12 (sobre todo de B6 a B11) | 9 | ⬜️ |
-| 2 | Marcar los 🎯 a partir de las preguntas tipo entrevista; con ellos nace la ruta corta | 10 | ⬜️ |
-| 3 | Alcance de Spring: fuera como framework, dentro sus tripas | 11 | ⬜️ |
-| 4 | Herramientas externas (MAT, JMC, VisualVM, `jextract`, async-profiler, decompilador) y cuándo instalarlas | 12 | ⬜️ |
-| 5 | Las 17 ⚡ que faltan: definirlas ya o al empezar su fase | 13 | ⬜️ |
-| 6 | ¿Un caso de estudio común (un `docs/Casos.md`, como Banco y Mercado en Kotlin)? | 14 | ⬜️ |
-| 7 | Revisión del temario completo con el usuario y cierre de B0 (tag `phase-b0`) | — | ⬜️ |
+| 1 | Orden de construcción: el plan B1–B12 se confirma tal cual | 9 | ✅ |
+| 2 | 🎯 por lección con el alcance de la ruta corta: 17 lecciones, con su línea **🎯 Prioritaria** en el temario; ruta corta en `docs/Rutas.md` y "Ruta prioritaria" del README | 10 | ✅ |
+| 3 | Alcance de Spring: fuera como framework, dentro sus tripas | 11 | ✅ |
+| 4 | Herramientas externas: se instalan y fijan en la fase del tutorial o lab que las usa | 12 | ✅ |
+| 5 | Las 17 ⚡ que faltan, definidas ya en el temario y la trazabilidad (ajustables en su fase) | 13 | ✅ |
+| 6 | Caso común: la Tienda (pedidos, pagos, inventario), en `docs/Casos.md` | 14 | ✅ |
+| 7 | Revisión con el usuario: temario y roadmap aceptados, con la ruta corta primero (decisión 22); la 21 queda pendiente porque no toca la ruta corta. Commit de B0 y tag `phase-b0` | 22 | ✅ |
+
+### RC en detalle
+
+Producción de la **ruta corta** antes que el resto (decisión 22): las 17 lecciones 🎯 y el tutorial `01-jshell`, en
+orden de dependencias. Cada fila es una tanda con la [definición de "lista"](#cuándo-una-lección-está-lista-b1-en-adelante)
+completa (la lección entera, no solo sus ejercicios 🎯). `strings` va primero y es el piloto del formato: lo que se
+ajuste con ella se aplica a las siguientes.
+
+| # | Entrada | Fase | Versiones a fijar | Estado |
+|---|---|---|---|---|
+| 1 | `02 · strings` (piloto) | B2 | — | ⬜️ |
+| 2 | `T · jshell` | B1 | — | ⬜️ |
+| 3 | `02 · basics` | B3 | — | ⬜️ |
+| 4 | `02 · oop` | B3 | — | ⬜️ |
+| 5 | `02 · exceptions` | B3 | — | ⬜️ |
+| 6 | `02 · collections` | B3 | — | ⬜️ |
+| 7 | `02 · functional` | B3 | — | ⬜️ |
+| 8 | `03 · jmm` | B4 | — | ⬜️ |
+| 9 | `03 · locks` | B4 | — | ⬜️ |
+| 10 | `03 · executors` | B4 | — | ⬜️ |
+| 11 | `03 · loom` | B4 | — | ⬜️ |
+| 12 | `03 · concurrencyproblems` | B4 | — | ⬜️ |
+| 13 | `04 · memory` | B5 | JOL | ⬜️ |
+| 14 | `04 · gc` | B5 | — | ⬜️ |
+| 15 | `T · clidebug` y sus apps víctima en `22-cli-labs` | B5 | — | ⬜️ |
+| 16 | `12 · persistence` | B8 | Driver JDBC y base de pruebas | ⬜️ |
+| 17 | `15 · solid` | B9 | — | ⬜️ |
+| 18 | `15 · gof` | B9 | — | ⬜️ |
+
+Las herramientas que solo necesita un ⚡ (JMH, jcstress) se fijan cuando se resuelve el ⚡ en `practice/`, no
+antes: el ⚡ es un enunciado.
+
+### B1 en detalle
+
+Los tres tutoriales de inicio, en orden; cada uno es una tanda. El formato está en
+[`tutorials/README.md`](tutorials/README.md).
+
+| Paso | Qué | Estado |
+|---|---|---|
+| 1 | Instalar y fijar los decompiladores (Vineflower, CFR, Procyon) en `docs/Versions.md` (decisión 12) | ⬜️ |
+| 2 | `01-jshell`: `README.md`, ejemplos (`…tutorials.jshell`), `Exercises.md` con su ⚡ y `check.sh` en verde | ⬜️ |
+| 3 | `02-clibuild`: lo mismo; el ⚡ arma la tienda sin Maven (`jlink`, `jpackage`) | ⬜️ |
+| 4 | `03-decompile`: lo mismo; depende del paso 1 | ⬜️ |
+| 5 | Sincronía (índice de `tutorials/README.md`, temario, README, este checklist, marcas **(B1)** de las rutas 1, 2, 4 y 6), `for t in tutorials/0*/check.sh` en verde y tag `phase-b1` | ⬜️ |
+
+### B2 en detalle
+
+Las dos primeras lecciones con código y la **compuerta del formato**: lo que se aprenda aquí se aplica antes de B3.
+
+| Paso | Qué | Estado |
+|---|---|---|
+| 1 | Fijar JMH en `docs/Versions.md` y en `02-language/pom.xml` | ⬜️ |
+| 2 | `01 · unittesting`: código, pruebas, `Exercises.md`, ⚡ (romanos con TDD) y guía `docs/lessons/01-unit-testing/01-unittesting.md` | ⬜️ |
+| 3 | `02 · strings` 🎯: código, pruebas, `Exercises.md` con sus 🎯 y 🎤, ⚡ (pool de interning con JMH) y guía `docs/lessons/02-language/02-strings.md` | ⬜️ |
+| 4 | `scripts/check-guide-links.sh` sin enlaces rotos | ⬜️ |
+| 5 | **Revisión del piloto con el usuario**: graduación real de los ejercicios, claridad de firmas y casos, largo de la guía, tiempo por ejercicio; los ajustes van a `docs/lessons/_template.md`, `CLAUDE.md` y la definición de "lista" | ⬜️ |
+| 6 | Sincronía, commit y tag `phase-b2` | ⬜️ |
 
 ## Secciones
 
@@ -469,3 +606,26 @@ Radar de Java 22 a 25.
   del mapa del temario (son 27: `tutorials` y las 26 numeradas); la columna "Hoy" de las rutas 3 a 8 en
   `docs/Rutas.md`, que no contaba el bloque común (B2–B3) ni todas sus fases; el bloque común sin marcas **(Bn)**; y
   las medidas de las rutas, que suponían 40 ejercicios fijos (aquí son de 25 a 40).
+- **2026-12-12** · Commit `14e2da7` con el cierre de la fase A. **B0, pasos 1 a 6:** decisiones 9 a 14 resueltas con
+  el usuario y pasadas a la tabla de `docs/Decisions.md` (orden de fases confirmado, Spring fuera salvo sus tripas,
+  herramientas externas en su fase). 🎯 en 17 lecciones (`basics`, `strings`, `oop`, `collections`, `exceptions`,
+  `functional`, `jmm`, `locks`, `executors`, `loom`, `concurrencyproblems`, `memory`, `gc`, `clidebug`,
+  `persistence`, `solid`, `gof`) con su línea **🎯 Prioritaria** en el temario y la marca en la trazabilidad; ruta
+  corta de `docs/Rutas.md` rehecha con ellas (suma `functional`, `concurrencyproblems`, `solid` y `gof`; llega hasta
+  B9) y "Ruta prioritaria" del README. Las 17 ⚡ que faltaban, escritas en sus entradas y en la trazabilidad, varias
+  sobre el caso común. Nuevo `docs/Casos.md`: la Tienda (pedidos, pagos, inventario), con `Money`, tiempo, ids,
+  entidades, flujo, invariantes, datos sintéticos y qué usa cada lección. Falta el paso 7: la revisión del temario
+  con el usuario y el tag `phase-b0`.
+- **2026-12-22** · Revisión de las rutas y **roadmap de producción** (propuesta, a confirmar en el paso 7 de B0).
+  `docs/Rutas.md` tiene 10 rutas; nueva sección [Rutas y fases](#rutas-y-fases) con la fase en que se completa cada
+  una (la 2 en B3; la 1, 5 y 7 en B9; la 6, 8 y 9 en B11; la 3, 4 y 10 en B12). Hallazgo: 12 lecciones (`08-jdk-apis`,
+  `10-gui`, `apache`, `annotationprocessing`, `codegen`) solo están en la ruta completa → decisión 21 pendiente en
+  `docs/Decisions.md`. Nuevo [roadmap](#roadmap-de-producción): hitos H0–H7 con compuerta y tag, cadencia de una
+  lección por tanda con su orden de trabajo, tandas de B3 en el orden de la ruta 2, y "B1 en detalle" y "B2 en
+  detalle" (con la revisión del piloto como compuerta del formato). Dos riesgos nuevos (deriva de la sincronía,
+  `jpackage` en macOS). Inconsistencias corregidas: JMH se fija en B2 y no en B3 (`docs/Versions.md`), la fila de B2
+  ya no menciona "el autoboxing de `basics`", la ruta 4 sin la marca **(B1)** de `03-decompile` y las medidas de
+  ruta que no estaban en la tabla de `docs/Rutas.md`.
+- **2026-12-22** · **B0 cerrado** (paso 7): el usuario acepta el temario y el roadmap y decide producir **la ruta corta
+  primero** (decisión 22, nueva tabla [RC en detalle](#rc-en-detalle) con sus 18 entradas en orden de dependencias).
+  La decisión 21 queda pendiente: no toca la ruta corta. Commit de B0 y tag `phase-b0`.

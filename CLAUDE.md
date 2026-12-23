@@ -10,7 +10,8 @@ separate "radar" section. Each lesson has runnable code, tests, 25–40 graded e
 checklist and plan style, study guides, numbered tutorials).
 
 Phase A (structure, builds, smoke tests, docs) is closed; phase B (lesson content) is written phase by phase,
-B0–B12, in the order of `CHECKLIST.md` ("Fase B"). B0 (closing the syllabus: pending decisions 9–14) comes first.
+B0–B12, in the order of `CHECKLIST.md` ("Fase B"). B0 (closing the syllabus) closed on 2026-12-22 (tag `phase-b0`). Production follows `CHECKLIST.md` "RC en detalle":
+the short route (17 🎯 lessons + `01-jshell`) first, `strings` as the format pilot (decision 22).
 
 ## Documents and what each one owns
 
@@ -19,7 +20,8 @@ B0–B12, in the order of `CHECKLIST.md` ("Fase B"). B0 (closing the syllabus: p
 | `README.md` | General index: documents, how to run, section index, versions, lesson table, exercises, "Ruta prioritaria", gotchas, test count ("Estado actual") |
 | `CHECKLIST.md` | Progress per section and lesson, phase plan (A, B0–B12, "Bn en detalle"), risks, definition of done, and the dated log ("Bitácora") |
 | `docs/Temario.md` | Full syllabus: 79 entries (6 tutorials + 73 lessons in 27 sections), architecture, section map, interview questions, traceability. Check it before writing a lesson |
-| `docs/Decisions.md` | Course decisions with their date, and the pending ones (B0) |
+| `docs/Decisions.md` | Course decisions with their date, and any pending ones |
+| `docs/Casos.md` | The shared case study (the Tienda: orders, payments, stock): `Money`, time and id conventions, entities, invariants, data, and which lesson uses what. Check it before writing exercises that need a domain |
 | `docs/Versions.md` | Every pinned version (JDKs, Maven, Gradle, JUnit, plugins) and how to bump them |
 | `docs/Rutas.md` | Study paths by goal (short, language, concurrency, JVM, backend, build, design, legacy, interview, full) |
 | `docs/LegacyJdks.md` | What each LTS brought from Java 6 to 25 and how to run the old JDKs |

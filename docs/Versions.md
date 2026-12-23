@@ -45,7 +45,7 @@ se fijan aquí **al empezar su fase**, no antes; la columna dice qué hay que fi
 
 | Sección | Hoy | A fijar en su fase |
 |---|---|---|
-| `01-unit-testing`, `02-language`, `15-design`, `25-interview` | Base | JMH si una lección mide (B3) ⚠️ |
+| `01-unit-testing`, `02-language`, `15-design`, `25-interview` | Base | JMH para el ⚡ de `strings` (B2) y las lecciones que midan (B3) ⚠️ |
 | `03-concurrency` | Base | jcstress (B4) |
 | `04-jvm-internals` | Base | JOL, JMH, ASM (B5) |
 | `05-metaprogramming` | Base, multi-módulo | ByteBuddy, ASM, Lombok, MapStruct, JavaPoet (B6) |

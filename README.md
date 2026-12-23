@@ -6,9 +6,9 @@ logging, diseño, testing y calidad. Cada lección tiene código que corre, prue
 **sin soluciones** y un miniproyecto ⚡ Saiyajin. Sigue el formato de `kotlin-for-java-devs`.
 
 > **Estado:** fase A cerrada (monorepo de 26 secciones con sus builds en verde y pruebas de humo, base Java 21,
-> radar `26-java25` y documentos alineados con el curso de Kotlin). La fase B, el contenido, todavía no empieza:
-> sigue **B0** (cerrar el temario: decisiones pendientes en [`docs/Decisions.md`](docs/Decisions.md#pendientes)) y
-> después **B1** (los primeros tutoriales). Ninguna lección tiene contenido aún. El avance y el orden de lo que falta
+> radar `26-java25` y documentos alineados con el curso de Kotlin). **B0** (cerrar el temario) quedó cerrado el
+> 22 de diciembre de 2026; la producción empieza por la **ruta corta** (decisión 22), con `strings` como piloto.
+> Ninguna lección tiene contenido aún. El avance y el orden de lo que falta
 > están en [`CHECKLIST.md`](CHECKLIST.md#fase-b).
 
 **Salto rápido:** [Documentos](#documentos) · [Requisitos](#requisitos) · [Cómo se usa](#cómo-se-usa) ·
@@ -23,6 +23,7 @@ logging, diseño, testing y calidad. Cada lección tiene código que corre, prue
 |---|---|
 | [`CHECKLIST.md`](CHECKLIST.md) | Avance por sección y por lección, el plan por fases y la bitácora con fechas |
 | [`docs/Decisions.md`](docs/Decisions.md) | Las decisiones de diseño del curso, con su fecha; las pendientes, con su propuesta |
+| [`docs/Casos.md`](docs/Casos.md) | El caso de estudio común (la Tienda: pedidos, pagos, inventario): entidades, invariantes, datos y qué usa cada lección |
 | [`docs/Temario.md`](docs/Temario.md) | Temario por lección: concepto, mecanismo, versión, trampas, 🎤 y ⚡; mapa general, preguntas tipo entrevista y trazabilidad |
 | [`docs/Rutas.md`](docs/Rutas.md) | Rutas de estudio según el objetivo: corta, lenguaje, concurrencia, JVM, backend sin framework, build, diseño, legacy, entrevista y completa |
 | [`docs/Versions.md`](docs/Versions.md) | Todas las versiones fijadas (JDK, Maven, Gradle, JUnit, plugins) y cómo actualizarlas |
@@ -173,10 +174,17 @@ Los tiempos son una estimación, no una medición. Los enunciados llevan además
 
 ## Ruta prioritaria
 
-La ruta corta usa los ejercicios 🎯, que se marcan al cerrar B0 (decisión 10 de
-[`docs/Decisions.md`](docs/Decisions.md#pendientes)); cuando existan, esta sección los lista en orden, como en el
-curso de Kotlin. Mientras tanto, la [ruta 1](docs/Rutas.md#1--corta) usa las lecciones de las
-[preguntas tipo entrevista](docs/Temario.md#preguntas-tipo-entrevista).
+La ruta corta son las **17 lecciones 🎯** (decisión 10 de [`docs/Decisions.md`](docs/Decisions.md)), sacadas de las
+[preguntas tipo entrevista](docs/Temario.md#preguntas-tipo-entrevista), en este orden:
+
+1. Lenguaje: `basics`, `strings`, `oop`, `collections`, `exceptions`, `functional`.
+2. Concurrencia: `jmm`, `locks`, `executors`, `loom`, `concurrencyproblems`.
+3. JVM e incidentes: `memory`, `gc`, `tutorials/05-clidebug`.
+4. Datos y diseño: `persistence`, `solid`, `gof`.
+
+Cada una marca de 0 a 6 ejercicios 🎯 en su `Exercises.md`; a medida que nacen, esta sección los lista uno por uno,
+como en el curso de Kotlin. Qué cubre cada lección en la ruta: la línea **🎯 Prioritaria** de su entrada en el
+[temario](docs/Temario.md). Muchos de esos ejercicios usan el caso de la [Tienda](docs/Casos.md#la-ruta-prioritaria).
 
 No hace falta hacer el curso entero: [`docs/Rutas.md`](docs/Rutas.md) propone 10 recorridos según el objetivo
 (corta para entrevista, lenguaje moderno, concurrencia, JVM y diagnóstico, backend sin framework, build, diseño,
