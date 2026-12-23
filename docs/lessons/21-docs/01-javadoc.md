@@ -81,8 +81,8 @@ documentación de la lección sale **sin un solo aviso**, con búsqueda integrad
 
 ### 5. Personalizar: estilos, taglets y doclets
 
-- **Estilos**: `--add-stylesheet tienda.css` copia la hoja a la raíz del sitio y la enlaza en cada página, encima de la
-  de javadoc. `--main-stylesheet` la reemplaza; también existen `-header`, `-bottom` y `-doctitle` (ejercicio 14).
+- **Estilos**: `--add-stylesheet tienda.css` copia la hoja al sitio (a la raíz en JDK 21, a `resource-files/` en 25) y
+  la enlaza en cada página, encima de la de javadoc. `--main-stylesheet` la reemplaza; también existen `-header`, `-bottom` y `-doctitle` (ejercicio 14).
 - **Taglets** (`jdk.javadoc.doclet.Taglet`): `JavaVersionTaglet` convierte `@java 21` en una insignia
   `<span class="java-badge">Java 21+</span>` (`theCustomTagletAndStylesheetAreApplied`). Se pasa con `-taglet` y
   `-tagletpath`, y javadoc lo crea por reflexión, así que necesita un constructor público sin argumentos.

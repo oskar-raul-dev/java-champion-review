@@ -92,7 +92,9 @@ class JavadocTest {
         @Test
         void theCustomTagletAndStylesheetAreApplied() throws IOException {
             assertThat(page("Catalog.html")).contains("<span class=\"java-badge\">Java 21+</span>");
-            assertThat(Files.readString(html.resolve("tienda.css"))).contains(".java-badge"); // copiada a la raíz…
+            // copiada a la raíz del sitio en 21; en 25, a resource-files/
+            Path css = Files.exists(html.resolve("tienda.css")) ? html.resolve("tienda.css") : html.resolve("resource-files/tienda.css");
+            assertThat(Files.readString(css)).contains(".java-badge");
             assertThat(page("Catalog.html")).contains("tienda.css");                            // …y enlazada en cada página
         }
 
