@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 2 (`T · jshell`): las 18 entradas de
+👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 3 (`02 · basics`): las 18 entradas de
 la ruta corta, con `strings` (lista) como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
@@ -208,7 +208,7 @@ ajuste con ella se aplica a las siguientes.
 | # | Entrada | Fase | Versiones a fijar | Estado |
 |---|---|---|---|---|
 | 1 | `02 · strings` (piloto) | B2 | — | ✅ |
-| 2 | `T · jshell` | B1 | — | ⬜️ |
+| 2 | `T · jshell` | B1 | — | ✅ |
 | 3 | `02 · basics` | B3 | — | ⬜️ |
 | 4 | `02 · oop` | B3 | — | ⬜️ |
 | 5 | `02 · exceptions` | B3 | — | ⬜️ |
@@ -237,7 +237,7 @@ Los tres tutoriales de inicio, en orden; cada uno es una tanda. El formato está
 | Paso | Qué | Estado |
 |---|---|---|
 | 1 | Instalar y fijar los decompiladores (Vineflower, CFR, Procyon) en `docs/Versions.md` (decisión 12) | ⬜️ |
-| 2 | `01-jshell`: `README.md`, ejemplos (`…tutorials.jshell`), `Exercises.md` con su ⚡ y `check.sh` en verde | ⬜️ |
+| 2 | `01-jshell`: `README.md`, ejemplos (`…tutorials.jshell`), `Exercises.md` con su ⚡ y `check.sh` en verde | ✅ (RC 2) |
 | 3 | `02-clibuild`: lo mismo; el ⚡ arma la tienda sin Maven (`jlink`, `jpackage`) | ⬜️ |
 | 4 | `03-decompile`: lo mismo; depende del paso 1 | ⬜️ |
 | 5 | Sincronía (índice de `tutorials/README.md`, temario, README, este checklist, marcas **(B1)** de las rutas 1, 2, 4 y 6), `for t in tutorials/0*/check.sh` en verde y tag `phase-b1` | ⬜️ |
@@ -259,7 +259,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 
 | Sección | Estructura | Build base | Código | Pruebas | Ejercicios | Tutorial / docs | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | ⬜️ | ⬜️ | B1, B5 | `PENDIENTE` |
+| [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 1/6 | 🟡 1/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B2 | `PENDIENTE` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 1/12 | 🟡 1/12 | 🟡 1/12 | ➖ | B2, B3 | `EN CREACIÓN` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B4 | `PENDIENTE` |
@@ -301,7 +301,7 @@ Tutoriales de herramientas del JDK.
 
 | # | Tutorial | Ejemplos | `check.sh` | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `01-jshell` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B1 | `PENDIENTE` |
+| 1 | `01-jshell` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B1 | `LISTO` |
 | 2 | `02-clibuild` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B1 | `PENDIENTE` |
 | 3 | `03-decompile` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B1 | `PENDIENTE` |
 | 4 | `04-clidiagnostics` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B5 | `PENDIENTE` |
@@ -637,3 +637,9 @@ Radar de Java 22 a 25.
   plegado de constantes (que jshell no hace con `final` de nivel superior) y el ReDoS en JDK 21 (`(a+)+$` ya no
   explota; `(a+){1,100}$` con `find()` sí, unos 600 ms con n = 24). Sincronía: temario, trazabilidad, README (tabla,
   ruta prioritaria, 111 pruebas), índice de guías, `docs/Rutas.md` (sin la marca de `strings`; ruta 1 en 🟡).
+- **2026-12-22** · **RC 2 · `tutorials/01-jshell` listo**: `README.md` en 8 apartados (snippets, comandos,
+  retroalimentación, el curso desde jshell, `.jsh`, API de JShell, source launcher y shebang) con chuleta y trampas;
+  ejemplos (`EvalDemo`, `Sum`, `sku` con shebang, dos `.jsh` y `course.jsh`); `Exercises.md` con 25 ejercicios (2 🎯,
+  3 🎤) y el ⚡ del REPL del curso; `check.sh` con 38 comprobaciones en verde (las de 22 y 25 con la JDK 25). Medido:
+  un `.jsh` no recibe la entrada estándar (`total = 0`), las dos JVM (`-R` frente a `-J`), y que `-q` y `--feedback`
+  se excluyen.

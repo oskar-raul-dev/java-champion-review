@@ -5,7 +5,7 @@ Guías de la terminal y de las herramientas del JDK: nivel 0, sin build de Maven
 comandos del texto y compara sus salidas, para que el tutorial no quede desactualizado sin que se note. Es el mismo
 formato que los tutoriales de `kotlin-for-java-devs` (decisión 16 de [`docs/Decisions.md`](../docs/Decisions.md)).
 
-> **Estado:** ninguno escrito todavía. `01-jshell`, `02-clibuild` y `03-decompile` nacen en la fase **B1**;
+> **Estado:** `01-jshell` listo (primero, por la ruta corta: decisión 22). `02-clibuild` y `03-decompile` nacen en la fase **B1**;
 > `04-clidiagnostics`, `05-clidebug` y `06-climisc`, en **B5**, junto con las apps víctima de
 > [`22-cli-labs/`](../22-cli-labs/) ([plan](../CHECKLIST.md#fase-b)). El contenido de cada uno está en el
 > [temario](../docs/Temario.md#tutorials).
@@ -27,7 +27,7 @@ El número de la carpeta es el orden sugerido. Los paquetes Java de los ejemplos
 
 | Tutorial | Qué cubre | Cuándo leerlo | Ejercicios | Verificar | Fase | Estado |
 |---|---|---|---|---|---|---|
-| `01-jshell/` | REPL, comandos, scripts `.jsh`, el curso desde jshell, API de JShell, Java sin build (source launcher) | Al empezar | — | `tutorials/01-jshell/check.sh` | B1 | ⬜️ |
+| `01-jshell/` | REPL, comandos, scripts `.jsh`, el curso desde jshell, API de JShell, Java sin build (source launcher) | Al empezar | 25 + ⚡ | `tutorials/01-jshell/check.sh` (38 comprobaciones) | B1 | ✅ |
 | `02-clibuild/` | `java`, `javac` (`--release`), `jar`, `jdeps`, `jlink`, `jpackage`, `jmod`, `jdeprscan`; un multi-módulo sin Maven | Al empezar | — | `tutorials/02-clibuild/check.sh` | B1 | ⬜️ |
 | `03-decompile/` | `javap`, Vineflower, CFR y Procyon; qué genera javac para boxing, concatenación, lambdas, `switch`, records y patrones | Con `02-language` | — | `tutorials/03-decompile/check.sh` | B1 | ⬜️ |
 | `04-clidiagnostics/` | `jcmd`, `jps`, `jinfo`, `jstat`, `jstack`, `jmap`, `jhsdb`, JFR y JMC, VisualVM, MAT, async-profiler | Después de `03-concurrency` y `04-jvm-internals` | — | `tutorials/04-clidiagnostics/check.sh` | B5 | ⬜️ |

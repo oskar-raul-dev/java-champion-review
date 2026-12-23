@@ -1,0 +1,9 @@
+#!/usr/bin/env -S java --source 21
+// Script con shebang: valida SKUs de la tienda (tres letras, guion, cuatro dígitos).
+class Sku {
+    public static void main(String[] args) {
+        for (String sku : args) {
+            System.out.println(sku + " " + (sku.matches("[A-Z]{3}-\\d{4}") ? "válido" : "inválido"));
+        }
+    }
+}

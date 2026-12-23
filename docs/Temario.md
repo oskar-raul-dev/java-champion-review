@@ -200,7 +200,7 @@ B5, con las apps víctima de `22-cli-labs`).
 ### T · `jshell` — REPL, scripts y Java sin build
 
 **Pregunta:** ¿Cómo pruebo Java al vuelo sin proyecto ni IDE?
-**Lección:** 1 de 79 · **Sección:** `tutorials` · **Fase:** B1 · **Estado:** pendiente · **Tutorial:** `tutorials/01-jshell/`
+**Lección:** 1 de 79 · **Sección:** `tutorials` · **Fase:** B1 · **Estado:** listo · **Tutorial:** `tutorials/01-jshell/`
 **⚡:** REPL propio con la API de JShell que carga las clases de una sección y trae comandos del curso (`/lesson strings`)
 
 Se lee al empezar: da un REPL gratis sobre todo el curso.
@@ -2281,7 +2281,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 1 | `jshell` | REPL propio con la API de JShell que carga las clases de una sección y trae comandos del curso (`/lesson strings`) | — | B1 | pendiente |
+| 1 | `jshell` | REPL propio con la API de JShell que carga las clases de una sección y trae comandos del curso (`/lesson strings`) | 25 | B1 | listo |
 | 2 | `clibuild` | Construir y distribuir la tienda sin Maven: script que compila con `javac` y `@argfiles`, empaqueta un JAR ejecutable, arma un runtime con `jlink` y un instalador con `jpackage`; `check.sh` verifica que el runtime pesa menos de 60 MB y arranca | — | B1 | pendiente |
 | 3 | `decompile` | Catálogo "qué genera javac": 20 construcciones con su bytecode y su decompilación en tres decompiladores, verificado con pruebas | — | B1 | pendiente |
 | 4 | `clidiagnostics` | **Tablero de una JVM en la terminal**: script que, con solo `jcmd` y `jstat`, muestra cada pocos segundos heap, GC, hilos, clases cargadas y la grabación JFR de una app víctima, y avisa cuando el old gen crece entre ciclos | — | B5 | pendiente |
