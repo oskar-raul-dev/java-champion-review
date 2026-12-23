@@ -183,3 +183,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`jar` — Anatomía de un JAR](06-packaging/01-jar.md) | 14 | 25 |
+
+### `18-maven`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`maven` — Maven a fondo](18-maven/01-maven.md) | 11 | 25 |

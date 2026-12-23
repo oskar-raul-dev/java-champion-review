@@ -1804,7 +1804,7 @@ Versiones de referencia al 2026-11-10: **Maven 3.10.0** (estable) y **Maven 4.0.
 ### 18 · `maven` — Maven a fondo
 
 **Pregunta:** ¿Cómo resuelve Maven dependencias, fases y módulos?
-**Lección:** 66 de 79 · **Sección:** `18-maven` · **Fase:** B10 · **Estado:** pendiente
+**Lección:** 66 de 79 · **Sección:** `18-maven` · **Fase:** B10 · **Estado:** listo · **Guía:** [`01-maven.md`](lessons/18-maven/01-maven.md)
 **⚡:** Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo
 
 - Convención sobre configuración: estructura estándar de directorios, coordenadas (GAV + packaging +
@@ -2436,7 +2436,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 66 | `maven` | Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo | — | B10 | pendiente |
+| 66 | `maven` | Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo | 25 | B10 | listo |
 | 67 | `mavenadvanced` | Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo | — | B10 | pendiente |
 
 **`19-gradle`**
