@@ -37,7 +37,7 @@ logging, diseño, testing y calidad. Cada lección tiene código que corre, prue
 - **JDK 21** (base del curso). Con SDKMAN, `sdk env install` en la raíz lee [`.sdkmanrc`](.sdkmanrc).
 - **JDK 25** solo para [`26-java25/`](26-java25/), el radar de Java 22–25 (tiene su propio `.sdkmanrc`).
 - Opcionales para labs y comparaciones: JDK 8, 11 y 17 (SDKMAN, ver [`docs/LegacyJdks.md`](docs/LegacyJdks.md)) y
-  Docker (bases de datos y Jenkins).
+  Docker (bases de datos, Jenkins y las pruebas con Testcontainers de `testingtools`, que se saltan sin él).
 - No hace falta instalar Maven ni Gradle: el repo trae Maven Wrapper (Maven 3.10.0) y Gradle Wrapper (9.9.0).
 
 ## Cómo se usa
@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 721 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 646 de las lecciones); con JDK 25
+Estado actual: 738 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 663 de las lecciones); con JDK 25
 se suman las 39 de `26-java25` (5 de humo, 14 de `language25`, 11 de `apis25` y 9 de `concurrency25`). Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
@@ -97,7 +97,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`13-logging/`](13-logging/) | [Logging](docs/Temario.md#13-logging) | Multi-módulo | `logging` | ⬜️ fase B8 |
 | [`14-libraries/`](14-libraries/) | [Apache y librerías casi core](docs/Temario.md#14-libraries) | 2 · Maven + deps | `apache` | ⬜️ fase B8 |
 | [`15-design/`](15-design/) | [Diseño: SOLID, patrones y arquitectura en core Java](docs/Temario.md#15-design) | 1 · Maven simple | `solid`, `gof`, `peaa`, `architecture` | ✅ 4 de 4 (fase B9) |
-| [`16-testing/`](16-testing/) | [Testing a fondo](docs/Temario.md#16-testing) | Multi-módulo | `junit`, `mockito`, `testingtools`, `pitest` | 🟡 2 de 4 (fase B9) |
+| [`16-testing/`](16-testing/) | [Testing a fondo](docs/Temario.md#16-testing) | Multi-módulo | `junit`, `mockito`, `testingtools`, `pitest` | 🟡 3 de 4 (fase B9) |
 | [`17-quality/`](17-quality/) | [Calidad de código](docs/Temario.md#17-quality) | 4 · herramientas | `coverage`, `codequality` | ⬜️ fase B9 |
 | [`18-maven/`](18-maven/) | [Maven](docs/Temario.md#18-maven) | 4 · herramientas | `maven`, `mavenadvanced` | ⬜️ fase B10 |
 | [`19-gradle/`](19-gradle/) | [Gradle](docs/Temario.md#19-gradle) | 4 · Gradle | `gradle`, `gradleadvanced` | ⬜️ fase B10 |
@@ -164,6 +164,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 59 | [`architecture`](docs/lessons/15-design/04-architecture.md) | Capas y hexagonal, la regla de dependencias, DDD táctico, adaptadores de memoria, JDBC, HTTP y CLI, event sourcing y CQRS | 25 | — |
 | 60 | [`junit`](docs/lessons/16-testing/01-junit.md) | JUnit 3, 4 y Jupiter con la misma suite, Platform y motores, migración, extensiones (`Store`, resolvers), JUnit 6 | 25 | — |
 | 61 | [`mockito`](docs/lessons/16-testing/02-mockito.md) | Dummy, stub, spy, mock y fake, la API de Mockito 5, el ThreadLocal y la pila de matchers, inline frente a subclase, el agente en JDK 21 | 25 | — |
+| 62 | [`testingtools`](docs/lessons/16-testing/03-testingtools.md) | AssertJ a fondo, propiedades con jqwik, WireMock, Testcontainers con PostgreSQL, Awaitility, ArchUnit y el diseño de pruebas | 25 | — |
 | 70 | [`ant`](docs/lessons/20-ant/01-ant.md) | Targets y `depends`, propiedades inmutables, filesets, `macrodef`, Ivy y antrun, migrar a Maven y Gradle (tutorial con `build.xml`) | 25 | — |
 | 72 | [`versions`](docs/lessons/23-legacy-jdks/01-versions.md) | Qué rompe en cada salto de 8 a 25 medido en las cinco LTS, `jdeps`, `jdeprscan`, `--release`, Spring y el calendario | 25 | — |
 | 74 | [`livecoding`](docs/lessons/25-interview/01-livecoding.md) | Protocolo de 35 minutos, pruebas sin JUnit, kit de plataforma, top-k, ventanas, streaming y map-reduce, revisión de PRs | 25 | — |

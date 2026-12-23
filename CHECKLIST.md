@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 7 · Diseño: `16 · testingtools`.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 7 · Diseño: `16 · pitest`.
 La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
@@ -297,7 +297,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`13-logging`](#13-logging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
 | [`14-libraries`](#14-libraries) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
 | [`15-design`](#15-design) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
-| [`16-testing`](#16-testing) | ✅ | ✅ Maven | 🟡 2/4 | 🟡 2/4 | 🟡 2/4 | ➖ | B9 | `EN CREACIÓN` |
+| [`16-testing`](#16-testing) | ✅ | ✅ Maven | 🟡 3/4 | 🟡 3/4 | 🟡 3/4 | ➖ | B9 | `EN CREACIÓN` |
 | [`17-quality`](#17-quality) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B9 | `PENDIENTE` |
 | [`18-maven`](#18-maven) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
 | [`19-gradle`](#19-gradle) | ✅ | ✅ Gradle ×3 | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
@@ -496,7 +496,7 @@ Testing a fondo.
 |---|---|---|---|---|---|---|---|---|
 | 60 | `junit` | ✅ | ✅ 47 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
 | 61 | `mockito` | ✅ | ✅ 21 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
-| 62 | `testingtools` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
+| 62 | `testingtools` | ✅ | ✅ 17 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
 | 63 | `pitest` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 
 ### 17-quality
@@ -750,3 +750,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 7: lección `peaa` (`TransactionScript`, `ProductGateway`, `ActiveProduct`, `ProductMapper` con Identity Map, `UnitOfWork`, `LazyLines`, `Money`, `Customers`; 9 pruebas sobre H2; 25 ejercicios + ⚡ mini ORM; guía). H2 agregado a `15-design` con la versión de `12-data`.
 - **2026-12-23** · Ruta 7: lección `architecture` (dominio con agregado y eventos, `PlaceOrder`, adaptadores de memoria, JDBC, HTTP y CLI, `EventSourcedCart`; 10 pruebas con regla de dependencias por imports; 25 ejercicios + ⚡ hexagonal + DDD; guía). `15-design` completa.
 - **2026-12-23** · Ruta 7: lección `mockito` (`Checkout`, dobles a mano en `Doubles`, `Recorder` con `Proxy`; 21 pruebas con la API, el mal uso, inline, `MockedStatic`, `MockedConstruction` y el aviso de JEP 451 en una JVM hija; 25 ejercicios + ⚡ mini Mockito; guía). Mockito 5.25.0 fijado y cargado como `-javaagent` en Surefire.
+- **2026-12-23** · Ruta 7: lección `testingtools` (`Split`, `ExchangeRates`, `StockTable`, `Mailer`; 17 pruebas con jqwik, WireMock, Testcontainers sobre PostgreSQL 17, Awaitility, ArchUnit y AssertJ; 25 ejercicios + ⚡ suite completa del `OrderService`; guía). Seis librerías de prueba fijadas en `junit-modern`.
