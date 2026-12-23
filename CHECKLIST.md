@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 4 · JVM: `04 · bytecode`.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 4 · JVM: `04 · jit`.
 La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
@@ -285,7 +285,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B2 | `LISTO` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | ✅ 12/12 | ✅ 12/12 | ✅ 12/12 | ➖ | B2, B3 | `LISTO` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ✅ 7/7 | ✅ 7/7 | ✅ 7/7 | ➖ | B4 | `LISTO` |
-| [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 3/5 | 🟡 3/5 | 🟡 3/5 | ➖ | B5 | `EN CREACIÓN` |
+| [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 4/5 | 🟡 4/5 | 🟡 4/5 | ➖ | B5 | `EN CREACIÓN` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | 🟡 3/6 | 🟡 3/6 | 🟡 3/6 | ➖ | B6 | `EN CREACIÓN` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
 | [`07-modules`](#07-modules) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
@@ -378,7 +378,7 @@ La JVM por dentro.
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | 27 | `classloading` | ✅ | ✅ 11 | ✅ 25 | ✅ enunciado | ✅ | B5 | `LISTO` |
-| 28 | `bytecode` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
+| 28 | `bytecode` | ✅ | ✅ 10 | ✅ 25 | ✅ enunciado | ✅ | B5 | `LISTO` |
 | 29 | `memory` | ✅ | ✅ 15 | ✅ 25 | ✅ enunciado | ✅ | B5 | `LISTO` |
 | 30 | `gc` | ✅ | ✅ 19 | ✅ 25 | ✅ enunciado | ✅ | B5 | `LISTO` |
 | 31 | `jit` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
@@ -768,3 +768,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 6: lección `javadoc` (`Catalog` y `Price` documentados con todas las etiquetas y dos `{@snippet}`, `JavaVersionTaglet`, `CoverageDoclet`; 8 pruebas con javadoc en el mismo proceso; 25 ejercicios + ⚡; guía). Fase B10 completa (`18-maven`, `19-gradle`, `20-ant`, `21-docs`). Tag `phase-b10`.
 - **2026-12-23** · Ruta 6 · Build completa: lección `jenkins` (`24-ci/jenkins` con imagen fija, plugins fijados, JCasC y Job DSL; `24-ci/Jenkinsfile` declarativo; `check.sh` con 13 comprobaciones que levantan el Jenkins, validan el Jenkinsfile y corren el pipeline sobre este repo; 25 ejercicios + ⚡; guía). Fase B11 completa. Tags `ruta-6` y `phase-b11`.
 - **2026-12-23** · Ruta 4: lección `classloading` (`InitOrder` con los usos activos, `Loaders` con `ChildFirst`; 11 pruebas con plugins compilados en el momento: clases distintas con el mismo nombre, hot reload, una fuga de classloader, `ServiceLoader`, clases ocultas y AppCDS en una JVM hija; 25 ejercicios + ⚡; guía).
+- **2026-12-23** · Ruta 4: lección `bytecode` (`ClassFileReader` a mano, `Samples` mirado con `javap` en el mismo proceso, `Generated` con ASM para generar, romper y transformar; 10 pruebas; 25 ejercicios + ⚡ ofuscador; guía). ASM 9.11.1 fijado.

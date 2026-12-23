@@ -49,7 +49,7 @@ se fijan aquí **al empezar su fase**, no antes; la columna dice qué hay que fi
 | `01-unit-testing`, `02-language`, `25-interview` | Base | JMH para el ⚡ de `strings` y las lecciones que midan, al resolverlos ⚠️ |
 | `15-design` | Base + **H2 2.6.260** (la misma de `12-data`; para `peaa`) | ArchUnit si `architecture` lo usa (B9) |
 | `03-concurrency` | Base | jcstress (B4) |
-| `04-jvm-internals` | Base + **JOL 0.17** (`jol.version`, `jol-core`; fijada en RC 13 para `memory`) | JMH y ASM (B5) |
+| `04-jvm-internals` | Base + **JOL 0.17** (`jol.version`, `jol-core`; fijada en RC 13 para `memory`) + **ASM 9.11.1** (`asm.version`; fijada para `bytecode`) | JMH (B5, `jit`) |
 | `05-metaprogramming` | Base, multi-módulo + **Lombok 1.18.48**, **MapStruct 1.6.3** (con `lombok-mapstruct-binding` 0.2.0), **ModelMapper 3.2.8** y **Jackson 3.3.1** (`tools.jackson`) en `mapping` (fijados para `mapping`) | ByteBuddy, ASM, JavaPoet (B6) |
 | `06-packaging`, `07-modules`, `09-sockets` | Base y wrapper propio en `06` y `09` | Plugins de empaquetado: shade, assembly, source, javadoc, gpg, jlink, jpackage (B6, B7) |
 | `08-jdk-apis`, `10-gui` | Base | OpenJFX (B7) |

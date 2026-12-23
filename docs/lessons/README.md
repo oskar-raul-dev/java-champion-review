@@ -79,6 +79,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`classloading` — Carga de clases](04-jvm-internals/01-classloading.md) | 11 | 25 |
+| 02 | [`bytecode` — El bytecode que genera javac](04-jvm-internals/02-bytecode.md) | 10 | 25 |
 | 03 | [`memory` — Memoria y tamaño de los objetos](04-jvm-internals/03-memory.md) | 15 | 25 |
 | 04 | [`gc` — Todos los recolectores en todas las versiones](04-jvm-internals/04-gc.md) | 19 | 25 |
 
