@@ -370,7 +370,7 @@ Concurrencia.
 | 23 | `executors` | ✅ | ✅ 16 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 24 | `loom` | ✅ | ✅ 7 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 25 | `concurrencyproblems` | ✅ | ✅ 11 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
-| 26 | `resilience` | ✅ | ✅ 13 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
+| 26 | `resilience` | ✅ | ✅ 11 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 
 ### 04-jvm-internals
 
@@ -733,4 +733,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 3: lección `patterns` (`Switches`, `Payments`, `Orders`, `Expr`; 19 pruebas, con javac en memoria para lo que no compila; 25 ejercicios + ⚡ parte 2 del evaluador; guía).
 - **2026-12-23** · Ruta 3: lección `generics` (`Erasure`, `Variance`, `HeapPollution`, `TypeTokens`, `Bounds`; 17 pruebas; 25 ejercicios + ⚡ contenedor tipado; guía). El bloque común de lenguaje queda completo.
 - **2026-12-23** · Ruta 3: lección `concurrentcollections` (`WordCounts`, `ComputeTraps`, `Iteration`, `Queues`; 13 pruebas, estables en tres corridas; 25 ejercicios + ⚡ inventario concurrente; guía).
-- **2026-12-23** · Ruta 3: lección `resilience` (`Timeouts` con un proveedor mudo, `Retry`, `CircuitBreaker`, `Bulkheads`, `StaleCache`; 13 pruebas; 25 ejercicios + ⚡ mini Resilience4j; guía). `03-concurrency` completa: B4 cerrada, tag `phase-b4`.
+- **2026-12-23** · Ruta 3: lección `resilience` (`Timeouts` con un proveedor mudo, `Retry`, `CircuitBreaker`, `Bulkheads`, `StaleCache`; 11 pruebas; 25 ejercicios + ⚡ mini Resilience4j; guía). `03-concurrency` completa: B4 cerrada, tag `phase-b4`.

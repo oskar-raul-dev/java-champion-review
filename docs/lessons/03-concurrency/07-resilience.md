@@ -181,7 +181,7 @@ Boot las publica Micrometer; JFR muestra los hilos bloqueados esperando E/S (eje
 
 ## Estado
 
-- **Hecho:** código y 13 pruebas (`ResilienceTest`, estables en tres corridas); 25 ejercicios (6 🎤) y su ⚡ (mini
+- **Hecho:** código y 11 pruebas (`ResilienceTest`, estables en tres corridas); 25 ejercicios (6 🎤) y su ⚡ (mini
   Resilience4j); 0 resueltos en `practice/`.
 - **Falta:** resolver los ejercicios.
 

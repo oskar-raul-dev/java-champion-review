@@ -207,7 +207,7 @@ sección).
 |---|---|---|
 | 1 | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` **(B1)** | Todo |
 | 2 | `01-unit-testing` y las 12 lecciones de `02-language` **(B2, B3)** | Todo |
-| 3 | `03-concurrency` **(B4)** | Todo |
+| 3 | `03-concurrency` | Todo |
 | 4 | `04-jvm-internals`, tutoriales `04` a `06` y `22-cli-labs` **(B5)** | Todo |
 | 5 | `05-metaprogramming`, `06-packaging`, `07-modules` **(B6)** | Todo |
 | 6 | `08-jdk-apis`, `09-sockets`, `10-gui` **(B7)** | Todo |

@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 517 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 442 de las lecciones); con JDK 25
+Estado actual: 515 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 440 de las lecciones); con JDK 25
 se suman las 5 de humo de `26-java25`. Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
