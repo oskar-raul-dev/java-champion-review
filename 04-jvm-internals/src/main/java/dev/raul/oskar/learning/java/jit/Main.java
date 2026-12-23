@@ -1,16 +1,14 @@
 package dev.raul.oskar.learning.java.jit;
 
-/**
- * Punto de entrada de la lección {@code jit}.
- *
- * <p>Por ahora solo marca el paquete; el recorrido de la lección se agrega al desarrollarla.
- */
+/** Recorrido de la lección {@code jit}: corre un experimento de {@link JitLab} en esta misma JVM. */
 public final class Main {
 
     private Main() {
     }
 
     public static void main(String[] args) {
-        System.out.println("Lección jit: en construcción");
+        JitLab.main(new String[] {"ea"});
+        System.out.println("Míralo por dentro: java -XX:+PrintCompilation -cp 04-jvm-internals/target/classes "
+                + JitLab.class.getName() + " hot");
     }
 }

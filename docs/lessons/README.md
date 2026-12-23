@@ -82,6 +82,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | 02 | [`bytecode` — El bytecode que genera javac](04-jvm-internals/02-bytecode.md) | 10 | 25 |
 | 03 | [`memory` — Memoria y tamaño de los objetos](04-jvm-internals/03-memory.md) | 15 | 25 |
 | 04 | [`gc` — Todos los recolectores en todas las versiones](04-jvm-internals/04-gc.md) | 19 | 25 |
+| 05 | [`jit` — JIT y optimizaciones en caliente](04-jvm-internals/05-jit.md) | 7 | 25 |
 
 ### `12-data`
 

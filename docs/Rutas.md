@@ -117,7 +117,7 @@ La JVM por dentro y la CLI del JDK para mirar una JVM viva y responder a inciden
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | [Bloque común](#bloque-común-de-lenguaje) y `tutorials/03-decompile` | Núcleo |
-| 2 | `classloading`, `bytecode`, `memory`, `gc`; `jit` **(B5)** | Núcleo + ⚡ |
+| 2 | `classloading`, `bytecode`, `memory`, `gc`, `jit` | Núcleo + ⚡ |
 | 3 | `tutorials/04-clidiagnostics`, `05-clidebug`, `06-climisc` con las apps víctima de `22-cli-labs` **(B5)** | Todo |
 | 4 | `05 · agents` **(B6)** | Núcleo |
 | 5 | `26 · jvm25` y `ffm` **(B12)** | Núcleo |
