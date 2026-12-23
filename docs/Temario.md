@@ -766,7 +766,7 @@ El lab de GC y las apps víctima viven en `22-cli-labs/`.
 ### 04 · `classloading` — Carga de clases
 
 **Pregunta:** ¿Cómo llega una clase a la JVM?
-**Lección:** 27 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** pendiente
+**Lección:** 27 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** listo · **Guía:** [`01-classloading.md`](lessons/04-jvm-internals/01-classloading.md)
 **⚡:** Hot reload de plugins con classloaders aislados
 
 - Carga, enlace (verificación, preparación, resolución) e inicialización; cuándo se dispara `<clinit>`.
@@ -2327,7 +2327,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 27 | `classloading` | Hot reload de plugins con classloaders aislados | — | B5 | pendiente |
+| 27 | `classloading` | Hot reload de plugins con classloaders aislados | 25 | B5 | listo |
 | 28 | `bytecode` | Ofuscador simple con ASM (y su versión con la ClassFile API en `apis25`) | — | B5 | pendiente |
 | 29 | `memory` 🎯 | Detector de fugas: analizar un heap dump con la API de `jhsdb` o un parser HPROF propio | 25 | B5 | listo |
 | 30 | `gc` 🎯 | **Olimpiadas GC**: misma carga × cada GC × cinco JDKs, parseo de logs y reporte | 25 | B5 | listo |
