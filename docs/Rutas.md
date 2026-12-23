@@ -132,7 +132,7 @@ logging.
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | [Bloque común](#bloque-común-de-lenguaje), más `datetime` e `io` | Núcleo |
-| 2 | `reflection`, `annotations`, `mapping` **(B6)** | Núcleo + ⚡ de `reflection` / `annotations` (mini DI) |
+| 2 | `reflection`; `annotations` y `mapping` **(B6)** | Núcleo + ⚡ de `reflection` / `annotations` (mini DI) |
 | 3 | `httpraw` **(B8)**, `servlets` | Núcleo + ⚡ (mini servlet container) |
 | 4 | `persistence`, `dataaccess` **(B8)** | Núcleo + ⚡ de `persistence` |
 | 5 | `logging` **(B8)** | Núcleo |

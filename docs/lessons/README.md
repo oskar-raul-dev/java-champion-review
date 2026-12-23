@@ -161,3 +161,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 |---|---|---|---|
 | 01 | [`coverage` — Cobertura de código](17-quality/01-coverage.md) | 13 | 25 |
 | 02 | [`codequality` — Análisis estático y estilo](17-quality/02-codequality.md) | 8 | 25 |
+
+### `05-metaprogramming`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`reflection` — Reflexión en runtime](05-metaprogramming/01-reflection.md) | 17 | 25 |

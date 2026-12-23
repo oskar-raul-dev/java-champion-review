@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 5 · Backend: `05 · reflection`.
-La ruta 7 y la fase B9 quedaron completas (tags `ruta-7` y `phase-b9`). La revisión del piloto con el usuario
-([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 5 · Backend: `05 · annotations`.
+La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -287,7 +286,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`02-language`](#02-language) | ✅ | ✅ Maven | ✅ 12/12 | ✅ 12/12 | ✅ 12/12 | ➖ | B2, B3 | `LISTO` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ✅ 7/7 | ✅ 7/7 | ✅ 7/7 | ➖ | B4 | `LISTO` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 2/5 | 🟡 2/5 | 🟡 2/5 | ➖ | B5 | `EN CREACIÓN` |
-| [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
+| [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | 🟡 1/6 | 🟡 1/6 | 🟡 1/6 | ➖ | B6 | `EN CREACIÓN` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
 | [`07-modules`](#07-modules) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
 | [`08-jdk-apis`](#08-jdk-apis) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
@@ -390,7 +389,7 @@ Metaprogramación.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 32 | `reflection` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
+| 32 | `reflection` | ✅ | ✅ 17 | ✅ 25 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | 33 | `annotations` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
 | 34 | `annotationprocessing` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
 | 35 | `mapping` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
@@ -755,3 +754,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 7: lección `pitest` (`ShippingRules`, una suite débil con 100 % de líneas y otra buena; `PitestTest` corre PIT con la API de `pitest-entry`; 11 pruebas; tres mutantes equivalentes documentados; 25 ejercicios + ⚡; guía). PIT 1.31.1 fijado; `16-testing` completa.
 - **2026-12-23** · Ruta 7: lección `coverage` (`Discounts` con ramas y bytecode generado; `CoverageLab` instrumenta y analiza con la API de JaCoCo; 13 pruebas sobre sondas en condy, contadores, filtros y el `.exec`; 25 ejercicios + ⚡; guía). JaCoCo 0.8.16 en `17-quality` con `check` del 90 % de ramas.
 - **2026-12-23** · Ruta 7 · Diseño completa: lección `codequality` (`Prices` limpio y `@NullMarked`; `Smelly.java` pasado por Checkstyle, PMD, Error Prone con NullAway y SpotBugs, con la regla `new BigDecimal(double)` en las cuatro; CPD; 8 pruebas; 25 ejercicios + ⚡; guía). Las cinco herramientas en el build de `17-quality`; `.mvn/maven.config` calla el repositorio vencido de `jvnet-parent`. Fase B9 completa. Tags `ruta-7` y `phase-b9`.
+- **2026-12-23** · Ruta 5: lección `reflection` (`Inspector`, `Generics` con super type token, `Handles`, `Transactions` con el `@Transactional` casero: commit al salir, rollback por tipo, autoinvocación; 17 pruebas; 25 ejercicios + ⚡ mini DI; guía).
