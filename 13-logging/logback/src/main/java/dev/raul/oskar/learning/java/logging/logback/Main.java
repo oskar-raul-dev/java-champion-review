@@ -1,16 +1,24 @@
 package dev.raul.oskar.learning.java.logging.logback;
 
-/**
- * Punto de entrada de la lección {@code logging.logback}.
- *
- * <p>Por ahora solo marca el paquete; el recorrido de la lección se agrega al desarrollarla.
- */
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
+
+/** Recorrido del módulo {@code logback}: la fachada SLF4J con Logback detrás y un correlation id en el MDC. */
 public final class Main {
+
+    private static final Logger LOG = LoggerFactory.getLogger(Main.class);
 
     private Main() {
     }
 
     public static void main(String[] args) {
-        System.out.println("Lección logging.logback: en construcción");
+        MDC.put("correlationId", "req-42");
+        try {
+            LOG.info("pedido {} confirmado por {} MXN", 42, "325.00");
+            LOG.atWarn().setMessage("stock bajo de {}").addArgument("CAF-0001").addKeyValue("unidades", 2).log();
+        } finally {
+            MDC.clear();
+        }
     }
 }

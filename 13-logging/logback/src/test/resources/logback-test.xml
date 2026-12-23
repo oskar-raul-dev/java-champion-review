@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Configuración de pruebas: sin appenders en la raíz (cada prueba conecta los suyos) y nivel INFO -->
+<configuration>
+    <root level="INFO"/>
+</configuration>

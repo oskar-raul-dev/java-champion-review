@@ -77,6 +77,9 @@
                         <arg>-Xlint:all</arg>
                         <!-- Structured concurrency, patrones primitivos, stable values y PEM siguen en preview en 25 -->
                         <arg>--enable-preview</arg>
+                        <!-- Preview es el tema de la sección: sin esto, cada uso avisa (y @SuppressWarnings no llega a
+                             los imports ni a las clases compiladas con preview). El resto de -Xlint sigue activo -->
+                        <arg>-Xlint:-preview</arg>
                     </compilerArgs>
                 </configuration>
             </plugin>

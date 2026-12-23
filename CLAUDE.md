@@ -140,6 +140,8 @@ to the README lesson table, and apply the sync rules above. The definition of do
   Its test classpath excludes Checkstyle's Saxon 13 because PMD 7 needs Saxon 12.
 - `./mvnw -q` hides compiler warnings: check "zero warnings" with a plain `./mvnw clean verify` and grep `[WARNING]`.
   The only expected ones are that PMD line and the skipped test of `junit` (aborted on purpose).
+- `26-java25` compiles with `-Xlint:-preview`: preview is the section's topic, and `@SuppressWarnings("preview")`
+  cannot reach imports or classes compiled with preview. Every other `-Xlint` check stays on.
 - `12-data` declares `spotbugs-annotations` and `error_prone_annotations` as `provided`: JDBI's classes use them, and
   without the jars javac warns "Cannot find annotation method".
 

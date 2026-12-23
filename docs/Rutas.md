@@ -45,7 +45,7 @@ La fase en que se completa cada ruta está en [`CHECKLIST.md`](../CHECKLIST.md#r
 | [2 · Lenguaje moderno](#2--lenguaje-moderno) | La base de todas las demás: de Java 8 a 21 | `tutorials`, `01`, `02` | ✅ |
 | [3 · Concurrencia a fondo](#3--concurrencia-a-fondo) | Quien escribe código concurrente | `02`, `03`, `09`, `26` | ✅ |
 | [4 · JVM y diagnóstico](#4--jvm-y-diagnóstico) | Rendimiento, memoria, GC e incidentes en producción | `tutorials`, `04`, `05`, `22`, `26` | ⬜️ (B1–B12) |
-| [5 · Backend sin framework](#5--backend-sin-framework) | Entender lo que Spring hace por debajo | `03`, `05`, `11`, `12`, `13`, `15` | ⬜️ (B2–B9) |
+| [5 · Backend sin framework](#5--backend-sin-framework) | Entender lo que Spring hace por debajo | `03`, `05`, `11`, `12`, `13`, `15` | ✅ |
 | [6 · Build, empaquetado y herramientas](#6--build-empaquetado-y-herramientas) | Quien mantiene builds y pipelines | `tutorials`, `06`, `07`, `17`–`21`, `24` | ⬜️ (B1–B11) |
 | [7 · Diseño, pruebas y calidad](#7--diseño-pruebas-y-calidad) | Revisiones de código y diseño | `15`, `16`, `17`, Effective Java | ✅ |
 | [8 · Legacy y migraciones](#8--legacy-y-migraciones) | Proyectos en 8 u 11, `javax`, JUnit 4, Ant | `07`, `11`, `16`, `20`, `23` | ✅ |
@@ -135,7 +135,7 @@ logging.
 | 2 | `reflection`, `annotations`, `mapping` | Núcleo + ⚡ de `reflection` / `annotations` (mini DI) |
 | 3 | `httpraw`, `servlets` | Núcleo + ⚡ (mini servlet container) |
 | 4 | `persistence`, `dataaccess` | Núcleo + ⚡ de `persistence` |
-| 5 | `logging` **(B8)** | Núcleo |
+| 5 | `logging` | Núcleo |
 | 6 | `03 · resilience` y `15 · architecture` | Núcleo + ⚡ de `architecture` |
 
 **Al terminar:** un servicio hexagonal con adaptadores HTTP y JDBC, sin framework, y las respuestas sobre

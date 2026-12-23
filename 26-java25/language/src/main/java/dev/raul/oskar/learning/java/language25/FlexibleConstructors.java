@@ -16,6 +16,7 @@ public final class FlexibleConstructors {
     public static class Product {
         private final String label;
 
+        @SuppressWarnings("this-escape") // a propósito: es el problema que los constructores flexibles alivian
         public Product(String sku) {
             this.label = describe(sku);
         }

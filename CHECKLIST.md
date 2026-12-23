@@ -52,8 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 5 · Backend: `13 · logging`, la última de la ruta.
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 6 · Build: `06 · jar`.
+La ruta 5 quedó completa (tag `ruta-5`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
+abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -237,8 +238,8 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 | 3 | [2 · Lenguaje](docs/Rutas.md#2--lenguaje-moderno) | 7 | `clibuild`, `decompile`, `datetime`, `io`, `serialization`, `language25`, `apis25` | B1, B3 | ✅ |
 | 4 | [8 · Legacy](docs/Rutas.md#8--legacy-y-migraciones) | 5 | `modules`, `servlets`, `junit`, `ant`, `versions` | — | ✅ |
 | 5 | [7 · Diseño](docs/Rutas.md#7--diseño-pruebas-y-calidad) | 7 | `peaa`, `architecture`, `mockito`, `testingtools`, `pitest`, `coverage`, `codequality` | B9 | ✅ |
-| 6 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework) | 6 | `reflection`, `annotations`, `mapping`, `httpraw`, `dataaccess`, `logging` | — | 🟡 |
-| 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | ⬜️ |
+| 6 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework) | 6 | `reflection`, `annotations`, `mapping`, `httpraw`, `dataaccess`, `logging` | — | ✅ |
+| 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | 🟡 |
 | 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | ⬜️ |
 | 9 | [10 · Completa](docs/Rutas.md#10--completa) | 12 + 🐉 | Las 12 de la decisión 21 (`08-jdk-apis`, `10-gui`, `apache`, `annotationprocessing`, `codegen`) y el jefe final | B6, B7, B8, B12 | ⬜️ |
 
@@ -294,7 +295,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`10-gui`](#10-gui) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
 | [`11-web`](#11-web) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B8 | `LISTO` |
 | [`12-data`](#12-data) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B8 | `LISTO` |
-| [`13-logging`](#13-logging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
+| [`13-logging`](#13-logging) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B8 | `LISTO` |
 | [`14-libraries`](#14-libraries) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
 | [`15-design`](#15-design) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
 | [`16-testing`](#16-testing) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
@@ -467,7 +468,7 @@ Logging.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 54 | `logging` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
+| 54 | `logging` | ✅ | ✅ 22 | ✅ 25 | ✅ enunciado | ✅ | B8 | `LISTO` |
 
 ### 14-libraries
 
@@ -759,3 +760,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 5: lección `mapping` (entidad, valor y `@Data` con Lombok; `ProductMapper` de MapStruct con su error de compilación por campo sin mapear; ModelMapper que copia centavos como pesos; Jackson `convertValue`; 14 pruebas; 25 ejercicios + ⚡; guía). Lombok, MapStruct, ModelMapper y Jackson 3 fijados.
 - **2026-12-23** · Ruta 5: lección `httpraw` (`HttpParser` y `HttpResponse` a mano, `RawServer` sobre `ServerSocket` con keep-alive y executor intercambiable, `JdkServers` con `HttpServer` y `SimpleFileServer`; 9 pruebas, con 100 peticiones lentas en pool frente a hilos virtuales; 25 ejercicios + ⚡ mini servlet container; guía). `11-web` completa.
 - **2026-12-23** · Ruta 5: lección `dataaccess` (`Catalog` con JDBC, JDBI, MyBatis y jOOQ, el SQL de cada uno anotado por un `DataSource` proxy; HikariCP y Flyway con dos migraciones; 18 pruebas; 25 ejercicios + ⚡; guía). `12-data` completa. Al revisar sin `-q` aparecieron avisos de compilación que `-q` escondía: arreglados en `generics` (`HeapPollution`), `victims` (`VictimsTest`), `persistence` (`SqlCounter`) y `mapping`; la regla quedó en `CLAUDE.md`.
+- **2026-12-23** · Ruta 5 · Backend completa: lección `logging` (cuatro módulos: `jul`, `logback`, `log4j2` y `conflicts` con classpaths rotos en JVMs hijas; 22 pruebas; 25 ejercicios + ⚡ fachada propia; guía). SLF4J, Logback, Log4j 2 y Commons Logging fijados. Con JDK 25 y sin `-q` aparecieron los avisos de preview de `26-java25` (ahora `-Xlint:-preview`) y un `this-escape` intencional en `language25`. Tag `ruta-5`.

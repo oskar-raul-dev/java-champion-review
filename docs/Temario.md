@@ -1424,7 +1424,7 @@ uno necesita su propio classpath.
 ### 13 · `logging` — Logging desde el principio y por dentro
 
 **Pregunta:** ¿Cómo funciona el logging en Java y por qué hay tantas librerías?
-**Lección:** 54 de 79 · **Sección:** `13-logging` · **Fase:** B8 · **Estado:** pendiente
+**Lección:** 54 de 79 · **Sección:** `13-logging` · **Fase:** B8 · **Estado:** listo · **Guía:** [`01-logging.md`](lessons/13-logging/01-logging.md)
 **⚡:** Fachada de logging propia: providers por `ServiceLoader`, appender asíncrono con ring buffer, MDC que sobrevive a pools e hilos virtuales, comparada con Logback y Log4j 2
 
 **Historia, porque explica el desorden actual:**
@@ -2399,7 +2399,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 54 | `logging` | Fachada de logging propia: providers por `ServiceLoader`, appender asíncrono con ring buffer, MDC que sobrevive a pools e hilos virtuales, comparada con Logback y Log4j 2 | — | B8 | pendiente |
+| 54 | `logging` | Fachada de logging propia: providers por `ServiceLoader`, appender asíncrono con ring buffer, MDC que sobrevive a pools e hilos virtuales, comparada con Logback y Log4j 2 | 25 | B8 | listo |
 
 **`14-libraries`**
 
