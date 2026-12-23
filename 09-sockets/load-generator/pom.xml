@@ -16,4 +16,16 @@
     <properties>
         <lesson>sockets.loadgenerator</lesson>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>dev.raul.oskar.learning.java</groupId>
+            <artifactId>sockets-client</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>dev.raul.oskar.learning.java</groupId>
+            <artifactId>sockets-server</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
 </project>

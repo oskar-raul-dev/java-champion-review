@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 3 · Concurrencia: `09 · sockets`.
-`03-concurrency` quedó completa (B4 lista para cerrarse). La revisión del piloto con el usuario
-([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 3 · Concurrencia: `26 · concurrency25`
+(JDK 25). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -291,7 +290,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
 | [`07-modules`](#07-modules) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
 | [`08-jdk-apis`](#08-jdk-apis) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
-| [`09-sockets`](#09-sockets) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
+| [`09-sockets`](#09-sockets) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B7 | `LISTO` |
 | [`10-gui`](#10-gui) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
 | [`11-web`](#11-web) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
 | [`12-data`](#12-data) | ✅ | ✅ Maven | 🟡 1/2 | 🟡 1/2 | 🟡 1/2 | ➖ | B8 | `EN CREACIÓN` |
@@ -432,7 +431,7 @@ Sockets: cliente-servidor frente a I/O asíncrono.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 46 | `sockets` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
+| 46 | `sockets` | ✅ | ✅ 33 | ✅ 25 | ✅ enunciado | ✅ | B7 | `LISTO` |
 
 ### 10-gui
 
@@ -734,3 +733,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 3: lección `generics` (`Erasure`, `Variance`, `HeapPollution`, `TypeTokens`, `Bounds`; 17 pruebas; 25 ejercicios + ⚡ contenedor tipado; guía). El bloque común de lenguaje queda completo.
 - **2026-12-23** · Ruta 3: lección `concurrentcollections` (`WordCounts`, `ComputeTraps`, `Iteration`, `Queues`; 13 pruebas, estables en tres corridas; 25 ejercicios + ⚡ inventario concurrente; guía).
 - **2026-12-23** · Ruta 3: lección `resilience` (`Timeouts` con un proveedor mudo, `Retry`, `CircuitBreaker`, `Bulkheads`, `StaleCache`; 11 pruebas; 25 ejercicios + ⚡ mini Resilience4j; guía). `03-concurrency` completa: B4 cerrada, tag `phase-b4`.
+- **2026-12-23** · Ruta 3: lección `sockets` (cuatro módulos: `Frames`/`FrameDecoder`, los seis modelos de servidor, `EchoClient`, `LoadGenerator`; 33 pruebas, estables en tres corridas; 25 ejercicios + ⚡ chat en los seis modelos; guía).

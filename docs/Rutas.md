@@ -105,7 +105,7 @@ El modelo de memoria, las primitivas, los pools, los hilos virtuales y la resili
 |---|---|---|
 | 1 | [Bloque común](#bloque-común-de-lenguaje), más `immutability` | Núcleo |
 | 2 | Las 7 lecciones de `03-concurrency`, en orden | Todo |
-| 3 | `09 · sockets` (los seis modelos de servidor) **(B7)** | Núcleo + ⚡ |
+| 3 | `09 · sockets` (los seis modelos de servidor) | Núcleo + ⚡ |
 | 4 | `26 · concurrency25` (scoped values, structured concurrency) **(B12)** | Núcleo |
 
 **Al terminar:** el ⚡ de `concurrencyproblems` (ascensores) y el de `sockets` (C10K) están a tu alcance.

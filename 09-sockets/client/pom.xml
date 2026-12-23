@@ -16,4 +16,11 @@
     <properties>
         <lesson>sockets.client</lesson>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>dev.raul.oskar.learning.java</groupId>
+            <artifactId>sockets-protocol</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
 </project>

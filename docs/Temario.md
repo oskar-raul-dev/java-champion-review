@@ -1118,7 +1118,7 @@ ejecutables de cliente y servidor.
 ### 09 · `sockets` — Cliente-servidor bloqueante frente a I/O asíncrono
 
 **Pregunta:** ¿Hilo por conexión, NIO, AIO o hilos virtuales?
-**Lección:** 46 de 79 · **Sección:** `09-sockets` · **Fase:** B7 · **Estado:** pendiente
+**Lección:** 46 de 79 · **Sección:** `09-sockets` · **Fase:** B7 · **Estado:** listo · **Guía:** [`01-sockets.md`](lessons/09-sockets/01-sockets.md)
 **⚡:** Chat con protocolo binario propio en los seis modelos de servidor, con generador de carga y tabla C10K de hilos, memoria y p99
 
 El mismo servidor (eco, luego un chat con protocolo propio) escrito en cada modelo y medido con miles de
@@ -2371,7 +2371,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 46 | `sockets` | Chat con protocolo binario propio en los seis modelos de servidor, con generador de carga y tabla C10K de hilos, memoria y p99 | — | B7 | pendiente |
+| 46 | `sockets` | Chat con protocolo binario propio en los seis modelos de servidor, con generador de carga y tabla C10K de hilos, memoria y p99 | 25 | B7 | listo |
 
 **`10-gui`**
 

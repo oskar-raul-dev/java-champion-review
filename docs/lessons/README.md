@@ -102,3 +102,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`unittesting` — Pruebas unitarias desde el primer día](01-unit-testing/01-unittesting.md) | 26 | 25 |
+
+### `09-sockets`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`sockets` — Cliente-servidor bloqueante frente a I/O asíncrono](09-sockets/01-sockets.md) | 33 | 25 |
