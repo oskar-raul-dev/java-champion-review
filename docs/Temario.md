@@ -647,7 +647,7 @@ Concurrencia. **Build:** nivel 1 · **Fase:** B4 · 7 lecciones.
 ### 03 · `executors` — Pools y `CompletableFuture`
 
 **Pregunta:** ¿Cómo funcionan los pools y `CompletableFuture`?
-**Lección:** 23 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**Lección:** 23 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** listo · **Guía:** [`04-executors.md`](lessons/03-concurrency/04-executors.md)
 **⚡:** Thread pool propio con work stealing
 **🎯 Prioritaria** (ruta corta): `ThreadPoolExecutor` core/max/cola paso a paso, tamaño de pools y `CompletableFuture`
 
@@ -2318,7 +2318,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 20 | `jmm` 🎯 | Pruebas jcstress que demuestran reordenamientos reales | 25 | B4 | listo |
 | 21 | `locks` 🎯 | Pruebas jcstress que demuestran reordenamientos reales | 25 | B4 | listo |
 | 22 | `concurrentcollections` | Inventario concurrente de la tienda: reservas y liberaciones de stock con `ConcurrentHashMap.compute`, sin sobreventa bajo 64 hilos, comparado con `synchronizedMap` y con una versión rota de check-then-act que la prueba atrapa | — | B4 | pendiente |
-| 23 | `executors` 🎯 | Thread pool propio con work stealing | — | B4 | pendiente |
+| 23 | `executors` 🎯 | Thread pool propio con work stealing | 25 | B4 | listo |
 | 24 | `loom` 🎯 | Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga | — | B4 | pendiente |
 | 25 | `concurrencyproblems` 🎯 | **Ascensores**: 10 pisos, N cabinas, despachador single-writer, fallas de cabina y prueba de carga que demuestre que ninguna petición se atiende dos veces | — | B4 | pendiente |
 | 26 | `resilience` | Mini Resilience4j: timeout, retry con jitter, circuit breaker y bulkhead componibles, con un proveedor lento simulado y métricas | — | B4 | pendiente |

@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 10 (`03 · executors`): las 18 entradas de
+👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 11 (`03 · loom`): las 18 entradas de
 la ruta corta, con `strings` (lista) como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
@@ -216,7 +216,7 @@ ajuste con ella se aplica a las siguientes.
 | 7 | `02 · functional` | B3 | — | ✅ |
 | 8 | `03 · jmm` | B4 | — | ✅ |
 | 9 | `03 · locks` | B4 | — | ✅ |
-| 10 | `03 · executors` | B4 | — | ⬜️ |
+| 10 | `03 · executors` | B4 | — | ✅ |
 | 11 | `03 · loom` | B4 | — | ⬜️ |
 | 12 | `03 · concurrencyproblems` | B4 | — | ⬜️ |
 | 13 | `04 · memory` | B5 | JOL | ⬜️ |
@@ -262,7 +262,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 1/6 | 🟡 1/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B2 | `PENDIENTE` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 6/12 | 🟡 6/12 | 🟡 6/12 | ➖ | B2, B3 | `EN CREACIÓN` |
-| [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | 🟡 2/7 | 🟡 2/7 | 🟡 2/7 | ➖ | B4 | `EN CREACIÓN` |
+| [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | 🟡 3/7 | 🟡 3/7 | 🟡 3/7 | ➖ | B4 | `EN CREACIÓN` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B5 | `PENDIENTE` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -344,7 +344,7 @@ Concurrencia.
 | 20 | `jmm` | ✅ | ✅ 13 | ✅ 25 | ➡️ `locks` | ✅ | B4 | `LISTO` |
 | 21 | `locks` | ✅ | ✅ 19 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 22 | `concurrentcollections` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
-| 23 | `executors` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
+| 23 | `executors` | ✅ | ✅ 16 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 24 | `loom` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
 | 25 | `concurrencyproblems` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
 | 26 | `resilience` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
@@ -680,3 +680,8 @@ Radar de Java 22 a 25.
   función de `updateAndGet` que se repite) y `Deadlocks` (provocado, detectado con `ThreadMXBean` y deshecho con
   `lockInterruptibly`); `LocksTest` con 19 pruebas, estables en tres corridas; `Exercises.md` con 25 ejercicios (6 🎯,
   6 🎤) y el ⚡ de jcstress que cierra `jmm` y `locks`; guía `02-locks.md` (8 apartados, 11 enlaces). 265 pruebas.
+- **2026-12-22** · **RC 10 · `executors` lista**: `PoolGrowth` (el orden real de crecimiento, verificado paso a
+  paso: core → cola → max → rechazo), `Pools` (`submit` que esconde, inanición por subtareas que `ThreadMXBean` no
+  ve, la tarea periódica que muere, apagado ordenado), `Futures` y `Sizing`; `ExecutorsTest` con 16 pruebas, estables
+  en tres corridas; `Exercises.md` con 25 ejercicios (6 🎯, 6 🎤) y el ⚡ del pool con work stealing; guía
+  `04-executors.md` (10 apartados, 8 enlaces). 281 pruebas.

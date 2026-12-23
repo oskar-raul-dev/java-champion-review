@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 265 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 190 de las lecciones); con JDK 25
+Estado actual: 281 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 206 de las lecciones); con JDK 25
 se suman las 5 de humo de `26-java25`. Verificado el 22 de diciembre de 2026.
 
 ## Índice de secciones
@@ -84,7 +84,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`tutorials/`](tutorials/) | [Tutoriales de herramientas del JDK](docs/Temario.md#tutorials) | 0 · sin build | `01-jshell`, `02-clibuild`, `03-decompile`, `04-clidiagnostics`, `05-clidebug`, `06-climisc` | 🟡 1 de 6 (fase B1, B5) |
 | [`01-unit-testing/`](01-unit-testing/) | [Pruebas unitarias desde el día uno](docs/Temario.md#01-unit-testing) | 1 · Maven simple | `unittesting` | ⬜️ fase B2 |
 | [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | 🟡 6 de 12 (fase B2, B3) |
-| [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | 🟡 2 de 7 (fase B4) |
+| [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | 🟡 3 de 7 (fase B4) |
 | [`04-jvm-internals/`](04-jvm-internals/) | [La JVM por dentro](docs/Temario.md#04-jvm-internals) | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | ⬜️ fase B5 |
 | [`05-metaprogramming/`](05-metaprogramming/) | [Metaprogramación](docs/Temario.md#05-metaprogramming) | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | ⬜️ fase B6 |
 | [`06-packaging/`](06-packaging/) | [Empaquetado: el JAR por dentro](docs/Temario.md#06-packaging) | 3 · empaquetado | `jar` | ⬜️ fase B6 |
@@ -140,6 +140,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 16 | [`functional`](docs/lessons/02-language/09-functional.md) | Lambdas en bytecode, `Optional`, pereza de los streams, `Spliterator`, colectores, parallel streams y el common pool | 25 | 03, 08, 12, 15, 18, 21 |
 | 20 | [`jmm`](docs/lessons/03-concurrency/01-jmm.md) | Atomicidad, visibilidad y orden, happens-before, `volatile`, publicación segura, DCL, `VarHandle`, cómo probar concurrencia | 25 | 01, 04, 08, 11, 15, 18 |
 | 21 | [`locks`](docs/lessons/03-concurrency/02-locks.md) | `synchronized` frente a `ReentrantLock`, `wait` en `while`, `ReadWriteLock` y `StampedLock`, sincronizadores, CAS y ABA, deadlock y thread dumps | 25 | 02, 06, 10, 13, 17, 21 |
+| 23 | [`executors`](docs/lessons/03-concurrency/04-executors.md) | Cómo crece `ThreadPoolExecutor`, rechazo y contrapresión, excepciones perdidas, inanición, `CompletableFuture`, dimensionar pools | 25 | 01, 05, 09, 12, 16, 19 |
 
 Lo que cubre cada una de las 79 entradas ya está en el [temario](docs/Temario.md#mapa-general), y su fase en
 [`CHECKLIST.md`](CHECKLIST.md#lecciones).
@@ -211,6 +212,8 @@ como en el curso de Kotlin:
   frente a `LongAdder`), 15 (reordenamiento de Dekker), 18 (caché con publicación segura).
 - `locks`: 02 (`synchronized` frente a `ReentrantLock`), 06 (deadlock en un thread dump), 10 (subir de lectura a
   escritura), 13 (CAS y `updateAndGet`), 17 (orden global de locks), 21 (reservas sin sobreventa a fondo).
+- `executors`: 01 (core 5, max 10, cola acotada), 05 (`submit` se traga la excepción), 09 (inanición por
+  subtareas), 12 (plazos), 16 (dimensionar pools), 19 (parallel streams frente a `CompletableFuture`).
 
 No hace falta hacer el curso entero: [`docs/Rutas.md`](docs/Rutas.md) propone 10 recorridos según el objetivo
 (corta para entrevista, lenguaje moderno, concurrencia, JVM y diagnóstico, backend sin framework, build, diseño,

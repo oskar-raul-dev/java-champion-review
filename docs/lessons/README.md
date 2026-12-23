@@ -62,3 +62,4 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 |---|---|---|---|
 | 01 | [`jmm` — Java Memory Model](03-concurrency/01-jmm.md) | 13 | 25 |
 | 02 | [`locks` — Sincronización](03-concurrency/02-locks.md) | 19 | 25 |
+| 04 | [`executors` — Pools y `CompletableFuture`](03-concurrency/04-executors.md) | 16 | 25 |
