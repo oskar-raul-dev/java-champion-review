@@ -104,7 +104,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`19-gradle/`](19-gradle/) | [Gradle](docs/Temario.md#19-gradle) | 4 · Gradle | `gradle`, `gradleadvanced` | ✅ 2 de 2 (fase B10) |
 | [`20-ant/`](20-ant/) | [Apache Ant](docs/Temario.md#20-ant) | 4 · Ant | `ant` | ✅ 1 de 1 (fase B10) |
 | [`21-docs/`](21-docs/) | [Documentación](docs/Temario.md#21-docs) | 4 · herramientas | `javadoc` | ✅ 1 de 1 (fase B10) |
-| [`22-cli-labs/`](22-cli-labs/) | [Labs de CLI](docs/Temario.md#22-cli-labs) | 5 · CLI | — (apps víctima y scripts) | 🟡 apps víctima (fase B5) |
+| [`22-cli-labs/`](22-cli-labs/) | [Labs de CLI](docs/Temario.md#22-cli-labs) | 5 · CLI | — (apps víctima y scripts) | ✅ apps víctima (fase B5) |
 | [`23-legacy-jdks/`](23-legacy-jdks/) | [Versiones y migraciones](docs/Temario.md#23-legacy-jdks) | 5 · CLI | `versions` | ✅ 1 de 1 (fase B11) |
 | [`24-ci/`](24-ci/) | [Integración continua](docs/Temario.md#24-ci) | 5 · Docker | `jenkins` | ✅ 1 de 1 (fase B11) |
 | [`25-interview/`](25-interview/) | [Remate de entrevista](docs/Temario.md#25-interview) | 1 · Maven simple | `livecoding` | ✅ 1 de 1 (fase B11) |

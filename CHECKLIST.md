@@ -15,13 +15,13 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 | Pieza | Listo | Estado | Notas |
 |---|---|---|---|
-| Repositorio git | ✅ | `LISTO` | Rama `main`, usuario local `Oskar Raúl Dev`; commits `5880ee9`, `d016c39` y `14e2da7` (cierre de la fase A); sin remoto ni tags |
+| Repositorio git | ✅ | `LISTO` | Rama `main`, usuario local `Oskar Raúl Dev`; un commit por tanda y tags al cerrar cada fase (`phase-bN`) y cada ruta (`ruta-N`, `rc-ruta-corta`); sin remoto |
 | `.gitignore` del ecosistema Java/JVM | ✅ | `LISTO` | Maven, Gradle, Ant, Kotlin, Groovy, Scala, IDEs, dumps de la JVM; `!core/` para el módulo de `05-metaprogramming` |
 | `.sdkmanrc` (JDK 21 Zulu, base del curso) | ✅ | `LISTO` | `sdk env` en la raíz; `26-java25/.sdkmanrc` con JDK 25 |
 | Maven 3.10.0 por Maven Wrapper 3.3.4 (raíz, `06-packaging`, `09-sockets`) | ✅ | `LISTO` | `./mvnw verify` en verde |
 | `pom.xml` agregador sin herencia | ✅ | `LISTO` | 22 proyectos Maven en `<modules>`; `26-java25` entra con el profile `java25` (JDK 25) |
 | Gradle Wrapper 9.9.0 (`19-gradle/mirror`, `groovy`, `extensions`) | ✅ | `LISTO` | `./gradlew build` en verde |
-| `20-ant/build.xml` base | ✅ | `LISTO` | Solo el target `info`; Ant no está instalado: `sdk install ant` |
+| `20-ant/build.xml` base | ✅ | `LISTO` | Completo desde la lección `ant` (ruta 8); Ant 1.10.18 con SDKMAN |
 | Proyecto de IntelliJ (`.idea/`) | ✅ | `LISTO` | Maven (raíz + `26-java25`) + 3 Gradle enlazados + Ant; SDK `zulu-21`; los módulos de `26-java25` necesitan JDK 25 |
 | Workspace de VS Code | ✅ | `LISTO` | `java-champion-review.code-workspace` (ignorado por git: configuración personal) |
 | Run configurations compartidas (`.run/`) | ⬜️ | `PENDIENTE` | Se agregan con cada lección que necesite flags |
@@ -29,10 +29,10 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | `CHECKLIST.md` | ✅ | `LISTO` | Este archivo: infraestructura, fases A y B, secciones, lecciones y bitácora |
 | `CLAUDE.md` | ✅ | `LISTO` | Guía para Claude Code con la estructura del de Kotlin: documentos y qué es dueño de qué, reglas de sincronía, idioma, versiones, comandos, arquitectura, ejercicios, agregar una lección, trampas y git |
 | `docs/Temario.md` | ✅ | `LISTO` | Las 79 entradas con pregunta, número, fase, estado y ⚡ (las 79 definidas), las 17 lecciones 🎯; mapa por sección y trazabilidad. Cerrado con B0 (tag `phase-b0`); crece con el estado de cada lección |
-| `docs/Decisions.md` | ✅ | `LISTO` | Decisiones del curso con su fecha (1 a 20 y 22 resueltas); pendiente la 21 (lecciones fuera de las rutas), con su propuesta |
+| `docs/Decisions.md` | ✅ | `LISTO` | Decisiones del curso con su fecha (1 a 23, todas resueltas) |
 | `docs/Casos.md` | ✅ | `LISTO` | El caso común, la Tienda (decisión 14): convenciones (`Money`, tiempo, ids), entidades, flujo, invariantes, datos y qué usa cada lección |
 | `docs/Versions.md` | ✅ | `LISTO` | Versiones de la base y de las JDK; qué se fija en cada fase y cómo actualizar |
-| `docs/Rutas.md` | ✅ | `LISTO` | 10 rutas de estudio por objetivo; se actualiza al nacer cada lección (sus marcas **(Bn)**). Revisada el 2026-12-22 ([rutas y fases](#rutas-y-fases)) |
+| `docs/Rutas.md` | ✅ | `LISTO` | 11 rutas de estudio por objetivo; se actualiza al nacer cada lección (sus marcas **(Bn)**). Revisada el 2026-12-23 ([rutas y fases](#rutas-y-fases)) |
 | `docs/LegacyJdks.md` | ✅ | `LISTO` | Qué trajo cada LTS de 6 a 25, las JDK instaladas y cómo correrlas |
 | `docs/EffectiveJava.md` | ✅ | `LISTO` | Los 90 ítems mapeados a lecciones |
 | `docs/lessons/` (guías de estudio) | 🟡 | `EN CREACIÓN` | Índice, reglas y plantilla; las guías nacen con cada lección (la primera, `strings`); `scripts/check-guide-links.sh` |
@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 10 · Completa: las 12 lecciones de la decisión 21 y el 🐉.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), `05 · annotationprocessing` y `codegen` (cierran B6), después la ruta 11 · El JDK a fondo y el 🐉.
 La ruta 4 quedó completa (tag `ruta-4`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
 abierta y no bloquea.
 
@@ -64,13 +64,13 @@ abierta y no bloquea.
 | B3 · Lenguaje | El resto de `02-language` | 11 | B2 | — | ✅ 2026-12-23 (tag `phase-b3`) |
 | B4 · Concurrencia | `03-concurrency` | 7 | B3 | jcstress (solo para el ⚡ de `locks`, al resolverlo) | ✅ 2026-12-23 (tag `phase-b4`) |
 | B5 · JVM y diagnóstico | `04-jvm-internals`, tutoriales `04-clidiagnostics`, `05-clidebug`, `06-climisc` y las apps víctima de `22-cli-labs` | 8 | B3 | JOL, ASM; herramientas externas (decisión 12) | ✅ 2026-12-23 (tag `phase-b5`) |
-| B6 · Metaprogramación, JAR y módulos | `05-metaprogramming`, `06-packaging`, `07-modules` | 8 | B5 | ByteBuddy, Lombok, MapStruct, JavaPoet, plugins de empaquetado | ⬜️ |
+| B6 · Metaprogramación, JAR y módulos | `05-metaprogramming`, `06-packaging`, `07-modules` | 8 | B5 | ByteBuddy, Lombok, MapStruct, JavaPoet, plugins de empaquetado | 🟡 6 de 8: faltan `annotationprocessing` y `codegen` |
 | B7 · APIs del JDK, sockets y GUI | `08-jdk-apis`, `09-sockets`, `10-gui` | 10 | B4 | OpenJFX | ⬜️ |
 | B8 · Web, datos, logging y librerías | `11-web`, `12-data`, `13-logging`, `14-libraries` | 6 | B6 | Servlet API, Tomcat, Jetty, drivers JDBC, Hibernate, JDBI, MyBatis, jOOQ, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika; PostgreSQL y MySQL en Docker | ⬜️ |
 | B9 · Diseño, testing y calidad | `15-design`, `16-testing`, `17-quality` | 10 | B3 | JUnit 4, Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless | ✅ 2026-12-23 (tag `phase-b9`) |
 | B10 · Build y documentación | `18-maven`, `19-gradle`, `20-ant`, `21-docs` | 6 | B9 | Maven Plugin API, Ant, Ivy | ✅ 2026-12-23 (tag `phase-b10`) |
 | B11 · Legacy, CI y entrevista | `23-legacy-jdks`, `24-ci`, `25-interview` | 3 | B10 | Toolchains de Maven, imágenes de Jenkins | ✅ 2026-12-23 (tag `phase-b11`) |
-| B12 · Radar y cierre | `26-java25` y el 🐉 (intérprete de bytecode) | 5 + 🐉 | B5, B11 | — | ⬜️ |
+| B12 · Radar y cierre | `26-java25` y el 🐉 (intérprete de bytecode) | 5 + 🐉 | B5, B11 | — | 🟡 las 5 lecciones listas; falta el 🐉 |
 
 **Total:** 79 entradas (6 tutoriales y 73 lecciones) y el 🐉. Las versiones se fijan en
 [`docs/Versions.md`](docs/Versions.md) al empezar cada fase, sin subir nada que ya esté fijado. Son del orden de
@@ -139,7 +139,7 @@ Hallazgos de la revisión:
 
 - **Lecciones fuera de toda ruta salvo la completa:** las seis de `08-jdk-apis` (`imaging`, `sound`, `networking`,
   `security`, `xmltext`, `platform`), las tres de `10-gui`, `14 · apache`, `annotationprocessing` y `codegen` (12
-  lecciones; B6 a B8). Queda como **decisión 21** en [`docs/Decisions.md`](docs/Decisions.md#pendientes).
+  lecciones; B6 a B8). Resuelto el 2026-12-23 con la **decisión 21** ([`docs/Decisions.md`](docs/Decisions.md)): ruta 11 y paso opcional de la 5.
 - **La ruta corta (la prioritaria para entrevistas) se completa hasta B9**, porque `persistence` (B8) y `solid` /
   `gof` (B9) dependen de metaprogramación y diseño. Es consecuencia de la decisión 9, no un error; sus pasos 1 a 4 ya
   sirven al cerrar B5.
@@ -241,7 +241,9 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 | 6 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework) | 6 | `reflection`, `annotations`, `mapping`, `httpraw`, `dataaccess`, `logging` | — | ✅ |
 | 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | ✅ |
 | 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | ✅ |
-| 9 | [10 · Completa](docs/Rutas.md#10--completa) | 12 + 🐉 | Las 12 de la decisión 21 (`08-jdk-apis`, `10-gui`, `apache`, `annotationprocessing`, `codegen`) y el jefe final | B6, B7, B8, B12 | 🟡 |
+| 9 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework), su paso opcional | 2 | `annotationprocessing`, `codegen` | B6 | ⬜️ |
+| 10 | [11 · El JDK a fondo](docs/Rutas.md#11--el-jdk-a-fondo) | 10 | `apache`, `security`, `networking`, `xmltext`, `platform`, `imaging`, `sound`, `awt`, `swing`, `javafx` | B7, B8 | ⬜️ |
+| 11 | [10 · Completa](docs/Rutas.md#10--completa) | 🐉 | El jefe final: intérprete de bytecode | B12 | ⬜️ |
 
 Notas:
 
@@ -259,11 +261,11 @@ Los tres tutoriales de inicio, en orden; cada uno es una tanda. El formato está
 
 | Paso | Qué | Estado |
 |---|---|---|
-| 1 | Instalar y fijar los decompiladores (Vineflower, CFR, Procyon) en `docs/Versions.md` (decisión 12) | ⬜️ |
+| 1 | Instalar y fijar los decompiladores (Vineflower, CFR) en `docs/Versions.md` (decisión 12) | ✅ (ruta 2) |
 | 2 | `01-jshell`: `README.md`, ejemplos (`…tutorials.jshell`), `Exercises.md` con su ⚡ y `check.sh` en verde | ✅ (RC 2) |
-| 3 | `02-clibuild`: lo mismo; el ⚡ arma la tienda sin Maven (`jlink`, `jpackage`) | ⬜️ |
-| 4 | `03-decompile`: lo mismo; depende del paso 1 | ⬜️ |
-| 5 | Sincronía (índice de `tutorials/README.md`, temario, README, este checklist, marcas **(B1)** de las rutas 1, 2, 4 y 6), `for t in tutorials/0*/check.sh` en verde y tag `phase-b1` | ⬜️ |
+| 3 | `02-clibuild`: lo mismo; el ⚡ arma la tienda sin Maven (`jlink`, `jpackage`) | ✅ (ruta 2) |
+| 4 | `03-decompile`: lo mismo; depende del paso 1 | ✅ (ruta 2) |
+| 5 | Sincronía (índice de `tutorials/README.md`, temario, README, este checklist, marcas **(B1)** de las rutas 1, 2, 4 y 6), `for t in tutorials/0*/check.sh` en verde y tag `phase-b1` | ✅ |
 
 ### B2 en detalle
 
@@ -271,7 +273,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 
 | Paso | Qué | Estado |
 |---|---|---|
-| 1 | Fijar JMH en `docs/Versions.md` y en `02-language/pom.xml` | ⬜️ |
+| 1 | Fijar JMH en `docs/Versions.md` y en `02-language/pom.xml` | ➖ se fija al resolver el ⚡ ([RC](#rc-en-detalle)) |
 | 2 | `01 · unittesting`: código, pruebas, `Exercises.md`, ⚡ (romanos con TDD) y guía `docs/lessons/01-unit-testing/01-unittesting.md` | ✅ (ruta 3) |
 | 3 | `02 · strings` 🎯: código, pruebas, `Exercises.md` con sus 🎯 y 🎤, ⚡ (pool de interning con JMH) y guía `docs/lessons/02-language/02-strings.md` | ✅ (RC 1) |
 | 4 | `scripts/check-guide-links.sh` sin enlaces rotos | ✅ (los 403 de ACM y O'Reilly se revisan a mano) |
@@ -776,3 +778,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 4: lección `agents` (`CountingAgent` con `premain` y `agentmain`, `CountingTransformer` con ASM, `ShopApp` con cuatro modos; 7 pruebas en JVMs hijas: premain, `getObjectSize`, manifiesto inválido, Attach API con el aviso de JEP 451 y sin él, redefinición en caliente; 25 ejercicios + ⚡; guía).
 - **2026-12-23** · Ruta 4: lección `jvm25` (`ObjectSizes`, `AotDemo`, `UnsafeMemory`; 7 pruebas con JDK 25 en JVMs hijas: compact headers, caché AOT, GC, JFR method-timing, `Unsafe` y SecurityManager; 25 ejercicios + ⚡; guía).
 - **2026-12-23** · Ruta 4 · JVM completa: lección `ffm` (`OffHeap` con arenas, segmentos y el struct `point`; `Libc` con `strlen` y `qsort` con upcall; 7 pruebas con JDK 25; 25 ejercicios + ⚡ binding a sqlite3 o zlib; guía). Con JDK 25, `26-java25` suma 53 pruebas. Tag `ruta-4`.
+- **2026-12-23** · Revisión de documentos y **decisión 21 resuelta**: ruta 11 · El JDK a fondo (`08-jdk-apis`, `10-gui`, `apache`) y paso opcional de la ruta 5 (`annotationprocessing`, `codegen`). Corregidos los pasos ya hechos de B1 y B2, el estado de B6 y B12, la infraestructura (tags, Ant) y las marcas (B5), (B10) y (B11) de la ruta 10.

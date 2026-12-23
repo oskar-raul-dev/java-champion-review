@@ -39,8 +39,7 @@ guía es lo que se lee para aprender. Mismo formato que las guías de `kotlin-fo
 
 ### `tutorials` (sin guía: el README de cada tutorial es el recorrido)
 
-[`jshell`](../../tutorials/01-jshell/README.md) (listo) · [`clibuild`](../../tutorials/02-clibuild/README.md) (listo) · [`decompile`](../../tutorials/03-decompile/README.md) (listo) · `clidiagnostics` · [`clidebug`](../../tutorials/05-clidebug/README.md) (listo) · `climisc` (fase B5). Se enlazan aquí
-cuando existan; índice en [`tutorials/README.md`](../../tutorials/README.md).
+[`jshell`](../../tutorials/01-jshell/README.md) (listo) · [`clibuild`](../../tutorials/02-clibuild/README.md) (listo) · [`decompile`](../../tutorials/03-decompile/README.md) (listo) · [`clidiagnostics`](../../tutorials/04-clidiagnostics/README.md) (listo) · [`clidebug`](../../tutorials/05-clidebug/README.md) (listo) · [`climisc`](../../tutorials/06-climisc/README.md) (listo). Índice en [`tutorials/README.md`](../../tutorials/README.md).
 
 Cada sección agrega aquí su tabla cuando escribe su primera lección (`#` es el orden dentro de la sección, el del
 nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md`](../../CHECKLIST.md#rc-en-detalle)).
