@@ -684,7 +684,7 @@ pools?"
 ### 03 · `loom` — Hilos virtuales
 
 **Pregunta:** ¿Qué cambian los hilos virtuales?
-**Lección:** 24 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**Lección:** 24 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** listo · **Guía:** [`05-loom.md`](lessons/03-concurrency/05-loom.md)
 **⚡:** Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga
 **🎯 Prioritaria** (ruta corta): hilos virtuales, pinning y límite de concurrencia con semáforos
 
@@ -2319,7 +2319,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 21 | `locks` 🎯 | Pruebas jcstress que demuestran reordenamientos reales | 25 | B4 | listo |
 | 22 | `concurrentcollections` | Inventario concurrente de la tienda: reservas y liberaciones de stock con `ConcurrentHashMap.compute`, sin sobreventa bajo 64 hilos, comparado con `synchronizedMap` y con una versión rota de check-then-act que la prueba atrapa | — | B4 | pendiente |
 | 23 | `executors` 🎯 | Thread pool propio con work stealing | 25 | B4 | listo |
-| 24 | `loom` 🎯 | Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga | — | B4 | pendiente |
+| 24 | `loom` 🎯 | Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga | 25 | B4 | listo |
 | 25 | `concurrencyproblems` 🎯 | **Ascensores**: 10 pisos, N cabinas, despachador single-writer, fallas de cabina y prueba de carga que demuestre que ninguna petición se atiende dos veces | — | B4 | pendiente |
 | 26 | `resilience` | Mini Resilience4j: timeout, retry con jitter, circuit breaker y bulkhead componibles, con un proveedor lento simulado y métricas | — | B4 | pendiente |
 
