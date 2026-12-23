@@ -908,7 +908,7 @@ Lombok y MapStruct quedan aislados en `mapping/` para no contaminar al resto.
 ### 05 · `mapping` — Lombok, MapStruct y librerías de mapeo
 
 **Pregunta:** ¿Qué generan Lombok y MapStruct y qué alternativa elijo?
-**Lección:** 35 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** pendiente
+**Lección:** 35 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** listo · **Guía:** [`03-mapping.md`](lessons/05-metaprogramming/03-mapping.md)
 **⚡:** Mapper propio en tres sabores (reflexión, `MethodHandle`, generado al compilar) medido con JMH contra MapStruct y ModelMapper
 
 Encaja aquí porque casi todas son procesadores de anotaciones o reflexión: se usan y luego se abren para ver cómo
@@ -2340,7 +2340,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 32 | `reflection` | Mini contenedor de DI con scopes, detección de ciclos y proxies | 25 | B6 | listo |
 | 33 | `annotations` | Mini contenedor de DI con scopes, detección de ciclos y proxies | 25 | B6 | listo |
 | 34 | `annotationprocessing` | Generador de builders y mappers con errores de compilación propios | — | B6 | pendiente |
-| 35 | `mapping` | Mapper propio en tres sabores (reflexión, `MethodHandle`, generado al compilar) medido con JMH contra MapStruct y ModelMapper | — | B6 | pendiente |
+| 35 | `mapping` | Mapper propio en tres sabores (reflexión, `MethodHandle`, generado al compilar) medido con JMH contra MapStruct y ModelMapper | 25 | B6 | listo |
 | 36 | `codegen` | Generador de DTOs y mappers para la tienda a partir de un esquema JSON propio, en dos versiones (JavaPoet emitiendo fuentes y ClassFile API emitiendo bytecode), con pruebas que compilan en memoria lo generado | — | B6 | pendiente |
 | 37 | `agents` | Profiler-agente con ASM que inyecta medición de tiempos y escribe un flame graph | — | B6 | pendiente |
 
