@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 2 · Lenguaje: `T · clibuild`.
-La ruta 3 quedó completa (tag `ruta-3`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
-abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 2 · Lenguaje: `T · decompile`.
+La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -282,7 +281,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 
 | Sección | Estructura | Build base | Código | Pruebas | Ejercicios | Tutorial / docs | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 2/6 | 🟡 2/6 | B1, B5 | `EN CREACIÓN` |
+| [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 3/6 | 🟡 3/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B2 | `LISTO` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 9/12 | 🟡 9/12 | 🟡 9/12 | ➖ | B2, B3 | `EN CREACIÓN` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ✅ 7/7 | ✅ 7/7 | ✅ 7/7 | ➖ | B4 | `LISTO` |
@@ -325,7 +324,7 @@ Tutoriales de herramientas del JDK.
 | # | Tutorial | Ejemplos | `check.sh` | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | 1 | `01-jshell` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B1 | `LISTO` |
-| 2 | `02-clibuild` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B1 | `PENDIENTE` |
+| 2 | `02-clibuild` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B1 | `LISTO` |
 | 3 | `03-decompile` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B1 | `PENDIENTE` |
 | 4 | `04-clidiagnostics` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B5 | `PENDIENTE` |
 | 5 | `05-clidebug` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B5 | `LISTO` |
@@ -736,3 +735,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 3: lección `resilience` (`Timeouts` con un proveedor mudo, `Retry`, `CircuitBreaker`, `Bulkheads`, `StaleCache`; 11 pruebas; 25 ejercicios + ⚡ mini Resilience4j; guía). `03-concurrency` completa: B4 cerrada, tag `phase-b4`.
 - **2026-12-23** · Ruta 3: lección `sockets` (cuatro módulos: `Frames`/`FrameDecoder`, los seis modelos de servidor, `EchoClient`, `LoadGenerator`; 33 pruebas, estables en tres corridas; 25 ejercicios + ⚡ chat en los seis modelos; guía).
 - **2026-12-23** · Ruta 3 · Concurrencia completa: lección `concurrency25` (`RequestContext` con scoped values, `StructuredCheckout`, `PinningGone`; 9 pruebas con JDK 25; 25 ejercicios + ⚡; guía). Tag `ruta-3`.
+- **2026-12-23** · Ruta 2: tutorial `02-clibuild` (README con 9 apartados, ejemplos de una tienda en dos módulos, `check.sh` con 23 comprobaciones, 25 ejercicios + ⚡ construir sin Maven).

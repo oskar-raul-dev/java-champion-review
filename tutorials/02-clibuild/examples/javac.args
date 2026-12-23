@@ -1,0 +1,4 @@
+-d out
+--module-source-path src
+--module shop.domain,shop.app
+-Xlint:all
