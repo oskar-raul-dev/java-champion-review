@@ -104,7 +104,7 @@ El modelo de memoria, las primitivas, los pools, los hilos virtuales y la resili
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | [Bloque común](#bloque-común-de-lenguaje), más `immutability` | Núcleo |
-| 2 | Las 7 lecciones de `03-concurrency`, en orden **(B4)** | Todo |
+| 2 | Las 7 lecciones de `03-concurrency`, en orden | Todo |
 | 3 | `09 · sockets` (los seis modelos de servidor) **(B7)** | Núcleo + ⚡ |
 | 4 | `26 · concurrency25` (scoped values, structured concurrency) **(B12)** | Núcleo |
 
@@ -136,7 +136,7 @@ logging.
 | 3 | `httpraw`, `servlets` **(B8)** | Núcleo + ⚡ (mini servlet container) |
 | 4 | `persistence`, `dataaccess` **(B8)** | Núcleo + ⚡ de `persistence` |
 | 5 | `logging` **(B8)** | Núcleo |
-| 6 | `03 · resilience` **(B4)** y `15 · architecture` **(B9)** | Núcleo + ⚡ de `architecture` |
+| 6 | `03 · resilience` y `15 · architecture` **(B9)** | Núcleo + ⚡ de `architecture` |
 
 **Al terminar:** un servicio hexagonal con adaptadores HTTP y JDBC, sin framework, y las respuestas sobre
 `@Transactional`, N+1 y proxies.

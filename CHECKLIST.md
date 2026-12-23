@@ -52,8 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 3 · Concurrencia: `03 · resilience`.
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 3 · Concurrencia: `09 · sockets`.
+`03-concurrency` quedó completa (B4 lista para cerrarse). La revisión del piloto con el usuario
+([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -61,7 +62,7 @@ La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abie
 | B1 · Tutoriales de inicio | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` con README, ejercicios y `check.sh` | 3 | B0 | Decompiladores (Vineflower o CFR) | ⬜️ |
 | B2 · Pruebas y lección piloto | `01-unit-testing` y `02 · strings`: código, pruebas, ejercicios, ⚡ y la primera guía; valida el formato | 2 | B0 | JMH (el ⚡ de `strings`) | ⬜️ |
 | B3 · Lenguaje | El resto de `02-language` | 11 | B2 | — | ⬜️ |
-| B4 · Concurrencia | `03-concurrency` | 7 | B3 | jcstress | ⬜️ |
+| B4 · Concurrencia | `03-concurrency` | 7 | B3 | jcstress (solo para el ⚡ de `locks`, al resolverlo) | ✅ 2026-12-23 (tag `phase-b4`) |
 | B5 · JVM y diagnóstico | `04-jvm-internals`, tutoriales `04-clidiagnostics`, `05-clidebug`, `06-climisc` y las apps víctima de `22-cli-labs` | 8 | B3 | JOL, ASM; herramientas externas (decisión 12) | ⬜️ |
 | B6 · Metaprogramación, JAR y módulos | `05-metaprogramming`, `06-packaging`, `07-modules` | 8 | B5 | ByteBuddy, Lombok, MapStruct, JavaPoet, plugins de empaquetado | ⬜️ |
 | B7 · APIs del JDK, sockets y GUI | `08-jdk-apis`, `09-sockets`, `10-gui` | 10 | B4 | OpenJFX | ⬜️ |
@@ -284,7 +285,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 2/6 | 🟡 2/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B2 | `LISTO` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 9/12 | 🟡 9/12 | 🟡 9/12 | ➖ | B2, B3 | `EN CREACIÓN` |
-| [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | 🟡 6/7 | 🟡 6/7 | 🟡 6/7 | ➖ | B4 | `EN CREACIÓN` |
+| [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ✅ 7/7 | ✅ 7/7 | ✅ 7/7 | ➖ | B4 | `LISTO` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 2/5 | 🟡 2/5 | 🟡 2/5 | ➖ | B5 | `EN CREACIÓN` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -369,7 +370,7 @@ Concurrencia.
 | 23 | `executors` | ✅ | ✅ 16 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 24 | `loom` | ✅ | ✅ 7 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 | 25 | `concurrencyproblems` | ✅ | ✅ 11 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
-| 26 | `resilience` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
+| 26 | `resilience` | ✅ | ✅ 13 | ✅ 25 | ✅ enunciado | ✅ | B4 | `LISTO` |
 
 ### 04-jvm-internals
 
@@ -732,3 +733,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 3: lección `patterns` (`Switches`, `Payments`, `Orders`, `Expr`; 19 pruebas, con javac en memoria para lo que no compila; 25 ejercicios + ⚡ parte 2 del evaluador; guía).
 - **2026-12-23** · Ruta 3: lección `generics` (`Erasure`, `Variance`, `HeapPollution`, `TypeTokens`, `Bounds`; 17 pruebas; 25 ejercicios + ⚡ contenedor tipado; guía). El bloque común de lenguaje queda completo.
 - **2026-12-23** · Ruta 3: lección `concurrentcollections` (`WordCounts`, `ComputeTraps`, `Iteration`, `Queues`; 13 pruebas, estables en tres corridas; 25 ejercicios + ⚡ inventario concurrente; guía).
+- **2026-12-23** · Ruta 3: lección `resilience` (`Timeouts` con un proveedor mudo, `Retry`, `CircuitBreaker`, `Bulkheads`, `StaleCache`; 13 pruebas; 25 ejercicios + ⚡ mini Resilience4j; guía). `03-concurrency` completa: B4 cerrada, tag `phase-b4`.

@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 504 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 429 de las lecciones); con JDK 25
+Estado actual: 517 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 442 de las lecciones); con JDK 25
 se suman las 5 de humo de `26-java25`. Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
@@ -84,7 +84,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`tutorials/`](tutorials/) | [Tutoriales de herramientas del JDK](docs/Temario.md#tutorials) | 0 · sin build | `01-jshell`, `02-clibuild`, `03-decompile`, `04-clidiagnostics`, `05-clidebug`, `06-climisc` | 🟡 2 de 6 (fase B1, B5) |
 | [`01-unit-testing/`](01-unit-testing/) | [Pruebas unitarias desde el día uno](docs/Temario.md#01-unit-testing) | 1 · Maven simple | `unittesting` | ✅ 1 de 1 (fase B2) |
 | [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | 🟡 9 de 12 (fase B2, B3) |
-| [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | 🟡 6 de 7 (fase B4) |
+| [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | ✅ 7 de 7 (fase B4) |
 | [`04-jvm-internals/`](04-jvm-internals/) | [La JVM por dentro](docs/Temario.md#04-jvm-internals) | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | 🟡 2 de 5 (fase B5) |
 | [`05-metaprogramming/`](05-metaprogramming/) | [Metaprogramación](docs/Temario.md#05-metaprogramming) | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | ⬜️ fase B6 |
 | [`06-packaging/`](06-packaging/) | [Empaquetado: el JAR por dentro](docs/Temario.md#06-packaging) | 3 · empaquetado | `jar` | ⬜️ fase B6 |
@@ -148,6 +148,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 23 | [`executors`](docs/lessons/03-concurrency/04-executors.md) | Cómo crece `ThreadPoolExecutor`, rechazo y contrapresión, excepciones perdidas, inanición, `CompletableFuture`, dimensionar pools | 25 | 01, 05, 09, 12, 16, 19 |
 | 24 | [`loom`](docs/lessons/03-concurrency/05-loom.md) | Hilos virtuales y carriers, pinning en 21 medido, el límite con `Semaphore`, `ThreadLocal`, observabilidad, cuándo no sirven | 25 | 01, 04, 08, 11, 15, 19 |
 | 25 | [`concurrencyproblems`](docs/lessons/03-concurrency/06-concurrencyproblems.md) | Cómo probar una carrera, check-then-act, single-flight, token bucket, filósofos, outbox, idempotencia con réplicas | 25 | 03, 07, 11, 14, 18, 22 |
+| 26 | [`resilience`](docs/lessons/03-concurrency/07-resilience.md) | Timeouts en todo, retry con backoff y jitter, circuit breaker, bulkhead, fallback y caché con datos viejos | 25 | — |
 | 29 | [`memory`](docs/lessons/04-jvm-internals/03-memory.md) | Áreas de la JVM, tamaño de objetos con JOL, referencias y `Cleaner`, catálogo de fugas, carga frente a fuga, contenedores | 25 | 03, 08, 11, 14, 17, 21 |
 | 30 | [`gc`](docs/lessons/04-jvm-internals/04-gc.md) | Recolectores y versiones, ergonomía, leer logs de 8 y de 21, la misma carga con cada GC, flags de 8 que rompen 17 | 25 | 03, 06, 09, 12, 16, 20 |
 | 52 | [`persistence`](docs/lessons/12-data/01-persistence.md) | JDBC a mano, aislamiento y sus anomalías, locking optimista y pesimista, contexto de persistencia, N+1, `@Transactional` por dentro, outbox | 25 | 03, 06, 09, 13, 16, 20 |

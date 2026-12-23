@@ -741,7 +741,7 @@ publicar la orden?"
 ### 03 · `resilience` — Resiliencia en Java puro
 
 **Pregunta:** ¿Cómo evito que un servicio lento me tumbe?
-**Lección:** 26 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**Lección:** 26 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** listo · **Guía:** [`07-resilience.md`](lessons/03-concurrency/07-resilience.md)
 **⚡:** Mini Resilience4j: timeout, retry con jitter, circuit breaker y bulkhead componibles, con un proveedor lento simulado y métricas
 
 - Timeouts en todo (conexión, lectura, total) y por qué el default infinito es el bug más común.
@@ -2321,7 +2321,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 23 | `executors` 🎯 | Thread pool propio con work stealing | 25 | B4 | listo |
 | 24 | `loom` 🎯 | Servidor de chat: hilos de plataforma frente a hilos virtuales bajo carga | 25 | B4 | listo |
 | 25 | `concurrencyproblems` 🎯 | **Ascensores**: 10 pisos, N cabinas, despachador single-writer, fallas de cabina y prueba de carga que demuestre que ninguna petición se atiende dos veces | 25 | B4 | listo |
-| 26 | `resilience` | Mini Resilience4j: timeout, retry con jitter, circuit breaker y bulkhead componibles, con un proveedor lento simulado y métricas | — | B4 | pendiente |
+| 26 | `resilience` | Mini Resilience4j: timeout, retry con jitter, circuit breaker y bulkhead componibles, con un proveedor lento simulado y métricas | 25 | B4 | listo |
 
 **`04-jvm-internals`**
 
