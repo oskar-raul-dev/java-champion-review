@@ -321,7 +321,7 @@ contención, inanición y memoria?" Repregunta: "¿Thread dump en un contenedor 
 ### T · `climisc` — El resto del `bin/`
 
 **Pregunta:** ¿Qué más trae el `bin/` del JDK?
-**Lección:** 6 de 79 · **Sección:** `tutorials` · **Fase:** B5 · **Estado:** pendiente · **Tutorial:** `tutorials/06-climisc/`
+**Lección:** 6 de 79 · **Sección:** `tutorials` · **Fase:** B5 · **Estado:** listo · **Tutorial:** `tutorials/06-climisc/`
 **⚡:** Tienda servida en HTTPS de punta a punta con la CLI: almacén y certificado con `keytool`, JAR firmado y verificado con `jarsigner`, sitio estático con `jwebserver`; `check.sh` falla si la firma o el certificado no validan
 
 - `keytool` y `jarsigner`, `jwebserver` [18], `serialver`, `rmiregistry`.
@@ -2286,7 +2286,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 3 | `decompile` | Catálogo "qué genera javac": 20 construcciones con su bytecode y su decompilación en tres decompiladores, verificado con pruebas | 25 | B1 | listo |
 | 4 | `clidiagnostics` | **Tablero de una JVM en la terminal**: script que, con solo `jcmd` y `jstat`, muestra cada pocos segundos heap, GC, hilos, clases cargadas y la grabación JFR de una app víctima, y avisa cuando el old gen crece entre ciclos | 25 | B5 | listo |
 | 5 | `clidebug` 🎯 | **Forense JVM**: una víctima en "producción" y solo puedes usar la CLI del JDK | 25 | B5 | listo |
-| 6 | `climisc` | Tienda servida en HTTPS de punta a punta con la CLI: almacén y certificado con `keytool`, JAR firmado y verificado con `jarsigner`, sitio estático con `jwebserver`; `check.sh` falla si la firma o el certificado no validan | — | B5 | pendiente |
+| 6 | `climisc` | Tienda servida en HTTPS de punta a punta con la CLI: almacén y certificado con `keytool`, JAR firmado y verificado con `jarsigner`, sitio estático con `jwebserver`; `check.sh` falla si la firma o el certificado no validan | 25 | B5 | listo |
 
 **`01-unit-testing`**
 

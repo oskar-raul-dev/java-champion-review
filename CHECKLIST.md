@@ -52,8 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 4 · JVM: `tutorials/06-climisc`.
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 4 · JVM: `05 · agents`.
+La fase B5 quedó completa (tag `phase-b5`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
+abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -62,7 +63,7 @@ La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abie
 | B2 · Pruebas y lección piloto | `01-unit-testing` y `02 · strings`: código, pruebas, ejercicios, ⚡ y la primera guía; valida el formato | 2 | B0 | JMH (el ⚡ de `strings`) | 🟡 las dos lecciones listas; falta la revisión del piloto (paso 5) |
 | B3 · Lenguaje | El resto de `02-language` | 11 | B2 | — | ✅ 2026-12-23 (tag `phase-b3`) |
 | B4 · Concurrencia | `03-concurrency` | 7 | B3 | jcstress (solo para el ⚡ de `locks`, al resolverlo) | ✅ 2026-12-23 (tag `phase-b4`) |
-| B5 · JVM y diagnóstico | `04-jvm-internals`, tutoriales `04-clidiagnostics`, `05-clidebug`, `06-climisc` y las apps víctima de `22-cli-labs` | 8 | B3 | JOL, ASM; herramientas externas (decisión 12) | ⬜️ |
+| B5 · JVM y diagnóstico | `04-jvm-internals`, tutoriales `04-clidiagnostics`, `05-clidebug`, `06-climisc` y las apps víctima de `22-cli-labs` | 8 | B3 | JOL, ASM; herramientas externas (decisión 12) | ✅ 2026-12-23 (tag `phase-b5`) |
 | B6 · Metaprogramación, JAR y módulos | `05-metaprogramming`, `06-packaging`, `07-modules` | 8 | B5 | ByteBuddy, Lombok, MapStruct, JavaPoet, plugins de empaquetado | ⬜️ |
 | B7 · APIs del JDK, sockets y GUI | `08-jdk-apis`, `09-sockets`, `10-gui` | 10 | B4 | OpenJFX | ⬜️ |
 | B8 · Web, datos, logging y librerías | `11-web`, `12-data`, `13-logging`, `14-libraries` | 6 | B6 | Servlet API, Tomcat, Jetty, drivers JDBC, Hibernate, JDBI, MyBatis, jOOQ, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika; PostgreSQL y MySQL en Docker | ⬜️ |
@@ -281,7 +282,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 
 | Sección | Estructura | Build base | Código | Pruebas | Ejercicios | Tutorial / docs | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 5/6 | 🟡 5/6 | B1, B5 | `EN CREACIÓN` |
+| [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | ✅ 6/6 | ✅ 6/6 | B1, B5 | `LISTO` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B2 | `LISTO` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | ✅ 12/12 | ✅ 12/12 | ✅ 12/12 | ➖ | B2, B3 | `LISTO` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ✅ 7/7 | ✅ 7/7 | ✅ 7/7 | ➖ | B4 | `LISTO` |
@@ -303,7 +304,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`19-gradle`](#19-gradle) | ✅ | ✅ Gradle ×3 | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B10 | `LISTO` |
 | [`20-ant`](#20-ant) | ✅ | ✅ Ant | ✅ 1/1 | ➖ | ✅ 1/1 | ✅ tutorial y `check.sh` | B10 | `LISTO` |
 | [`21-docs`](#21-docs) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B10 | `LISTO` |
-| [`22-cli-labs`](#22-cli-labs) | ✅ | ✅ Maven | 🟡 víctimas | ✅ 9 | ➖ | ➖ | B5 | `EN CREACIÓN` |
+| [`22-cli-labs`](#22-cli-labs) | ✅ | ✅ Maven | ✅ víctimas | ✅ 9 | ➖ | ➖ | B5 | `LISTO` |
 | [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
 | [`24-ci`](#24-ci) | ✅ | ⬜️ Docker | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
 | [`25-interview`](#25-interview) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
@@ -328,7 +329,7 @@ Tutoriales de herramientas del JDK.
 | 3 | `03-decompile` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B1 | `LISTO` |
 | 4 | `04-clidiagnostics` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B5 | `LISTO` |
 | 5 | `05-clidebug` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B5 | `LISTO` |
-| 6 | `06-climisc` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B5 | `PENDIENTE` |
+| 6 | `06-climisc` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B5 | `LISTO` |
 
 ### 01-unit-testing
 
@@ -771,3 +772,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 4: lección `bytecode` (`ClassFileReader` a mano, `Samples` mirado con `javap` en el mismo proceso, `Generated` con ASM para generar, romper y transformar; 10 pruebas; 25 ejercicios + ⚡ ofuscador; guía). ASM 9.11.1 fijado.
 - **2026-12-23** · Ruta 4: lección `jit` (`JitLab` con cinco cargas; 7 pruebas en JVMs hijas que leen `PrintCompilation` y `PrintInlining`: niveles, OSR, desoptimización, inlining, intrínsecos y escape analysis en bytes, en JDK 21 y 25; 25 ejercicios + ⚡; guía). `04-jvm-internals` completa.
 - **2026-12-23** · Ruta 4: tutorial `04-clidiagnostics` (README con nueve secciones sobre `jcmd`, `jinfo`, `jstat`, histogramas y dumps, NMT, JFR con `jfr view`, hilos en JSON, JMX y `jhsdb`; `check.sh` con 24 comprobaciones contra `HeapLeak` y `Deadlock`; 25 ejercicios + ⚡ tablero en la terminal).
+- **2026-12-23** · Ruta 4: tutorial `06-climisc` (`keytool` con SAN, `jarsigner` y un JAR alterado que no pasa, `jwebserver`, `serialver`, módulos y `jimage`, y el cementerio comparado con la JDK 8; `check.sh` con 19 comprobaciones; 25 ejercicios + ⚡). Los seis tutoriales listos. Fase B5 completa. Tag `phase-b5`.
