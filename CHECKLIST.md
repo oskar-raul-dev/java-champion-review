@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 7 (`02 · functional`): las 18 entradas de
+👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 8 (`03 · jmm`): las 18 entradas de
 la ruta corta, con `strings` (lista) como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
@@ -213,7 +213,7 @@ ajuste con ella se aplica a las siguientes.
 | 4 | `02 · oop` | B3 | — | ✅ |
 | 5 | `02 · exceptions` | B3 | — | ✅ |
 | 6 | `02 · collections` | B3 | — | ✅ |
-| 7 | `02 · functional` | B3 | — | ⬜️ |
+| 7 | `02 · functional` | B3 | — | ✅ |
 | 8 | `03 · jmm` | B4 | — | ⬜️ |
 | 9 | `03 · locks` | B4 | — | ⬜️ |
 | 10 | `03 · executors` | B4 | — | ⬜️ |
@@ -261,7 +261,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 |---|---|---|---|---|---|---|---|---|
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 1/6 | 🟡 1/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B2 | `PENDIENTE` |
-| [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 5/12 | 🟡 5/12 | 🟡 5/12 | ➖ | B2, B3 | `EN CREACIÓN` |
+| [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 6/12 | 🟡 6/12 | 🟡 6/12 | ➖ | B2, B3 | `EN CREACIÓN` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B4 | `PENDIENTE` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B5 | `PENDIENTE` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -330,7 +330,7 @@ Lenguaje de 8 a 25.
 | 13 | `generics` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 | 14 | `exceptions` | ✅ | ✅ 19 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 15 | `collections` | ✅ | ✅ 24 | ✅ 26 | ✅ enunciado | ✅ | B3 | `LISTO` |
-| 16 | `functional` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
+| 16 | `functional` | ✅ | ✅ 24 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 17 | `datetime` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 | 18 | `io` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 | 19 | `serialization` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
@@ -664,3 +664,9 @@ Radar de Java 22 a 25.
   cubo en menos de 2 s); `Exercises.md` con 26 ejercicios (6 🎯, 6 🎤) y el ⚡ del `HashMap` con treeify; guía
   `08-collections.md` (11 apartados, 10 enlaces). Medido: el penúltimo elemento que se quita en un for-each sin CME.
   209 pruebas.
+- **2026-12-22** · **RC 7 · `functional` lista** (con ella, el paso 2 de la ruta corta: las seis lecciones de
+  lenguaje): `Lambdas`, `Optionals`, `StreamMechanics`, `ShopStreams` y `ParallelStreams`; `FunctionalTest` con 24
+  pruebas; `Exercises.md` con 25 ejercicios (6 🎯, 6 🎤) y el ⚡ de operaciones intermedias propias, que en Java 21 se
+  hace con `Spliterator` (los Gatherers llegaron en 24) y se porta a `Gatherer` en `26-java25`; guía
+  `09-functional.md` (10 apartados, 11 enlaces). Medido: `count()` con fuente `SIZED` no ejecuta el `peek`, y
+  `List.of(...).spliterator()` no declara `IMMUTABLE`. 233 pruebas.

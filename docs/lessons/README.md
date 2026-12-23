@@ -54,3 +54,4 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | 03 | [`oop` — Clases, herencia e inicialización](02-language/03-oop.md) | 19 | 28 |
 | 07 | [`exceptions` — Checked, try-with-resources y causas](02-language/07-exceptions.md) | 19 | 25 |
 | 08 | [`collections` — Colecciones por dentro](02-language/08-collections.md) | 24 | 26 |
+| 09 | [`functional` — Lambdas y Streams](02-language/09-functional.md) | 24 | 25 |
