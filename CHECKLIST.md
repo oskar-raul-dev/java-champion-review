@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 17 (`15 · solid`): las 18 entradas de
+👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 18 (`15 · gof`): las 18 entradas de
 la ruta corta, con `strings` (lista) como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
@@ -223,7 +223,7 @@ ajuste con ella se aplica a las siguientes.
 | 14 | `04 · gc` | B5 | — | ✅ |
 | 15 | `T · clidebug` y sus apps víctima en `22-cli-labs` | B5 | — | ✅ |
 | 16 | `12 · persistence` | B8 | Driver JDBC y base de pruebas | ✅ |
-| 17 | `15 · solid` | B9 | — | ⬜️ |
+| 17 | `15 · solid` | B9 | — | ✅ |
 | 18 | `15 · gof` | B9 | — | ⬜️ |
 
 Las herramientas que solo necesita un ⚡ (JMH, jcstress) se fijan cuando se resuelve el ⚡ en `practice/`, no
@@ -274,7 +274,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`12-data`](#12-data) | ✅ | ✅ Maven | 🟡 1/2 | 🟡 1/2 | 🟡 1/2 | ➖ | B8 | `EN CREACIÓN` |
 | [`13-logging`](#13-logging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
 | [`14-libraries`](#14-libraries) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
-| [`15-design`](#15-design) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B9 | `PENDIENTE` |
+| [`15-design`](#15-design) | ✅ | ✅ Maven | 🟡 1/4 | 🟡 1/4 | 🟡 1/4 | ➖ | B9 | `EN CREACIÓN` |
 | [`16-testing`](#16-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B9 | `PENDIENTE` |
 | [`17-quality`](#17-quality) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B9 | `PENDIENTE` |
 | [`18-maven`](#18-maven) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
@@ -461,7 +461,7 @@ Diseño: SOLID, patrones y arquitectura en core Java.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 56 | `solid` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
+| 56 | `solid` | ✅ | ✅ 23 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
 | 57 | `gof` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 | 58 | `peaa` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 | 59 | `architecture` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
@@ -700,3 +700,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · RC 14: lección `gc` (`GcKind`, `GcLog` para logs de 8 y de 21, `ChildJvm`, `Jdks`, `GarbageWorkload`, `FlagMigration`; 19 pruebas con JVMs hijas, estables en tres corridas; 25 ejercicios + ⚡ Olimpiadas GC; guía).
 - **2026-12-23** · RC 15: tutorial `05-clidebug` (README con 12 apartados, `check.sh` con 34 comprobaciones, 25 ejercicios + ⚡ Forense JVM) y las apps víctima de `22-cli-labs` (`BuggyCheckout`, `Deadlock`, `Contention`, `CpuHog`, `HeapLeak`, `MetaspaceLeak`, `DirectLeak`, `FdLeak`, `PinnedVirtualThreads`; `VictimsTest` con 9 pruebas, estables en tres corridas).
 - **2026-12-23** · RC 16: lección `persistence` (JDBC a mano, `IsolationAnomalies`, `StockLocking`, entidades JPA, `Jpa` sin `persistence.xml`, `SqlCounter`, N+1, `TxManager`/`TxProxy` como `@Transactional` casero; 24 pruebas; 25 ejercicios + ⚡ bugs del `OrderService`; guía). H2 2.6.260 e Hibernate ORM 7.4.18.Final fijadas en `docs/Versions.md`.
+- **2026-12-23** · RC 17: lección `solid` (`LegacyOrderService` con seams y pruebas de caracterización, `Pricing` sellado, `OrderPlacement`, `ShopWiring`, `Shapes`, `Warehouse`, `Demeter`; 23 pruebas; 25 ejercicios + ⚡ rescate de legado parte 1; guía).

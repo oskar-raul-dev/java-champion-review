@@ -1520,7 +1520,7 @@ clásica, la versión con Java moderno (lambdas, records, sealed, enums) y **dó
 ### 15 · `solid` — Principios y código limpio
 
 **Pregunta:** ¿Cómo aplico SOLID y detecto cuándo se viola?
-**Lección:** 56 de 79 · **Sección:** `15-design` · **Fase:** B9 · **Estado:** pendiente
+**Lección:** 56 de 79 · **Sección:** `15-design` · **Fase:** B9 · **Estado:** listo · **Guía:** [`01-solid.md`](lessons/15-design/01-solid.md)
 **⚡:** Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones
 **🎯 Prioritaria** (ruta corta): los cinco principios aplicados a la revisión de un `OrderService`
 
@@ -2411,7 +2411,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 56 | `solid` 🎯 | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | — | B9 | pendiente |
+| 56 | `solid` 🎯 | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | 25 | B9 | listo |
 | 57 | `gof` 🎯 | Rescate de legado: una clase dios de 1,500 líneas, primero pruebas de caracterización y luego refactor guiado por patrones | — | B9 | pendiente |
 | 58 | `peaa` | **Mini ORM** sobre JDBC: Data Mapper + Unit of Work + Identity Map + Lazy Load + Optimistic Lock, configurado con anotaciones | — | B9 | pendiente |
 | 59 | `architecture` | Hexagonal + DDD: el mismo dominio con adaptadores CLI, HTTP y JDBC, reglas en ArchUnit y circuit breaker propio | — | B9 | pendiente |

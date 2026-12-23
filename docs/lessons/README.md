@@ -78,3 +78,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`persistence` — JDBC, JPA y Hibernate por dentro](12-data/01-persistence.md) | 24 | 25 |
+
+### `15-design`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`solid` — Principios y código limpio](15-design/01-solid.md) | 23 | 25 |
