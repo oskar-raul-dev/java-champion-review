@@ -544,7 +544,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 ### 02 · `io` — `java.io`, NIO y NIO.2
 
 **Pregunta:** ¿`java.io`, NIO y NIO.2: cuál, cuándo y por qué?
-**Lección:** 18 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**Lección:** 18 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** listo · **Guía:** [`11-io.md`](lessons/02-language/11-io.md)
 **⚡:** `tail -f` y `grep` de los logs de la tienda en Java puro: `WatchService`, `FileChannel` y `MappedByteBuffer` sobre un archivo de 1 GB, con lectura por líneas en UTF-8 sin cargarlo entero y una medición frente a `BufferedReader`
 
 - Streams de bytes y de caracteres, decoradores, `BufferedReader`, codificaciones.
@@ -2308,7 +2308,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 15 | `collections` 🎯 | `HashMap` propio con treeify, comparado con el del JDK | 26 | B3 | listo |
 | 16 | `functional` 🎯 | Librería de Gatherers propios (ventanas, dedupe, rate limit) | 25 | B3 | listo |
 | 17 | `datetime` | Calendario de entregas de la tienda: días hábiles por país con festivos, horario de verano, corte a las 14:00 en la zona del almacén y promesas de entrega calculadas con un `Clock` inyectado, probado en las transiciones de DST | 25 | B3 | listo |
-| 18 | `io` | `tail -f` y `grep` de los logs de la tienda en Java puro: `WatchService`, `FileChannel` y `MappedByteBuffer` sobre un archivo de 1 GB, con lectura por líneas en UTF-8 sin cargarlo entero y una medición frente a `BufferedReader` | — | B3 | pendiente |
+| 18 | `io` | `tail -f` y `grep` de los logs de la tienda en Java puro: `WatchService`, `FileChannel` y `MappedByteBuffer` sobre un archivo de 1 GB, con lectura por líneas en UTF-8 sin cargarlo entero y una medición frente a `BufferedReader` | 25 | B3 | listo |
 | 19 | `serialization` | Explotar y blindar: una gadget chain de juguete que ejecuta código al deserializar, el filtro (JEP 290 / 415) que la bloquea y la migración del mismo `Order` a JSON con versionado de esquema | — | B3 | pendiente |
 
 **`03-concurrency`**
