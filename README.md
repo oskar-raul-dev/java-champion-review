@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 613 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 538 de las lecciones); con JDK 25
+Estado actual: 660 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 585 de las lecciones); con JDK 25
 se suman las 39 de `26-java25` (5 de humo, 14 de `language25`, 11 de `apis25` y 9 de `concurrency25`). Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
@@ -97,7 +97,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`13-logging/`](13-logging/) | [Logging](docs/Temario.md#13-logging) | Multi-módulo | `logging` | ⬜️ fase B8 |
 | [`14-libraries/`](14-libraries/) | [Apache y librerías casi core](docs/Temario.md#14-libraries) | 2 · Maven + deps | `apache` | ⬜️ fase B8 |
 | [`15-design/`](15-design/) | [Diseño: SOLID, patrones y arquitectura en core Java](docs/Temario.md#15-design) | 1 · Maven simple | `solid`, `gof`, `peaa`, `architecture` | 🟡 2 de 4 (fase B9) |
-| [`16-testing/`](16-testing/) | [Testing a fondo](docs/Temario.md#16-testing) | Multi-módulo | `junit`, `mockito`, `testingtools`, `pitest` | ⬜️ fase B9 |
+| [`16-testing/`](16-testing/) | [Testing a fondo](docs/Temario.md#16-testing) | Multi-módulo | `junit`, `mockito`, `testingtools`, `pitest` | 🟡 1 de 4 (fase B9) |
 | [`17-quality/`](17-quality/) | [Calidad de código](docs/Temario.md#17-quality) | 4 · herramientas | `coverage`, `codequality` | ⬜️ fase B9 |
 | [`18-maven/`](18-maven/) | [Maven](docs/Temario.md#18-maven) | 4 · herramientas | `maven`, `mavenadvanced` | ⬜️ fase B10 |
 | [`19-gradle/`](19-gradle/) | [Gradle](docs/Temario.md#19-gradle) | 4 · Gradle | `gradle`, `gradleadvanced` | ⬜️ fase B10 |
@@ -160,6 +160,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 52 | [`persistence`](docs/lessons/12-data/01-persistence.md) | JDBC a mano, aislamiento y sus anomalías, locking optimista y pesimista, contexto de persistencia, N+1, `@Transactional` por dentro, outbox | 25 | 03, 06, 09, 13, 16, 20 |
 | 56 | [`solid`](docs/lessons/15-design/01-solid.md) | Los cinco principios sobre la revisión de un `OrderService` legado: caracterización con seams, refactor, LSP en el JDK, Demeter | 25 | 02, 06, 09, 12, 16, 20 |
 | 57 | [`gof`](docs/lessons/15-design/02-gof.md) | Los nueve patrones más preguntados en Java 21, Composite, Command, State, Chain, Visitor frente a sealed, los 23 en el JDK, antipatrones | 25 | 01, 05, 08, 12, 16, 20 |
+| 60 | [`junit`](docs/lessons/16-testing/01-junit.md) | JUnit 3, 4 y Jupiter con la misma suite, Platform y motores, migración, extensiones (`Store`, resolvers), JUnit 6 | 25 | — |
 | 74 | [`livecoding`](docs/lessons/25-interview/01-livecoding.md) | Protocolo de 35 minutos, pruebas sin JUnit, kit de plataforma, top-k, ventanas, streaming y map-reduce, revisión de PRs | 25 | — |
 | 75 | [`language25`](docs/lessons/26-java25/01-language25.md) | `_`, flexible constructors, archivos compactos, varios archivos, `import module`, patrones primitivos, Javadoc en Markdown (JDK 25) | 25 | — |
 | 76 | [`apis25`](docs/lessons/26-java25/02-apis25.md) | Gatherers, ClassFile API, Stable Values, KDF, ML-KEM, ML-DSA y PEM (JDK 25) | 25 | — |

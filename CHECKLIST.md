@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 8 · Legacy: `16 · junit`.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 8 · Legacy: `20 · ant`.
 La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
@@ -297,7 +297,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`13-logging`](#13-logging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
 | [`14-libraries`](#14-libraries) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
 | [`15-design`](#15-design) | ✅ | ✅ Maven | 🟡 2/4 | 🟡 2/4 | 🟡 2/4 | ➖ | B9 | `EN CREACIÓN` |
-| [`16-testing`](#16-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B9 | `PENDIENTE` |
+| [`16-testing`](#16-testing) | ✅ | ✅ Maven | 🟡 1/4 | 🟡 1/4 | 🟡 1/4 | ➖ | B9 | `EN CREACIÓN` |
 | [`17-quality`](#17-quality) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B9 | `PENDIENTE` |
 | [`18-maven`](#18-maven) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
 | [`19-gradle`](#19-gradle) | ✅ | ✅ Gradle ×3 | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
@@ -494,7 +494,7 @@ Testing a fondo.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 60 | `junit` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
+| 60 | `junit` | ✅ | ✅ 47 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
 | 61 | `mockito` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 | 62 | `testingtools` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 | 63 | `pitest` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
@@ -744,3 +744,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 2 · Lenguaje completa: lección `apis25` (`GatherersDemo`, `ClassFiles`, `Stable`, `Crypto25`; 11 pruebas con JDK 25; 25 ejercicios + ⚡ parte 2; guía). Tag `ruta-2`.
 - **2026-12-23** · Ruta 8: lección `modules` (`module-info` en `api`, `impl` y `app`, `PaymentProvider` por `ServiceLoader`, paquete interno; 10 pruebas en JVMs aparte; 25 ejercicios + ⚡ tienda modularizada; guía).
 - **2026-12-23** · Ruta 8: lección `servlets` (`EmbeddedTomcat`, `ShopInitializer`, `ShopServlets`, `ShopFilters`; 8 pruebas sobre Tomcat 11.0.30; 25 ejercicios + ⚡ mini servlet container; guía). Tomcat fijado en `docs/Versions.md`.
+- **2026-12-23** · Ruta 8: lección `junit` (JUnit 3 y 4 con Vintage, la misma suite migrada a Jupiter, `LauncherTest`, extensiones `TimingExtension`, `InventoryExtension` y `KnownBugExtension`; 47 pruebas; 25 ejercicios + ⚡; guía). JUnit 4.13.2 fijado en `docs/Versions.md`.

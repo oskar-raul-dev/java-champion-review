@@ -1612,7 +1612,7 @@ Multi-módulo: `junit-legacy` (JUnit 3 y 4 + Vintage), `junit-modern` (JUnit 6, 
 ### 16 · `junit` — De JUnit 3 a JUnit 6
 
 **Pregunta:** ¿Qué cambió de JUnit 3 a JUnit 6 y cómo se extiende?
-**Lección:** 60 de 79 · **Sección:** `16-testing` · **Fase:** B9 · **Estado:** pendiente
+**Lección:** 60 de 79 · **Sección:** `16-testing` · **Fase:** B9 · **Estado:** listo · **Guía:** [`01-junit.md`](lessons/16-testing/01-junit.md)
 **⚡:** Extensión propia de JUnit que reemplaza una `@Rule` de JUnit 4, con migración de una suite legada de JUnit 3/4 a 6
 
 - **JUnit 3**: heredar de `TestCase`, métodos `testXxx` por convención de nombres (el ítem 39 de Effective
@@ -2420,7 +2420,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 60 | `junit` | Extensión propia de JUnit que reemplaza una `@Rule` de JUnit 4, con migración de una suite legada de JUnit 3/4 a 6 | — | B9 | pendiente |
+| 60 | `junit` | Extensión propia de JUnit que reemplaza una `@Rule` de JUnit 4, con migración de una suite legada de JUnit 3/4 a 6 | 25 | B9 | listo |
 | 61 | `mockito` | Mini Mockito: proxies con `Proxy` y ByteBuddy, `when/thenReturn`, `verify` y matchers, para entender el `ThreadLocal` y la pila de matchers | — | B9 | pendiente |
 | 62 | `testingtools` | Suite de pruebas completa del `OrderService`: propiedades con jqwik, integración con Testcontainers (PostgreSQL), HTTP simulado con WireMock, asincronía con Awaitility y reglas de capas con ArchUnit | — | B9 | pendiente |
 | 63 | `pitest` | Llevar una lección del repo a 100 % de mutantes muertos (salvo equivalentes documentados) y meter PIT incremental en el build | — | B9 | pendiente |

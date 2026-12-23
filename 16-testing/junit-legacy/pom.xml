@@ -15,5 +15,29 @@
 
     <properties>
         <lesson>junit.legacy</lesson>
+        <!-- Fijada en la ruta 8 para junit (docs/Versions.md): la última de JUnit 4 -->
+        <junit4.version>4.13.2</junit4.version>
     </properties>
+
+    <dependencies>
+        <!-- JUnit 4: las pruebas legadas -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>${junit4.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Vintage: corre JUnit 3 y 4 sobre la JUnit Platform (deprecado en 6, pero todavía incluido) -->
+        <dependency>
+            <groupId>org.junit.vintage</groupId>
+            <artifactId>junit-vintage-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- El Launcher, para correr las dos suites desde una prueba -->
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 </project>

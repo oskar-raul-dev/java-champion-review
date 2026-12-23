@@ -131,3 +131,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 02 | [`servlets` — Contenedores de servlets](11-web/02-servlets.md) | 8 | 25 |
+
+### `16-testing`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`junit` — De JUnit 3 a JUnit 6](16-testing/01-junit.md) | 47 | 25 |

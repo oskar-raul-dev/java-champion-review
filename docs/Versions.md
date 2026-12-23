@@ -55,7 +55,8 @@ se fijan aquí **al empezar su fase**, no antes; la columna dice qué hay que fi
 | `12-data` | Base + **H2 2.6.260** y **Hibernate ORM 7.4.18.Final** (Jakarta Persistence 3.2; `h2.version`, `hibernate.version`; fijadas en RC 16 para `persistence`) | Drivers de PostgreSQL y MySQL, Testcontainers, HikariCP, JDBI, MyBatis, jOOQ (B8, `dataaccess`) |
 | `11-web` | Base + **Tomcat 11.0.30** embebido (`tomcat-embed-core`, trae Jakarta Servlet 6.1; fijado para `servlets`) | Jetty 12 embebido (ejercicios) (B8) |
 | `13-logging`, `14-libraries` | Base | SLF4J, Logback, Log4j 2, Commons, Lucene, Tika (B8) |
-| `16-testing`, `17-quality` | Base | JUnit 4 (legacy), Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless (B9) |
+| `16-testing` | Base + **JUnit 4.13.2** y el motor Vintage de la BOM (en `junit-legacy`; fijado para `junit`) | Mockito, PIT, ArchUnit (B9) |
+| `17-quality` | Base | JaCoCo, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless (B9) |
 | `18-maven`, `19-gradle`, `20-ant`, `21-docs` | Base, Gradle 9.9.0 | Maven Plugin API, Ant, Ivy (B10) |
 | `22-cli-labs`, `23-legacy-jdks` | Base | Ninguna: usan las JDK de la tabla de arriba (B5, B11) |
 | `24-ci` | — | Imágenes de Jenkins (controller y agente) por digest (B11) |
