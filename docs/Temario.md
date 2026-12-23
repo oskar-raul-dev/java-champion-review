@@ -12,7 +12,7 @@ tutoriales numerados en `tutorials/`; las guías de estudio en `docs/lessons/`; 
 
 > **Estado:** temario cerrado (B0, 22 de diciembre de 2026): las 79 entradas tienen su ⚡ y las 17 lecciones 🎯 están
 > marcadas; la producción empieza por ellas ([`CHECKLIST.md`](../CHECKLIST.md#rc-en-detalle)).
-> La estructura del repo y los builds existen (fase A cerrada); ninguna lección tiene contenido todavía. El caso de
+> La estructura del repo y los builds existen (fase A cerrada); qué lecciones están listas lo dice la [trazabilidad](#trazabilidad). El caso de
 > estudio común está en [`Casos.md`](Casos.md).
 
 - Avance y orden de las fases: [`CHECKLIST.md`](../CHECKLIST.md#fase-b). Decisiones: [`Decisions.md`](Decisions.md).
@@ -395,7 +395,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 ### 02 · `strings` — Inmutabilidad, pool, intern y regex
 
 **Pregunta:** ¿Por qué `String` es como es, dónde vive y cómo uso regex?
-**Lección:** 9 de 79 · **Sección:** `02-language` · **Fase:** B2 · **Estado:** pendiente
+**Lección:** 9 de 79 · **Sección:** `02-language` · **Fase:** B2 · **Estado:** listo · **Guía:** [`02-strings.md`](lessons/02-language/02-strings.md)
 **⚡:** Pool de interning propio con `WeakReference`, comparado contra `String.intern` con JMH
 **🎯 Prioritaria** (ruta corta): pool e `intern`, concatenación, regex compilada y Unicode (la palabra con mayor puntaje)
 
@@ -2299,7 +2299,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
 | 8 | `basics` 🎯 | Calculadora de precisión arbitraria con parser de expresiones y `BigDecimal` | — | B3 | pendiente |
-| 9 | `strings` 🎯 | Pool de interning propio con `WeakReference`, comparado contra `String.intern` con JMH | — | B2 | pendiente |
+| 9 | `strings` 🎯 | Pool de interning propio con `WeakReference`, comparado contra `String.intern` con JMH | 30 | B2 | listo |
 | 10 | `oop` 🎯 | Evaluador de expresiones con records + sealed + switch, sin Visitor | — | B3 | pendiente |
 | 11 | `immutability` | `Money` y `Order` inmutables a prueba de todo: copias defensivas, colecciones no modificables y builders que validan, con una batería de pruebas que intenta romperlos (reflexión excluida) y una prueba de publicación segura entre hilos | — | B3 | pendiente |
 | 12 | `patterns` | Evaluador de expresiones con records + sealed + switch, sin Visitor | — | B3 | pendiente |

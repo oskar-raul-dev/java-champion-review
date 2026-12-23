@@ -35,7 +35,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | `docs/Rutas.md` | ✅ | `LISTO` | 10 rutas de estudio por objetivo; se actualiza al nacer cada lección (sus marcas **(Bn)**). Revisada el 2026-12-22 ([rutas y fases](#rutas-y-fases)) |
 | `docs/LegacyJdks.md` | ✅ | `LISTO` | Qué trajo cada LTS de 6 a 25, las JDK instaladas y cómo correrlas |
 | `docs/EffectiveJava.md` | ✅ | `LISTO` | Los 90 ítems mapeados a lecciones |
-| `docs/lessons/` (guías de estudio) | 🟡 | `EN CREACIÓN` | Índice, reglas y plantilla; las guías nacen con cada lección (la primera, `strings` en B2); `scripts/check-guide-links.sh` |
+| `docs/lessons/` (guías de estudio) | 🟡 | `EN CREACIÓN` | Índice, reglas y plantilla; las guías nacen con cada lección (la primera, `strings`); `scripts/check-guide-links.sh` |
 | `tutorials/README.md` | ✅ | `LISTO` | Índice de los 6 tutoriales numerados, convenciones y `check.sh`; los tutoriales nacen en B1 y B5 |
 
 ## Estructura (fase A)
@@ -52,8 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22): las 18 entradas de la ruta corta, con
-`strings` como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
+👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 2 (`T · jshell`): las 18 entradas de
+la ruta corta, con `strings` (lista) como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
 El contenido de cada lección está en [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice ⚡ y fase de cada
@@ -121,7 +121,8 @@ lección del par; la primera deja su celda ⚡ en `➡️ <otra>`.
 
 Revisión de [`docs/Rutas.md`](docs/Rutas.md) del 22 de diciembre de 2026: hay **10 rutas** (corta, lenguaje,
 concurrencia, JVM, backend, build, diseño, legacy, entrevista y completa) y todas siguen en ⬜️ porque ninguna lección
-tiene contenido. Con el orden B1–B12, cada ruta queda completa al cerrar esta fase:
+tiene contenido. Con el orden B1–B12, cada ruta queda completa al cerrar esta fase (con la decisión 22, la ruta 1
+se adelanta: queda completa al terminar [RC](#rc-en-detalle)):
 
 | Fase | Rutas completas | Rutas que avanzan |
 |---|---|---|
@@ -206,7 +207,7 @@ ajuste con ella se aplica a las siguientes.
 
 | # | Entrada | Fase | Versiones a fijar | Estado |
 |---|---|---|---|---|
-| 1 | `02 · strings` (piloto) | B2 | — | ⬜️ |
+| 1 | `02 · strings` (piloto) | B2 | — | ✅ |
 | 2 | `T · jshell` | B1 | — | ⬜️ |
 | 3 | `02 · basics` | B3 | — | ⬜️ |
 | 4 | `02 · oop` | B3 | — | ⬜️ |
@@ -249,7 +250,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 |---|---|---|
 | 1 | Fijar JMH en `docs/Versions.md` y en `02-language/pom.xml` | ⬜️ |
 | 2 | `01 · unittesting`: código, pruebas, `Exercises.md`, ⚡ (romanos con TDD) y guía `docs/lessons/01-unit-testing/01-unittesting.md` | ⬜️ |
-| 3 | `02 · strings` 🎯: código, pruebas, `Exercises.md` con sus 🎯 y 🎤, ⚡ (pool de interning con JMH) y guía `docs/lessons/02-language/02-strings.md` | ⬜️ |
+| 3 | `02 · strings` 🎯: código, pruebas, `Exercises.md` con sus 🎯 y 🎤, ⚡ (pool de interning con JMH) y guía `docs/lessons/02-language/02-strings.md` | ✅ (RC 1) |
 | 4 | `scripts/check-guide-links.sh` sin enlaces rotos | ⬜️ |
 | 5 | **Revisión del piloto con el usuario**: graduación real de los ejercicios, claridad de firmas y casos, largo de la guía, tiempo por ejercicio; los ajustes van a `docs/lessons/_template.md`, `CLAUDE.md` y la definición de "lista" | ⬜️ |
 | 6 | Sincronía, commit y tag `phase-b2` | ⬜️ |
@@ -260,7 +261,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 |---|---|---|---|---|---|---|---|---|
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | ⬜️ | ⬜️ | B1, B5 | `PENDIENTE` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B2 | `PENDIENTE` |
-| [`02-language`](#02-language) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B2, B3 | `PENDIENTE` |
+| [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 1/12 | 🟡 1/12 | 🟡 1/12 | ➖ | B2, B3 | `EN CREACIÓN` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B4 | `PENDIENTE` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B5 | `PENDIENTE` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -288,7 +289,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 
 ## Lecciones
 
-Ninguna lección tiene contenido todavía: todas siguen ⬜️ hasta su fase. Columnas: **Código** (demo + lógica),
+La producción va primero por la ruta corta ([RC](#rc-en-detalle)). Columnas: **Código** (demo + lógica),
 **Pruebas**, **Ejercicios** (`Exercises.md`, de 25 a 40), **⚡** (miniproyecto Saiyajin), **Guía** (`docs/lessons/`)
 y **Fase** (en qué fase nace o se completa). En `tutorials/` las columnas son los ejemplos y el `check.sh` del
 tutorial. El número **#** es el global del temario. Cuando una lección avanza, las celdas llevan el conteo, como en
@@ -322,7 +323,7 @@ Lenguaje de 8 a 25.
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | 8 | `basics` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
-| 9 | `strings` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B2 | `PENDIENTE` |
+| 9 | `strings` | ✅ | ✅ 36 | ✅ 30 | ✅ enunciado | ✅ | B2 | `LISTO` |
 | 10 | `oop` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 | 11 | `immutability` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 | 12 | `patterns` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
@@ -629,3 +630,10 @@ Radar de Java 22 a 25.
 - **2026-12-22** · **B0 cerrado** (paso 7): el usuario acepta el temario y el roadmap y decide producir **la ruta corta
   primero** (decisión 22, nueva tabla [RC en detalle](#rc-en-detalle) con sus 18 entradas en orden de dependencias).
   La decisión 21 queda pendiente: no toca la ruta corta. Commit de B0 y tag `phase-b0`.
+- **2026-12-22** · **RC 1 · `strings` lista** (piloto de la ruta corta): `StringPool`, `Concatenation`,
+  `ModernStringApi`, `Regexes`, `UnicodeText` y `Main`; `StringsTest` con 36 pruebas en verde, sin warnings de
+  `-Xlint:all`; `Exercises.md` con 30 ejercicios (9 🟢, 12 🟡, 7 🟠, 2 🔴; 6 🎯, 7 🎤) y el ⚡ del pool de interning;
+  guía `docs/lessons/02-language/02-strings.md` (11 apartados, enlaces comprobados). Medido antes de escribirlo: el
+  plegado de constantes (que jshell no hace con `final` de nivel superior) y el ReDoS en JDK 21 (`(a+)+$` ya no
+  explota; `(a+){1,100}$` con `find()` sí, unos 600 ms con n = 24). Sincronía: temario, trazabilidad, README (tabla,
+  ruta prioritaria, 111 pruebas), índice de guías, `docs/Rutas.md` (sin la marca de `strings`; ruta 1 en 🟡).

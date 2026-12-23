@@ -5,8 +5,8 @@ falta hacer el curso entero: elige una ruta y, cuando la termines, sigue por la 
 
 - El contenido de cada lección está en [`Temario.md`](Temario.md); las lecciones con código tendrán su guía en
   [`lessons/`](lessons/README.md). Qué existe hoy y en qué fase llega lo demás: [`CHECKLIST.md`](../CHECKLIST.md#fase-b).
-- Las lecciones marcadas **(Bn)** todavía no existen: llegan en esa fase. Hoy **ninguna lección tiene contenido**,
-  así que todas las rutas están por empezar; el orden del plan (B1 → B12) hace que la ruta 2 sea la primera completa.
+- Las lecciones marcadas **(Bn)** todavía no existen: llegan en esa fase. Las que no llevan marca ya están listas.
+  La producción va primero por la ruta corta (decisión 22), así que la **ruta 1** es la primera que se completa.
 - La **ruta corta** son las 17 lecciones 🎯 (decisión 10 de [`Decisions.md`](Decisions.md)), sacadas de las
   [preguntas tipo entrevista](Temario.md#preguntas-tipo-entrevista); cada una marca de 0 a 6 ejercicios 🎯 al
   escribirse su `Exercises.md`.
@@ -40,7 +40,7 @@ La fase en que se completa cada ruta está en [`CHECKLIST.md`](../CHECKLIST.md#r
 
 | Ruta | Para quién | Secciones | Hoy |
 |---|---|---|---|
-| [1 · Corta](#1--corta) | Quien tiene una entrevista senior en pocos días | `tutorials`, `02`, `03`, `04`, `12`, `15` | ⬜️ (B1–B9) |
+| [1 · Corta](#1--corta) | Quien tiene una entrevista senior en pocos días | `tutorials`, `02`, `03`, `04`, `12`, `15` | 🟡 1 de 18 (`strings`) |
 | [2 · Lenguaje moderno](#2--lenguaje-moderno) | La base de todas las demás: de Java 8 a 21 | `tutorials`, `01`, `02` | ⬜️ (B1–B3) |
 | [3 · Concurrencia a fondo](#3--concurrencia-a-fondo) | Quien escribe código concurrente | `02`, `03`, `09`, `26` | ⬜️ (B2–B12) |
 | [4 · JVM y diagnóstico](#4--jvm-y-diagnóstico) | Rendimiento, memoria, GC e incidentes en producción | `tutorials`, `04`, `05`, `22`, `26` | ⬜️ (B1–B12) |
@@ -64,7 +64,7 @@ Lo que más se pregunta en una entrevista senior de Java, en el menor tiempo: la
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | `tutorials/01-jshell` **(B1)** | Hasta abrir el curso en jshell |
-| 2 | `strings` **(B2)**, `basics` (dinero, boxing), `oop` (`equals`/`hashCode`), `collections` (`HashMap`), `exceptions`, `functional` **(B3)** | 🎯 y 🎤 |
+| 2 | `strings`, `basics` (dinero, boxing), `oop` (`equals`/`hashCode`), `collections` (`HashMap`), `exceptions`, `functional` **(B3)** | 🎯 y 🎤 |
 | 3 | `jmm`, `locks`, `executors`, `loom`, `concurrencyproblems` **(B4)** | 🎯 y 🎤 |
 | 4 | `memory`, `gc` y `tutorials/05-clidebug` (el incidente en cinco partes) **(B5)** | 🎯 y 🎤 |
 | 5 | `persistence` (`@Transactional`, N+1) **(B8)** | 🎯 y 🎤 |
@@ -81,7 +81,7 @@ El lenguaje de 8 a 21 a fondo, con su bytecode; es la base de todas las demás r
 |---|---|---|
 | 1 | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` **(B1)** | Todos sus ejercicios |
 | 2 | `01-unit-testing` **(B2)**: desde aquí todo se demuestra con pruebas | Todo |
-| 3 | `strings` **(B2)**, `basics`, `oop`, `immutability` **(B3)** | Núcleo + ⚡ |
+| 3 | `strings`, `basics`, `oop`, `immutability` **(B3)** | Núcleo + ⚡ |
 | 4 | `patterns`, `generics`, `exceptions` **(B3)** | Núcleo + ⚡ |
 | 5 | `collections`, `functional` **(B3)** | Núcleo + ⚡ |
 | 6 | `datetime`, `io`, `serialization` **(B3)** | Núcleo + ⚡ |
@@ -92,7 +92,7 @@ de tu objetivo (3 a 9).
 
 ### Bloque común de lenguaje
 
-Lo mínimo del lenguaje para las rutas 3 a 8, si no hiciste la 2: `01-unit-testing` y `strings` **(B2)**, y `basics`,
+Lo mínimo del lenguaje para las rutas 3 a 8, si no hiciste la 2: `01-unit-testing` **(B2)**, `strings`, y `basics`,
 `oop`, `patterns`, `generics`, `exceptions`, `collections` y `functional` **(B3)**, en **núcleo**. Por eso la columna
 "Hoy" del [mapa](#mapa) de esas rutas empieza en B2.
 

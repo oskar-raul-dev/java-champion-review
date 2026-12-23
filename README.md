@@ -8,7 +8,7 @@ logging, diseño, testing y calidad. Cada lección tiene código que corre, prue
 > **Estado:** fase A cerrada (monorepo de 26 secciones con sus builds en verde y pruebas de humo, base Java 21,
 > radar `26-java25` y documentos alineados con el curso de Kotlin). **B0** (cerrar el temario) quedó cerrado el
 > 22 de diciembre de 2026; la producción empieza por la **ruta corta** (decisión 22), con `strings` como piloto.
-> Ninguna lección tiene contenido aún. El avance y el orden de lo que falta
+> Las lecciones listas están en la [tabla de lecciones](#lecciones). El avance y el orden de lo que falta
 > están en [`CHECKLIST.md`](CHECKLIST.md#fase-b).
 
 **Salto rápido:** [Documentos](#documentos) · [Requisitos](#requisitos) · [Cómo se usa](#cómo-se-usa) ·
@@ -69,8 +69,8 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: una prueba de humo (`MainTest`) por cada paquete con `Main`, todas en verde (75 con JDK 21, 80 con JDK
-25), según la verificación del 10 de noviembre de 2026.
+Estado actual: 111 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 36 de `strings`); con JDK 25
+se suman las 5 de humo de `26-java25`. Verificado el 22 de diciembre de 2026.
 
 ## Índice de secciones
 
@@ -83,7 +83,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 |---|---|---|---|---|
 | [`tutorials/`](tutorials/) | [Tutoriales de herramientas del JDK](docs/Temario.md#tutorials) | 0 · sin build | `01-jshell`, `02-clibuild`, `03-decompile`, `04-clidiagnostics`, `05-clidebug`, `06-climisc` | ⬜️ fase B1, B5 |
 | [`01-unit-testing/`](01-unit-testing/) | [Pruebas unitarias desde el día uno](docs/Temario.md#01-unit-testing) | 1 · Maven simple | `unittesting` | ⬜️ fase B2 |
-| [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | ⬜️ fase B2, B3 |
+| [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | 🟡 1 de 12 (fase B2, B3) |
 | [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | ⬜️ fase B4 |
 | [`04-jvm-internals/`](04-jvm-internals/) | [La JVM por dentro](docs/Temario.md#04-jvm-internals) | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | ⬜️ fase B5 |
 | [`05-metaprogramming/`](05-metaprogramming/) | [Metaprogramación](docs/Temario.md#05-metaprogramming) | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | ⬜️ fase B6 |
@@ -127,20 +127,20 @@ Paquete raíz: `dev.raul.oskar.learning.java`. Cada subpaquete tiene su `Main.ja
 lección con código tiene su **guía** en [`docs/lessons/`](docs/lessons/README.md): la teoría y cómo cambió de Java 8
 a 21, por dónde empezar a leer, qué muestra cada archivo, qué prueba lo demuestra y qué leer o ver después.
 
-Todavía no hay lecciones con contenido: la primera es `strings`, la lección piloto de la fase B2. Esta tabla suma una
-fila por lección cuando nace, con este formato (el número es el global del temario):
+Esta tabla suma una fila por lección cuando nace (el número es el global del temario); la producción va primero por
+la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como piloto:
 
 | # | Subpaquete | Qué repasa | Ejercicios | 🎯 |
 |---|---|---|---|---|
-| 9 | `strings` | Inmutabilidad, pool e `intern`, Compact Strings, concatenación con `invokedynamic`, regex y Unicode | — | — |
+| 9 | [`strings`](docs/lessons/02-language/02-strings.md) | Inmutabilidad, pool e `intern`, Compact Strings, concatenación con `invokedynamic`, regex y Unicode | 30 | 03, 10, 13, 16, 19, 22 |
 
 Lo que cubre cada una de las 79 entradas ya está en el [temario](docs/Temario.md#mapa-general), y su fase en
 [`CHECKLIST.md`](CHECKLIST.md#lecciones).
 
 ## Ejercicios
 
-Todavía no hay ejercicios: llegan con cada lección, **de 25 a 40 por lección** (más si el tema lo pide) más su ⚡,
-sin soluciones. Son del orden de 2,000 a 3,000 en todo el curso.
+Llegan con cada lección, **de 25 a 40 por lección** (más si el tema lo pide) más su ⚡, sin soluciones: del orden de
+2,000 a 3,000 en todo el curso. Cuántos tiene cada lección lista: la [tabla de lecciones](#lecciones).
 
 **Semáforo:**
 
@@ -183,7 +183,11 @@ La ruta corta son las **17 lecciones 🎯** (decisión 10 de [`docs/Decisions.md
 4. Datos y diseño: `persistence`, `solid`, `gof`.
 
 Cada una marca de 0 a 6 ejercicios 🎯 en su `Exercises.md`; a medida que nacen, esta sección los lista uno por uno,
-como en el curso de Kotlin. Qué cubre cada lección en la ruta: la línea **🎯 Prioritaria** de su entrada en el
+como en el curso de Kotlin:
+
+- `strings`: 03 (`==` frente a `equals`), 10 (concatenar en un bucle), 13 (regex compilada una vez), 16 (la palabra
+  con mayor puntaje), 19 (code points y emojis), 22 (pool e `intern` medidos).
+ Qué cubre cada lección en la ruta: la línea **🎯 Prioritaria** de su entrada en el
 [temario](docs/Temario.md). Muchos de esos ejercicios usan el caso de la [Tienda](docs/Casos.md#la-ruta-prioritaria).
 
 No hace falta hacer el curso entero: [`docs/Rutas.md`](docs/Rutas.md) propone 10 recorridos según el objetivo

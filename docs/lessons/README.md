@@ -42,12 +42,11 @@ guía es lo que se lee para aprender. Mismo formato que las guías de `kotlin-fo
 `jshell` · `clibuild` · `decompile` (fase B1) · `clidiagnostics` · `clidebug` · `climisc` (fase B5). Se enlazan aquí
 cuando existan; índice en [`tutorials/README.md`](../../tutorials/README.md).
 
-Todavía no hay guías de lección: la primera nace con la lección piloto `strings` (fase B2 de
-[`CHECKLIST.md`](../../CHECKLIST.md#fase-b)). Cada sección agrega aquí su tabla cuando escribe su primera lección,
-con este formato (`#` es el orden dentro de la sección, el del nombre del archivo):
+Cada sección agrega aquí su tabla cuando escribe su primera lección (`#` es el orden dentro de la sección, el del
+nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md`](../../CHECKLIST.md#rc-en-detalle)).
 
 ### `02-language`
 
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
-| 02 | `strings` — Inmutabilidad, pool, intern y regex | — | — |
+| 02 | [`strings` — Inmutabilidad, pool, intern y regex](02-language/02-strings.md) | 36 | 30 |
