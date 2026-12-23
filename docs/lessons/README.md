@@ -160,3 +160,4 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`coverage` — Cobertura de código](17-quality/01-coverage.md) | 13 | 25 |
+| 02 | [`codequality` — Análisis estático y estilo](17-quality/02-codequality.md) | 8 | 25 |

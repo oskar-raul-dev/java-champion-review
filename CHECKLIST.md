@@ -52,8 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 7 · Diseño: `17 · codequality`, la última de la ruta.
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 5 · Backend: `05 · reflection`.
+La ruta 7 y la fase B9 quedaron completas (tags `ruta-7` y `phase-b9`). La revisión del piloto con el usuario
+([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -66,7 +67,7 @@ La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abie
 | B6 · Metaprogramación, JAR y módulos | `05-metaprogramming`, `06-packaging`, `07-modules` | 8 | B5 | ByteBuddy, Lombok, MapStruct, JavaPoet, plugins de empaquetado | ⬜️ |
 | B7 · APIs del JDK, sockets y GUI | `08-jdk-apis`, `09-sockets`, `10-gui` | 10 | B4 | OpenJFX | ⬜️ |
 | B8 · Web, datos, logging y librerías | `11-web`, `12-data`, `13-logging`, `14-libraries` | 6 | B6 | Servlet API, Tomcat, Jetty, drivers JDBC, Hibernate, JDBI, MyBatis, jOOQ, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika; PostgreSQL y MySQL en Docker | ⬜️ |
-| B9 · Diseño, testing y calidad | `15-design`, `16-testing`, `17-quality` | 10 | B3 | JUnit 4, Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless | ⬜️ |
+| B9 · Diseño, testing y calidad | `15-design`, `16-testing`, `17-quality` | 10 | B3 | JUnit 4, Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless | ✅ 2026-12-23 (tag `phase-b9`) |
 | B10 · Build y documentación | `18-maven`, `19-gradle`, `20-ant`, `21-docs` | 6 | B9 | Maven Plugin API, Ant, Ivy | ⬜️ |
 | B11 · Legacy, CI y entrevista | `23-legacy-jdks`, `24-ci`, `25-interview` | 3 | B10 | Toolchains de Maven, imágenes de Jenkins | ⬜️ |
 | B12 · Radar y cierre | `26-java25` y el 🐉 (intérprete de bytecode) | 5 + 🐉 | B5, B11 | — | ⬜️ |
@@ -236,8 +237,8 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 | 2 | [3 · Concurrencia](docs/Rutas.md#3--concurrencia-a-fondo) | 8 | `unittesting`, `immutability`, `patterns`, `generics`, `concurrentcollections`, `resilience`, `sockets`, `concurrency25` | B2, B4 | ✅ |
 | 3 | [2 · Lenguaje](docs/Rutas.md#2--lenguaje-moderno) | 7 | `clibuild`, `decompile`, `datetime`, `io`, `serialization`, `language25`, `apis25` | B1, B3 | ✅ |
 | 4 | [8 · Legacy](docs/Rutas.md#8--legacy-y-migraciones) | 5 | `modules`, `servlets`, `junit`, `ant`, `versions` | — | ✅ |
-| 5 | [7 · Diseño](docs/Rutas.md#7--diseño-pruebas-y-calidad) | 7 | `peaa`, `architecture`, `mockito`, `testingtools`, `pitest`, `coverage`, `codequality` | B9 | 🟡 |
-| 6 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework) | 6 | `reflection`, `annotations`, `mapping`, `httpraw`, `dataaccess`, `logging` | — | ⬜️ |
+| 5 | [7 · Diseño](docs/Rutas.md#7--diseño-pruebas-y-calidad) | 7 | `peaa`, `architecture`, `mockito`, `testingtools`, `pitest`, `coverage`, `codequality` | B9 | ✅ |
+| 6 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework) | 6 | `reflection`, `annotations`, `mapping`, `httpraw`, `dataaccess`, `logging` | — | 🟡 |
 | 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | ⬜️ |
 | 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | ⬜️ |
 | 9 | [10 · Completa](docs/Rutas.md#10--completa) | 12 + 🐉 | Las 12 de la decisión 21 (`08-jdk-apis`, `10-gui`, `apache`, `annotationprocessing`, `codegen`) y el jefe final | B6, B7, B8, B12 | ⬜️ |
@@ -298,7 +299,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`14-libraries`](#14-libraries) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
 | [`15-design`](#15-design) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
 | [`16-testing`](#16-testing) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
-| [`17-quality`](#17-quality) | ✅ | ✅ Maven | 🟡 1/2 | 🟡 1/2 | 🟡 1/2 | ➖ | B9 | `EN CREACIÓN` |
+| [`17-quality`](#17-quality) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B9 | `LISTO` |
 | [`18-maven`](#18-maven) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
 | [`19-gradle`](#19-gradle) | ✅ | ✅ Gradle ×3 | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
 | [`20-ant`](#20-ant) | ✅ | ✅ Ant | ✅ 1/1 | ➖ | ✅ 1/1 | ✅ tutorial y `check.sh` | B10 | `LISTO` |
@@ -506,7 +507,7 @@ Calidad de código.
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | 64 | `coverage` | ✅ | ✅ 13 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
-| 65 | `codequality` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
+| 65 | `codequality` | ✅ | ✅ 8 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
 
 ### 18-maven
 
@@ -753,3 +754,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 7: lección `testingtools` (`Split`, `ExchangeRates`, `StockTable`, `Mailer`; 17 pruebas con jqwik, WireMock, Testcontainers sobre PostgreSQL 17, Awaitility, ArchUnit y AssertJ; 25 ejercicios + ⚡ suite completa del `OrderService`; guía). Seis librerías de prueba fijadas en `junit-modern`.
 - **2026-12-23** · Ruta 7: lección `pitest` (`ShippingRules`, una suite débil con 100 % de líneas y otra buena; `PitestTest` corre PIT con la API de `pitest-entry`; 11 pruebas; tres mutantes equivalentes documentados; 25 ejercicios + ⚡; guía). PIT 1.31.1 fijado; `16-testing` completa.
 - **2026-12-23** · Ruta 7: lección `coverage` (`Discounts` con ramas y bytecode generado; `CoverageLab` instrumenta y analiza con la API de JaCoCo; 13 pruebas sobre sondas en condy, contadores, filtros y el `.exec`; 25 ejercicios + ⚡; guía). JaCoCo 0.8.16 en `17-quality` con `check` del 90 % de ramas.
+- **2026-12-23** · Ruta 7 · Diseño completa: lección `codequality` (`Prices` limpio y `@NullMarked`; `Smelly.java` pasado por Checkstyle, PMD, Error Prone con NullAway y SpotBugs, con la regla `new BigDecimal(double)` en las cuatro; CPD; 8 pruebas; 25 ejercicios + ⚡; guía). Las cinco herramientas en el build de `17-quality`; `.mvn/maven.config` calla el repositorio vencido de `jvnet-parent`. Fase B9 completa. Tags `ruta-7` y `phase-b9`.

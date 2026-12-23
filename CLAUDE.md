@@ -134,6 +134,10 @@ to the README lesson table, and apply the sync rules above. The definition of do
   module SDK, set by hand in *Project Structure → Modules*.
 - `release 21` produces bytecode 65 even when Maven runs on JDK 25; `26-java25` produces bytecode 69.
 - `*.code-workspace` is git-ignored on purpose (personal VS Code settings).
+- `.mvn/maven.config` turns off the resolver's prefix filter: an old POM (`javax.annotation-api` via `jvnet-parent`)
+  declares a repository with an expired certificate, and Maven warned on every `17-quality` build.
+- `17-quality` verify prints one PMD warning ("Adding current platform jrt-fs.jar"): harmless, the platform is JDK 21.
+  Its test classpath excludes Checkstyle's Saxon 13 because PMD 7 needs Saxon 12.
 
 ## Git
 

@@ -47,7 +47,7 @@ La fase en que se completa cada ruta está en [`CHECKLIST.md`](../CHECKLIST.md#r
 | [4 · JVM y diagnóstico](#4--jvm-y-diagnóstico) | Rendimiento, memoria, GC e incidentes en producción | `tutorials`, `04`, `05`, `22`, `26` | ⬜️ (B1–B12) |
 | [5 · Backend sin framework](#5--backend-sin-framework) | Entender lo que Spring hace por debajo | `03`, `05`, `11`, `12`, `13`, `15` | ⬜️ (B2–B9) |
 | [6 · Build, empaquetado y herramientas](#6--build-empaquetado-y-herramientas) | Quien mantiene builds y pipelines | `tutorials`, `06`, `07`, `17`–`21`, `24` | ⬜️ (B1–B11) |
-| [7 · Diseño, pruebas y calidad](#7--diseño-pruebas-y-calidad) | Revisiones de código y diseño | `15`, `16`, `17`, Effective Java | ⬜️ (B2–B9) |
+| [7 · Diseño, pruebas y calidad](#7--diseño-pruebas-y-calidad) | Revisiones de código y diseño | `15`, `16`, `17`, Effective Java | ✅ |
 | [8 · Legacy y migraciones](#8--legacy-y-migraciones) | Proyectos en 8 u 11, `javax`, JUnit 4, Ant | `07`, `11`, `16`, `20`, `23` | ✅ |
 | [9 · Entrevista](#9--entrevista) | Preparar una entrevista senior completa | Las 🎤 de todo el curso, `25` | ✅ (sus 🎤 crecen con cada lección nueva) |
 | [10 · Completa](#10--completa) | Todo el curso | Todas | ⬜️ (B1–B12) |
@@ -133,10 +133,10 @@ logging.
 |---|---|---|
 | 1 | [Bloque común](#bloque-común-de-lenguaje), más `datetime` e `io` | Núcleo |
 | 2 | `reflection`, `annotations`, `mapping` **(B6)** | Núcleo + ⚡ de `reflection` / `annotations` (mini DI) |
-| 3 | `httpraw`, `servlets` **(B8)** | Núcleo + ⚡ (mini servlet container) |
+| 3 | `httpraw` **(B8)**, `servlets` | Núcleo + ⚡ (mini servlet container) |
 | 4 | `persistence`, `dataaccess` **(B8)** | Núcleo + ⚡ de `persistence` |
 | 5 | `logging` **(B8)** | Núcleo |
-| 6 | `03 · resilience` y `15 · architecture` **(B9)** | Núcleo + ⚡ de `architecture` |
+| 6 | `03 · resilience` y `15 · architecture` | Núcleo + ⚡ de `architecture` |
 
 **Al terminar:** un servicio hexagonal con adaptadores HTTP y JDBC, sin framework, y las respuestas sobre
 `@Transactional`, N+1 y proxies.
@@ -148,10 +148,10 @@ Del `javac` a pelo a un pipeline de CI, pasando por JAR, módulos, Maven, Gradle
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | `tutorials/02-clibuild` | Todo |
-| 2 | `06 · jar`, `07 · modules` **(B6)** | Núcleo + ⚡ de `jar` |
+| 2 | `06 · jar` **(B6)**, `07 · modules` | Núcleo + ⚡ de `jar` |
 | 3 | `18 · maven`, `mavenadvanced` **(B10)** | Núcleo + ⚡ |
-| 4 | `19 · gradle`, `gradleadvanced`, `20 · ant` **(B10)** | Núcleo |
-| 5 | `17 · coverage`, `codequality` **(B9)** y `21 · javadoc` **(B10)** | Núcleo |
+| 4 | `19 · gradle`, `gradleadvanced` **(B10)**, `20 · ant` | Núcleo |
+| 5 | `17 · coverage`, `codequality` y `21 · javadoc` **(B10)** | Núcleo |
 | 6 | `24 · jenkins` **(B11)** | Núcleo + ⚡ |
 
 **Al terminar:** el pipeline del repo en Jenkins, con matriz de JDK y quality gate.
@@ -163,9 +163,9 @@ Para revisiones de código y entrevistas de diseño.
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | [Bloque común](#bloque-común-de-lenguaje) y [`EffectiveJava.md`](EffectiveJava.md) | Núcleo y lectura |
-| 2 | `solid`, `gof`, `peaa`, `architecture` **(B9)** | Núcleo + ⚡ de `solid` / `gof` |
-| 3 | `junit`, `mockito`, `testingtools`, `pitest` **(B9)** | Núcleo |
-| 4 | `coverage`, `codequality` **(B9)** | Núcleo + ⚡ |
+| 2 | `solid`, `gof`, `peaa`, `architecture` | Núcleo + ⚡ de `solid` / `gof` |
+| 3 | `junit`, `mockito`, `testingtools`, `pitest` | Núcleo |
+| 4 | `coverage`, `codequality` | Núcleo + ⚡ |
 
 **Al terminar:** rescatas una clase dios con pruebas de caracterización y la refactorizas con patrones.
 
@@ -212,7 +212,7 @@ sección).
 | 5 | `05-metaprogramming`, `06-packaging`, `07-modules` **(B6)** | Todo |
 | 6 | `08-jdk-apis`, `09-sockets`, `10-gui` **(B7)** | Todo |
 | 7 | `11-web`, `12-data`, `13-logging`, `14-libraries` **(B8)** | Todo |
-| 8 | `15-design`, `16-testing`, `17-quality` **(B9)** | Todo |
+| 8 | `15-design`, `16-testing`, `17-quality` | Todo |
 | 9 | `18-maven`, `19-gradle`, `20-ant`, `21-docs` **(B10)** | Todo |
 | 10 | `23-legacy-jdks`, `24-ci`, `25-interview` **(B11)** | Todo |
 | 11 | `26-java25` y el 🐉 **(B12)** | Todo |

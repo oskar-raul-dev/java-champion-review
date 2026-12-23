@@ -10,7 +10,8 @@ public final class Main {
     }
 
     public static void main(String[] args) {
-        System.out.println("apply(200000, VIP, 10 %) = " + Discounts.apply(200_000, true, new Discounts.Coupon("BIEN10", 10)));
-        System.out.println("Reporte de JaCoCo: ./mvnw -f 17-quality/pom.xml verify y abre target/site/jacoco/index.html");
+        Discounts.Coupon tenPercent = new Discounts.Coupon("BIEN10", 10);
+        System.out.println("apply(200000, VIP, 10 %) = " + Discounts.apply(200_000, true, tenPercent));
+        System.out.println("Reporte: ./mvnw -f 17-quality/pom.xml verify y abre target/site/jacoco/index.html");
     }
 }

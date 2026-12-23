@@ -1756,7 +1756,7 @@ Vive en `17-quality/`, junto con los linters.
 ### 17 · `codequality` — Análisis estático y estilo
 
 **Pregunta:** ¿Qué detecta cada herramienta de análisis estático y cómo se extiende?
-**Lección:** 65 de 79 · **Sección:** `17-quality` · **Fase:** B9 · **Estado:** pendiente
+**Lección:** 65 de 79 · **Sección:** `17-quality` · **Fase:** B9 · **Estado:** listo · **Guía:** [`02-codequality.md`](lessons/17-quality/02-codequality.md)
 **⚡:** La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs
 
 Vive en `17-quality/`: un proyecto Maven con todas las herramientas configuradas, que analiza las
@@ -2430,7 +2430,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
 | 64 | `coverage` | La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs | 25 | B9 | listo |
-| 65 | `codequality` | La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs | — | B9 | pendiente |
+| 65 | `codequality` | La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs | 25 | B9 | listo |
 
 **`18-maven`**
 

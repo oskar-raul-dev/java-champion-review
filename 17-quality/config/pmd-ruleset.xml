@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!-- Reglas de PMD de 17-quality: las usan el plugin de Maven (verify) y CodequalityTest -->
+<ruleset name="17-quality"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>Una selección de reglas de PMD 7 más una propia en XPath.</description>
+
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateField"/>
+    <rule ref="category/java/bestpractices.xml/UnusedLocalVariable"/>
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod"/>
+    <rule ref="category/java/errorprone.xml/AvoidDecimalLiteralsInBigDecimalConstructor"/>
+    <rule ref="category/java/errorprone.xml/EmptyCatchBlock"/>
+    <rule ref="category/java/errorprone.xml/CompareObjectsWithEquals"/>
+    <rule ref="category/java/design.xml/SimplifyBooleanReturns"/>
+    <rule ref="category/java/design.xml/CyclomaticComplexity">
+        <properties>
+            <property name="methodReportLevel" value="10"/>
+        </properties>
+    </rule>
+
+    <!-- Una regla propia en XPath sobre el AST de PMD 7: prohibido printStackTrace() sin argumentos -->
+    <rule name="NoPrintStackTrace"
+          language="java"
+          message="No uses printStackTrace(): registra la excepción con el logger"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>printStackTrace() escribe en System.err y se pierde en producción.</description>
+        <priority>3</priority>
+        <properties>
+            <property name="xpath">
+                <value><![CDATA[
+//MethodCall[@MethodName = 'printStackTrace'][ArgumentList[@Size = 0]]
+]]></value>
+            </property>
+        </properties>
+    </rule>
+</ruleset>
