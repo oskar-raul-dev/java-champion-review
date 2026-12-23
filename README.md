@@ -101,7 +101,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`17-quality/`](17-quality/) | [Calidad de código](docs/Temario.md#17-quality) | 4 · herramientas | `coverage`, `codequality` | ⬜️ fase B9 |
 | [`18-maven/`](18-maven/) | [Maven](docs/Temario.md#18-maven) | 4 · herramientas | `maven`, `mavenadvanced` | ⬜️ fase B10 |
 | [`19-gradle/`](19-gradle/) | [Gradle](docs/Temario.md#19-gradle) | 4 · Gradle | `gradle`, `gradleadvanced` | ⬜️ fase B10 |
-| [`20-ant/`](20-ant/) | [Apache Ant](docs/Temario.md#20-ant) | 4 · Ant | `ant` | ⬜️ fase B10 |
+| [`20-ant/`](20-ant/) | [Apache Ant](docs/Temario.md#20-ant) | 4 · Ant | `ant` | ✅ 1 de 1 (fase B10) |
 | [`21-docs/`](21-docs/) | [Documentación](docs/Temario.md#21-docs) | 4 · herramientas | `javadoc` | ⬜️ fase B10 |
 | [`22-cli-labs/`](22-cli-labs/) | [Labs de CLI](docs/Temario.md#22-cli-labs) | 5 · CLI | — (apps víctima y scripts) | 🟡 apps víctima (fase B5) |
 | [`23-legacy-jdks/`](23-legacy-jdks/) | [Versiones y migraciones](docs/Temario.md#23-legacy-jdks) | 5 · CLI | `versions` | ⬜️ fase B11 |
@@ -161,6 +161,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 56 | [`solid`](docs/lessons/15-design/01-solid.md) | Los cinco principios sobre la revisión de un `OrderService` legado: caracterización con seams, refactor, LSP en el JDK, Demeter | 25 | 02, 06, 09, 12, 16, 20 |
 | 57 | [`gof`](docs/lessons/15-design/02-gof.md) | Los nueve patrones más preguntados en Java 21, Composite, Command, State, Chain, Visitor frente a sealed, los 23 en el JDK, antipatrones | 25 | 01, 05, 08, 12, 16, 20 |
 | 60 | [`junit`](docs/lessons/16-testing/01-junit.md) | JUnit 3, 4 y Jupiter con la misma suite, Platform y motores, migración, extensiones (`Store`, resolvers), JUnit 6 | 25 | — |
+| 70 | [`ant`](docs/lessons/20-ant/01-ant.md) | Targets y `depends`, propiedades inmutables, filesets, `macrodef`, Ivy y antrun, migrar a Maven y Gradle (tutorial con `build.xml`) | 25 | — |
 | 74 | [`livecoding`](docs/lessons/25-interview/01-livecoding.md) | Protocolo de 35 minutos, pruebas sin JUnit, kit de plataforma, top-k, ventanas, streaming y map-reduce, revisión de PRs | 25 | — |
 | 75 | [`language25`](docs/lessons/26-java25/01-language25.md) | `_`, flexible constructors, archivos compactos, varios archivos, `import module`, patrones primitivos, Javadoc en Markdown (JDK 25) | 25 | — |
 | 76 | [`apis25`](docs/lessons/26-java25/02-apis25.md) | Gatherers, ClassFile API, Stable Values, KDF, ML-KEM, ML-DSA y PEM (JDK 25) | 25 | — |

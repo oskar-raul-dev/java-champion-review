@@ -15,7 +15,7 @@ desarrollar la sección.
 | JDK del radar | **25** (Temurin 25.0.4) | `26-java25/.sdkmanrc` (`java=25.0.4-tem`); `release 25` con `--enable-preview` |
 | Maven | **3.10.0** | Por Maven Wrapper 3.3.4 (`distributionType=only-script`) en la raíz, `06-packaging` y `09-sockets` |
 | Gradle | **9.9.0** | Un wrapper en cada proyecto de `19-gradle/` (`mirror`, `groovy`, `extensions`), con toolchain 21 |
-| Ant | — | No está instalado; `sdk install ant` cuando se desarrolle `20-ant` ⚠️ |
+| Ant | **1.10.18** | Con SDKMAN (`sdk install ant 1.10.18`), fuera del agregador; lo usa `20-ant` |
 | JUnit | **6.1.3** | `junit.version` en cada `pom.xml`; BOM `org.junit:junit-bom` en Gradle |
 | AssertJ | **3.27.7** | `assertj.version` |
 | maven-compiler-plugin | **3.16.0** | Con `-Xlint:all` |

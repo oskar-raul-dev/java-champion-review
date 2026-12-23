@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 8 · Legacy: `20 · ant`.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 8 · Legacy: `23 · versions`.
 La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
@@ -301,7 +301,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`17-quality`](#17-quality) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B9 | `PENDIENTE` |
 | [`18-maven`](#18-maven) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
 | [`19-gradle`](#19-gradle) | ✅ | ✅ Gradle ×3 | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
-| [`20-ant`](#20-ant) | ✅ | ✅ Ant | ⬜️ | ➖ | ⬜️ | ⬜️ | B10 | `PENDIENTE` |
+| [`20-ant`](#20-ant) | ✅ | ✅ Ant | ✅ 1/1 | ➖ | ✅ 1/1 | ✅ tutorial y `check.sh` | B10 | `LISTO` |
 | [`21-docs`](#21-docs) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
 | [`22-cli-labs`](#22-cli-labs) | ✅ | ✅ Maven | 🟡 víctimas | ✅ 9 | ➖ | ➖ | B5 | `EN CREACIÓN` |
 | [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B11 | `PENDIENTE` |
@@ -532,7 +532,7 @@ Apache Ant.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 70 | `ant` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B10 | `PENDIENTE` |
+| 70 | `ant` | ✅ | ✅ `check.sh` (15) | ✅ 25 | ✅ enunciado | ✅ | B10 | `LISTO` |
 
 ### 21-docs
 
@@ -745,3 +745,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 8: lección `modules` (`module-info` en `api`, `impl` y `app`, `PaymentProvider` por `ServiceLoader`, paquete interno; 10 pruebas en JVMs aparte; 25 ejercicios + ⚡ tienda modularizada; guía).
 - **2026-12-23** · Ruta 8: lección `servlets` (`EmbeddedTomcat`, `ShopInitializer`, `ShopServlets`, `ShopFilters`; 8 pruebas sobre Tomcat 11.0.30; 25 ejercicios + ⚡ mini servlet container; guía). Tomcat fijado en `docs/Versions.md`.
 - **2026-12-23** · Ruta 8: lección `junit` (JUnit 3 y 4 con Vintage, la misma suite migrada a Jupiter, `LauncherTest`, extensiones `TimingExtension`, `InventoryExtension` y `KnownBugExtension`; 47 pruebas; 25 ejercicios + ⚡; guía). JUnit 4.13.2 fijado en `docs/Versions.md`.
+- **2026-12-23** · Ruta 8: lección `ant` (`20-ant/build.xml` con 8 targets, tutorial README, `check.sh` con 15 comprobaciones, 25 ejercicios + ⚡ migrar Ant + Ivy; guía). Ant 1.10.18 instalado con SDKMAN y fijado en `docs/Versions.md` y `CLAUDE.md`.

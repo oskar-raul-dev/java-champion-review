@@ -1951,7 +1951,7 @@ Fuera del agregador de Maven.
 ### 20 · `ant` — Apache Ant (tutorial con build.xml)
 
 **Pregunta:** ¿Cómo era el build antes de Maven y cómo se migra?
-**Lección:** 70 de 79 · **Sección:** `20-ant` · **Fase:** B10 · **Estado:** pendiente
+**Lección:** 70 de 79 · **Sección:** `20-ant` · **Fase:** B10 · **Estado:** listo · **Guía:** [`01-ant.md`](lessons/20-ant/01-ant.md)
 **⚡:** Migrar un build de Ant + Ivy a Maven y a Gradle, comparando los JARs byte a byte
 
 Vive en `20-ant/`: un tutorial `.md` y un `build.xml` con ejercicios sencillos. Ant 1.10.18 (septiembre de 2026)
@@ -2450,7 +2450,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 70 | `ant` | Migrar un build de Ant + Ivy a Maven y a Gradle, comparando los JARs byte a byte | — | B10 | pendiente |
+| 70 | `ant` | Migrar un build de Ant + Ivy a Maven y a Gradle, comparando los JARs byte a byte | 25 | B10 | listo |
 
 **`21-docs`**
 

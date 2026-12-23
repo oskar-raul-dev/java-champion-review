@@ -179,7 +179,7 @@ Para proyectos que siguen en 8 u 11, con `javax`, JUnit 4 o builds de Ant.
 | 2 | `07 · modules` (migración 8 → 11 → 17) | Núcleo |
 | 3 | `11 · servlets` (`javax` → `jakarta`) | Núcleo |
 | 4 | `16 · junit` (de JUnit 3/4 a 6) | Núcleo + ⚡ |
-| 5 | `20 · ant` (migrar a Maven y Gradle) **(B10)** | Núcleo + ⚡ |
+| 5 | `20 · ant` (migrar a Maven y Gradle) | Núcleo + ⚡ |
 | 6 | `23 · versions` **(B11)** | Todo |
 
 **Al terminar:** sabes migrar un servicio de Java 8 a 21 paso a paso, con las JDK reales.

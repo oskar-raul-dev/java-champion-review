@@ -137,3 +137,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`junit` — De JUnit 3 a JUnit 6](16-testing/01-junit.md) | 47 | 25 |
+
+### `20-ant`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`ant` — Apache Ant (tutorial con build.xml)](20-ant/01-ant.md) | 0 | 25 |

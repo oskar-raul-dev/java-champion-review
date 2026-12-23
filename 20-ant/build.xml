@@ -1,14 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 20-ant: build de Ant. Los targets de los ejercicios se agregan con la sección. -->
-<project name="java-champion-ant" default="info" basedir=".">
-    <description>Tutorial y ejercicios de Apache Ant.</description>
+<!--
+  20-ant: un build de Ant para leer builds viejos y migrarlos. Los targets de este archivo muestran los conceptos del
+  tutorial (README.md); los de los ejercicios (Exercises.md) van en practice/build-ejercicios.xml.
+  Correr: ant -p (lista de targets), ant (el target por defecto), ant clean dist.
+-->
+<project name="tienda-ant" default="dist" basedir=".">
+    <description>Compila, empaqueta y corre el recibo de la tienda; muestra propiedades, filesets y condiciones.</description>
 
-    <!-- Raíz del monorepo, para copiar código entre proyectos -->
+    <!-- Las propiedades son INMUTABLES: la primera asignación gana. -Dversion=2.0 en la línea de comandos le gana a esta. -->
+    <property name="version" value="1.0"/>
+    <property name="version" value="9.9"/>
+    <property name="src.dir" location="src"/>
+    <property name="build.dir" location="build"/>
+    <property name="classes.dir" location="${build.dir}/classes"/>
+    <property name="dist.dir" location="${build.dir}/dist"/>
+    <property name="jar.file" location="${dist.dir}/tienda-${version}.jar"/>
     <property name="repo.dir" location=".."/>
 
-    <target name="info" description="Muestra la configuración básica">
-        <echo message="Repositorio: ${repo.dir}"/>
+    <!-- Un path con nombre, reutilizable (el "classpath" de Maven, a mano) -->
+    <path id="run.classpath">
+        <pathelement location="${jar.file}"/>
+    </path>
+
+    <target name="info" description="Muestra la configuración y las versiones">
+        <echo message="Versión: ${version} (la segunda asignación, 9.9, se ignoró)"/>
         <echo message="Ant: ${ant.version}"/>
         <echo message="Java: ${java.version}"/>
+    </target>
+
+    <target name="clean" description="Borra build/">
+        <delete dir="${build.dir}"/>
+    </target>
+
+    <target name="init">
+        <mkdir dir="${classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <!-- depends: init corre antes, una sola vez aunque varios targets dependan de él -->
+    <target name="compile" depends="init" description="Compila con release 21">
+        <javac srcdir="${src.dir}" destdir="${classes.dir}" release="21" includeantruntime="false" encoding="UTF-8">
+            <compilerarg value="-Xlint:all"/>
+        </javac>
+        <copy todir="${classes.dir}">
+            <fileset dir="resources" includes="**/*.properties"/>
+        </copy>
+    </target>
+
+    <target name="dist" depends="compile" description="Empaqueta un JAR ejecutable con su checksum">
+        <jar destfile="${jar.file}" basedir="${classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="dev.raul.oskar.learning.java.ant.Receipt"/>
+                <attribute name="Implementation-Version" value="${version}"/>
+            </manifest>
+        </jar>
+        <checksum file="${jar.file}" algorithm="SHA-256" fileext=".sha256"/>
+    </target>
+
+    <target name="run" depends="dist" description="Corre el JAR">
+        <java classname="dev.raul.oskar.learning.java.ant.Receipt" classpathref="run.classpath" fork="true"
+              failonerror="true"/>
+    </target>
+
+    <!-- Filesets y selectores: los pom.xml del monorepo, sin entrar a target/ ni a 26-java25/ -->
+    <target name="poms" description="Cuenta los pom.xml del repo con un fileset y selectores">
+        <fileset id="all.poms" dir="${repo.dir}" includes="**/pom.xml" excludes="**/target/**,26-java25/**"/>
+        <resourcecount property="poms.count" refid="all.poms"/>
+        <echo message="pom.xml en el repo (sin 26-java25): ${poms.count}"/>
+    </target>
+
+    <!-- Condiciones: un target que solo corre si la propiedad existe (if) -->
+    <target name="check-jdk">
+        <condition property="jdk21">
+            <equals arg1="${ant.java.version}" arg2="21"/>
+        </condition>
+    </target>
+
+    <target name="jdk-info" depends="check-jdk" if="jdk21" description="Solo corre con Java 21">
+        <echo message="Corriendo con Java 21: ${java.version}"/>
+    </target>
+
+    <!-- macrodef: una tarea propia con parámetros, para no repetir bloques -->
+    <macrodef name="banner">
+        <attribute name="text"/>
+        <sequential>
+            <echo message="==== @{text} ===="/>
+        </sequential>
+    </macrodef>
+
+    <target name="macro" description="Usa una tarea propia definida con macrodef">
+        <banner text="Tienda ${version}"/>
     </target>
 </project>
