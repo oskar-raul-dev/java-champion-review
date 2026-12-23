@@ -125,3 +125,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`modules` — JPMS](07-modules/01-modules.md) | 10 | 25 |
+
+### `11-web`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 02 | [`servlets` — Contenedores de servlets](11-web/02-servlets.md) | 8 | 25 |
