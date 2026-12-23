@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 14 (`04 · gc`): las 18 entradas de
+👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 15 (`T · clidebug`): las 18 entradas de
 la ruta corta, con `strings` (lista) como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
@@ -220,7 +220,7 @@ ajuste con ella se aplica a las siguientes.
 | 11 | `03 · loom` | B4 | — | ✅ |
 | 12 | `03 · concurrencyproblems` | B4 | — | ✅ |
 | 13 | `04 · memory` | B5 | JOL | ✅ |
-| 14 | `04 · gc` | B5 | — | ⬜️ |
+| 14 | `04 · gc` | B5 | — | ✅ |
 | 15 | `T · clidebug` y sus apps víctima en `22-cli-labs` | B5 | — | ⬜️ |
 | 16 | `12 · persistence` | B8 | Driver JDBC y base de pruebas | ⬜️ |
 | 17 | `15 · solid` | B9 | — | ⬜️ |
@@ -263,7 +263,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B2 | `PENDIENTE` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 6/12 | 🟡 6/12 | 🟡 6/12 | ➖ | B2, B3 | `EN CREACIÓN` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | 🟡 5/7 | 🟡 5/7 | 🟡 5/7 | ➖ | B4 | `EN CREACIÓN` |
-| [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 1/5 | 🟡 1/5 | 🟡 1/5 | ➖ | B5 | `EN CREACIÓN` |
+| [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 2/5 | 🟡 2/5 | 🟡 2/5 | ➖ | B5 | `EN CREACIÓN` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
 | [`07-modules`](#07-modules) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -358,7 +358,7 @@ La JVM por dentro.
 | 27 | `classloading` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
 | 28 | `bytecode` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
 | 29 | `memory` | ✅ | ✅ 15 | ✅ 25 | ✅ enunciado | ✅ | B5 | `LISTO` |
-| 30 | `gc` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
+| 30 | `gc` | ✅ | ✅ 19 | ✅ 25 | ✅ enunciado | ✅ | B5 | `LISTO` |
 | 31 | `jit` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B5 | `PENDIENTE` |
 
 ### 05-metaprogramming
@@ -697,3 +697,4 @@ Radar de Java 22 a 25.
   la ventana de carrera a 1 ms (con `onSpinWait` el duplicado no aparecía); `Exercises.md` con 25 ejercicios (6 🎯,
   6 🎤) y el ⚡ de los ascensores; guía `06-concurrencyproblems.md` (10 apartados, 10 enlaces). 299 pruebas.
 - **2026-12-23** · RC 13: lección `memory` (`ObjectSizes` con JOL 0.17, `MemoryAreas`, `References`, `Leaks`, `HeapHog` en JVM hija; 15 pruebas; 25 ejercicios + ⚡ parser HPROF; guía). JOL fijada en `docs/Versions.md`.
+- **2026-12-23** · RC 14: lección `gc` (`GcKind`, `GcLog` para logs de 8 y de 21, `ChildJvm`, `Jdks`, `GarbageWorkload`, `FlagMigration`; 19 pruebas con JVMs hijas, estables en tres corridas; 25 ejercicios + ⚡ Olimpiadas GC; guía).

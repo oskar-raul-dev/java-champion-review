@@ -821,7 +821,7 @@ El lab de GC y las apps víctima viven en `22-cli-labs/`.
 ### 04 · `gc` — Todos los recolectores en todas las versiones
 
 **Pregunta:** ¿Qué GC elijo, en qué versión y cómo lo leo?
-**Lección:** 30 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** pendiente
+**Lección:** 30 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** listo · **Guía:** [`04-gc.md`](lessons/04-jvm-internals/04-gc.md)
 **⚡:** **Olimpiadas GC**: misma carga × cada GC × cinco JDKs, parseo de logs y reporte
 **🎯 Prioritaria** (ruta corta): qué recolector elegir, flags que rompen el arranque en 17 y leer un log de GC
 
@@ -2330,7 +2330,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 27 | `classloading` | Hot reload de plugins con classloaders aislados | — | B5 | pendiente |
 | 28 | `bytecode` | Ofuscador simple con ASM (y su versión con la ClassFile API en `apis25`) | — | B5 | pendiente |
 | 29 | `memory` 🎯 | Detector de fugas: analizar un heap dump con la API de `jhsdb` o un parser HPROF propio | 25 | B5 | listo |
-| 30 | `gc` 🎯 | **Olimpiadas GC**: misma carga × cada GC × cinco JDKs, parseo de logs y reporte | — | B5 | pendiente |
+| 30 | `gc` 🎯 | **Olimpiadas GC**: misma carga × cada GC × cinco JDKs, parseo de logs y reporte | 25 | B5 | listo |
 | 31 | `jit` | Laboratorio JMH de la JIT: inlining, megamorfismo, escape analysis y eliminación de bounds checks, cada uno con un benchmark, el log de `PrintCompilation`/`PrintInlining` que lo explica y la flag que lo desactiva | — | B5 | pendiente |
 
 **`05-metaprogramming`**

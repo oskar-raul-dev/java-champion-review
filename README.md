@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 314 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 239 de las lecciones); con JDK 25
+Estado actual: 333 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 258 de las lecciones); con JDK 25
 se suman las 5 de humo de `26-java25`. Verificado el 22 de diciembre de 2026.
 
 ## Índice de secciones
@@ -85,7 +85,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`01-unit-testing/`](01-unit-testing/) | [Pruebas unitarias desde el día uno](docs/Temario.md#01-unit-testing) | 1 · Maven simple | `unittesting` | ⬜️ fase B2 |
 | [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | 🟡 6 de 12 (fase B2, B3) |
 | [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | 🟡 5 de 7 (fase B4) |
-| [`04-jvm-internals/`](04-jvm-internals/) | [La JVM por dentro](docs/Temario.md#04-jvm-internals) | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | 🟡 1 de 5 (fase B5) |
+| [`04-jvm-internals/`](04-jvm-internals/) | [La JVM por dentro](docs/Temario.md#04-jvm-internals) | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | 🟡 2 de 5 (fase B5) |
 | [`05-metaprogramming/`](05-metaprogramming/) | [Metaprogramación](docs/Temario.md#05-metaprogramming) | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | ⬜️ fase B6 |
 | [`06-packaging/`](06-packaging/) | [Empaquetado: el JAR por dentro](docs/Temario.md#06-packaging) | 3 · empaquetado | `jar` | ⬜️ fase B6 |
 | [`07-modules/`](07-modules/) | [Módulos (JPMS)](docs/Temario.md#07-modules) | 3 · multi-módulo | `modules` | ⬜️ fase B6 |
@@ -144,6 +144,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 24 | [`loom`](docs/lessons/03-concurrency/05-loom.md) | Hilos virtuales y carriers, pinning en 21 medido, el límite con `Semaphore`, `ThreadLocal`, observabilidad, cuándo no sirven | 25 | 01, 04, 08, 11, 15, 19 |
 | 25 | [`concurrencyproblems`](docs/lessons/03-concurrency/06-concurrencyproblems.md) | Cómo probar una carrera, check-then-act, single-flight, token bucket, filósofos, outbox, idempotencia con réplicas | 25 | 03, 07, 11, 14, 18, 22 |
 | 29 | [`memory`](docs/lessons/04-jvm-internals/03-memory.md) | Áreas de la JVM, tamaño de objetos con JOL, referencias y `Cleaner`, catálogo de fugas, carga frente a fuga, contenedores | 25 | 03, 08, 11, 14, 17, 21 |
+| 30 | [`gc`](docs/lessons/04-jvm-internals/04-gc.md) | Recolectores y versiones, ergonomía, leer logs de 8 y de 21, la misma carga con cada GC, flags de 8 que rompen 17 | 25 | 03, 06, 09, 12, 16, 20 |
 
 Lo que cubre cada una de las 79 entradas ya está en el [temario](docs/Temario.md#mapa-general), y su fase en
 [`CHECKLIST.md`](CHECKLIST.md#lecciones).
@@ -224,6 +225,8 @@ como en el curso de Kotlin:
   réplicas?).
 - `memory`: 03 (adiós PermGen), 08 (compressed oops), 11 (tres fugas clásicas), 14 (`Cleaner` frente a `finalize`), 17
   (carga o fuga), 21 (la JVM en un contenedor).
+- `gc`: 03 (leer una línea de G1), 06 (¿qué recolector elijo?), 09 (flags que rompen el arranque), 12 (una pausa larga
+  sin errores en el log), 16 (CMS y su *concurrent mode failure*), 20 (lab de migración de flags en cinco JDKs).
 
 No hace falta hacer el curso entero: [`docs/Rutas.md`](docs/Rutas.md) propone 10 recorridos según el objetivo
 (corta para entrevista, lenguaje moderno, concurrencia, JVM y diagnóstico, backend sin framework, build, diseño,

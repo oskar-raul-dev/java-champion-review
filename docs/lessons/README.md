@@ -71,3 +71,4 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 03 | [`memory` — Memoria y tamaño de los objetos](04-jvm-internals/03-memory.md) | 15 | 25 |
+| 04 | [`gc` — Todos los recolectores en todas las versiones](04-jvm-internals/04-gc.md) | 19 | 25 |
