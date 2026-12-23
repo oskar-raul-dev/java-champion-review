@@ -9,6 +9,13 @@ ENV CASC_JENKINS_CONFIG=/usr/share/jenkins/ref/casc.yaml
 COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
 RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
 
+# La caché de Maven (wrapper y repositorio) fuera de JENKINS_HOME, en un directorio del usuario jenkins: un volumen
+# montado aquí hereda ese dueño (montado sobre un directorio que no existe, sería de root)
+USER root
+RUN mkdir -p /opt/m2 && chown jenkins:jenkins /opt/m2
+USER jenkins
+ENV MAVEN_USER_HOME=/opt/m2
+
 # El repo montado pertenece a otro usuario: git lo rechazaría por "dubious ownership"
 RUN git config --global --add safe.directory '*'
 

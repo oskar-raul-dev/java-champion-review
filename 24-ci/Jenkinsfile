@@ -30,7 +30,9 @@ pipeline {
             steps {
                 script {
                     def modules = params.SECTIONS == 'all' ? '' : "-pl ${params.SECTIONS}"
-                    sh "./mvnw -B ${modules} verify"
+                    // en el contenedor, la caché de Maven vive en MAVEN_USER_HOME (un volumen); fuera, en ~/.m2
+                    def local = env.MAVEN_USER_HOME ? "-Dmaven.repo.local=${env.MAVEN_USER_HOME}/repository" : ''
+                    sh "./mvnw -B ${local} ${modules} verify"
                 }
             }
             post {

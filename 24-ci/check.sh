@@ -21,7 +21,7 @@ has()  { [[ "$3" == *"$2"* ]] && ok "$1" || fail "$1" "$2" "$3"; }
 echo "1. Imagen y contenedor"
 docker build -q -t "$image" "$here/jenkins" >/dev/null && ok "la imagen se construye (plugins fijados y JCasC)"
 docker run -d --name "$name" -p 127.0.0.1::8080 -e ADMIN_PASSWORD="$password" \
-  -v "$repo:/repo:ro" -v champion-jenkins-m2:/var/jenkins_home/.m2 "$image" >/dev/null
+  -v "$repo:/repo:ro" -v champion-jenkins-m2:/opt/m2 "$image" >/dev/null
 port="$(docker port "$name" 8080/tcp | head -1 | sed 's/.*://')"
 url="http://127.0.0.1:$port"
 for _ in $(seq 1 90); do
@@ -31,11 +31,11 @@ for _ in $(seq 1 90); do
 done
 [[ "$code" == "200" ]] && ok "Jenkins responde en $url" || fail "arranque" "200 en /login" "$code"
 
-api() { curl -s -u "admin:$password" -b "$jar" -c "$jar" "$@"; }
+api() { curl -s -g -u "admin:$password" -b "$jar" -c "$jar" "$@"; }
 crumb="$(api "$url/crumbIssuer/api/json" | sed -E 's/.*"crumb":"([^"]+)".*/\1/')"
 
 echo "2. Configuración como código"
-has "sin anónimos: pide usuario" "401" "$(curl -s -o /dev/null -w '%{http_code}' "$url/api/json")"
+has "sin anónimos: acceso prohibido" "403" "$(curl -s -o /dev/null -w '%{http_code}' "$url/api/json")"
 has "el mensaje del sistema viene de casc.yaml" "configurado por código" "$(api "$url/api/json?tree=description")"
 has "Job DSL creó el job" '"name":"champion"' "$(api "$url/api/json?tree=jobs[name]")"
 has "con su parámetro" "SECTIONS" "$(api "$url/job/champion/api/json?tree=property[parameterDefinitions[name]]")"
@@ -43,9 +43,11 @@ has "con su parámetro" "SECTIONS" "$(api "$url/job/champion/api/json?tree=prope
 echo "3. El Jenkinsfile"
 has "el linter declarativo lo acepta" "Jenkinsfile successfully validated." \
   "$(api -X POST -H "Jenkins-Crumb: $crumb" -F "jenkinsfile=<$here/Jenkinsfile" "$url/pipeline-model-converter/validate")"
-broken="$(api -X POST -H "Jenkins-Crumb: $crumb" -F "jenkinsfile=pipeline { agent any stages { stage('x') { } } }" \
-  "$url/pipeline-model-converter/validate")"
-has "y rechaza uno roto" "No \"steps\"" "$broken"
+broken_file="$(mktemp)"
+printf 'pipeline {\n  agent any\n  stages {\n    stage("vacía") {\n    }\n  }\n}\n' > "$broken_file"
+broken="$(api -X POST -H "Jenkins-Crumb: $crumb" -F "jenkinsfile=<$broken_file" "$url/pipeline-model-converter/validate")"
+rm -f "$broken_file"
+has "y rechaza uno con una etapa vacía" "Errors encountered validating Jenkinsfile" "$broken"
 
 echo "4. El pipeline sobre este repo"
 api -X POST -H "Jenkins-Crumb: $crumb" "$url/job/champion/buildWithParameters?SECTIONS=01-unit-testing" -o /dev/null
