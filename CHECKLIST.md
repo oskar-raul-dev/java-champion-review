@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 4 · JVM: `05 · agents`.
-La fase B5 quedó completa (tag `phase-b5`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
-abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 4 · JVM: `26 · jvm25`.
+La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -287,7 +286,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`02-language`](#02-language) | ✅ | ✅ Maven | ✅ 12/12 | ✅ 12/12 | ✅ 12/12 | ➖ | B2, B3 | `LISTO` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ✅ 7/7 | ✅ 7/7 | ✅ 7/7 | ➖ | B4 | `LISTO` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | ✅ 5/5 | ✅ 5/5 | ✅ 5/5 | ➖ | B5 | `LISTO` |
-| [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | 🟡 3/6 | 🟡 3/6 | 🟡 3/6 | ➖ | B6 | `EN CREACIÓN` |
+| [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | 🟡 4/6 | 🟡 4/6 | 🟡 4/6 | ➖ | B6 | `EN CREACIÓN` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
 | [`07-modules`](#07-modules) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
 | [`08-jdk-apis`](#08-jdk-apis) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
@@ -395,7 +394,7 @@ Metaprogramación.
 | 34 | `annotationprocessing` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
 | 35 | `mapping` | ✅ | ✅ 14 | ✅ 25 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | 36 | `codegen` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
-| 37 | `agents` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
+| 37 | `agents` | ✅ | ✅ 7 | ✅ 25 | ✅ enunciado | ✅ | B6 | `LISTO` |
 
 ### 06-packaging
 
@@ -773,3 +772,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 4: lección `jit` (`JitLab` con cinco cargas; 7 pruebas en JVMs hijas que leen `PrintCompilation` y `PrintInlining`: niveles, OSR, desoptimización, inlining, intrínsecos y escape analysis en bytes, en JDK 21 y 25; 25 ejercicios + ⚡; guía). `04-jvm-internals` completa.
 - **2026-12-23** · Ruta 4: tutorial `04-clidiagnostics` (README con nueve secciones sobre `jcmd`, `jinfo`, `jstat`, histogramas y dumps, NMT, JFR con `jfr view`, hilos en JSON, JMX y `jhsdb`; `check.sh` con 24 comprobaciones contra `HeapLeak` y `Deadlock`; 25 ejercicios + ⚡ tablero en la terminal).
 - **2026-12-23** · Ruta 4: tutorial `06-climisc` (`keytool` con SAN, `jarsigner` y un JAR alterado que no pasa, `jwebserver`, `serialver`, módulos y `jimage`, y el cementerio comparado con la JDK 8; `check.sh` con 19 comprobaciones; 25 ejercicios + ⚡). Los seis tutoriales listos. Fase B5 completa. Tag `phase-b5`.
+- **2026-12-23** · Ruta 4: lección `agents` (`CountingAgent` con `premain` y `agentmain`, `CountingTransformer` con ASM, `ShopApp` con cuatro modos; 7 pruebas en JVMs hijas: premain, `getObjectSize`, manifiesto inválido, Attach API con el aviso de JEP 451 y sin él, redefinición en caliente; 25 ejercicios + ⚡; guía).

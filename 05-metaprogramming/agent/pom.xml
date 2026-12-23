@@ -15,5 +15,15 @@
 
     <properties>
         <lesson>agents</lesson>
+        <!-- La misma ASM que 04-jvm-internals (repetida a propósito): el transformador del agente la usa -->
+        <asm.version>9.11.1</asm.version>
     </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.ow2.asm</groupId>
+            <artifactId>asm</artifactId>
+            <version>${asm.version}</version>
+        </dependency>
+    </dependencies>
 </project>

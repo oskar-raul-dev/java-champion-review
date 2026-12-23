@@ -951,7 +951,7 @@ funcionan.
 ### 05 · `agents` — Agentes e instrumentación
 
 **Pregunta:** ¿Cómo modifico clases que ya están cargadas?
-**Lección:** 37 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** pendiente
+**Lección:** 37 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** listo · **Guía:** [`06-agents.md`](lessons/05-metaprogramming/06-agents.md)
 **⚡:** Profiler-agente con ASM que inyecta medición de tiempos y escribe un flame graph
 
 - `premain` y `agentmain`, `MANIFEST.MF`, `-javaagent`.
@@ -2342,7 +2342,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 34 | `annotationprocessing` | Generador de builders y mappers con errores de compilación propios | — | B6 | pendiente |
 | 35 | `mapping` | Mapper propio en tres sabores (reflexión, `MethodHandle`, generado al compilar) medido con JMH contra MapStruct y ModelMapper | 25 | B6 | listo |
 | 36 | `codegen` | Generador de DTOs y mappers para la tienda a partir de un esquema JSON propio, en dos versiones (JavaPoet emitiendo fuentes y ClassFile API emitiendo bytecode), con pruebas que compilan en memoria lo generado | — | B6 | pendiente |
-| 37 | `agents` | Profiler-agente con ASM que inyecta medición de tiempos y escribe un flame graph | — | B6 | pendiente |
+| 37 | `agents` | Profiler-agente con ASM que inyecta medición de tiempos y escribe un flame graph | 25 | B6 | listo |
 
 **`06-packaging`**
 

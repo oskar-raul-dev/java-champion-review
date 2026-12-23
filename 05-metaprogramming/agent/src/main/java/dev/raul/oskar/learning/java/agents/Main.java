@@ -1,16 +1,14 @@
 package dev.raul.oskar.learning.java.agents;
 
-/**
- * Punto de entrada de la lección {@code agents}.
- *
- * <p>Por ahora solo marca el paquete; el recorrido de la lección se agrega al desarrollarla.
- */
+/** Recorrido de la lección {@code agents}: los agentes se ven en JVMs hijas; aquí, cómo correr uno a mano. */
 public final class Main {
 
     private Main() {
     }
 
     public static void main(String[] args) {
-        System.out.println("Lección agents: en construcción");
+        System.out.println("Un agente es un JAR con Premain-Class en el manifiesto: java -javaagent:agente.jar=paquete …");
+        System.out.println("Agente de la lección: " + CountingAgent.class.getName());
+        System.out.println("Pruébalo: ./mvnw -f 05-metaprogramming/pom.xml -pl agent test -Dtest='AgentsTest'");
     }
 }
