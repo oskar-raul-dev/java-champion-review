@@ -58,6 +58,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | 07 | [`exceptions` — Checked, try-with-resources y causas](02-language/07-exceptions.md) | 19 | 25 |
 | 08 | [`collections` — Colecciones por dentro](02-language/08-collections.md) | 24 | 26 |
 | 09 | [`functional` — Lambdas y Streams](02-language/09-functional.md) | 24 | 25 |
+| 10 | [`datetime` — `java.time` bien usado](02-language/10-datetime.md) | 20 | 25 |
 
 ### `03-concurrency`
 

@@ -534,7 +534,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 ### 02 · `datetime` — `java.time` bien usado
 
 **Pregunta:** ¿`java.time` bien usado y por qué `Date` no?
-**Lección:** 17 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**Lección:** 17 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** listo · **Guía:** [`10-datetime.md`](lessons/02-language/10-datetime.md)
 **⚡:** Calendario de entregas de la tienda: días hábiles por país con festivos, horario de verano, corte a las 14:00 en la zona del almacén y promesas de entrega calculadas con un `Clock` inyectado, probado en las transiciones de DST
 
 - `java.time` [8]: `Instant`, `LocalDate`, `ZonedDateTime`, `OffsetDateTime`, `Duration` frente a `Period`.
@@ -2307,7 +2307,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 14 | `exceptions` 🎯 | Jerarquía de errores de la tienda con traducción entre capas y un `Result<T, E>` sellado; un registro de fallos que conserva `cause` y `suppressed`, comparado con JMH contra excepciones sin stack trace | 25 | B3 | listo |
 | 15 | `collections` 🎯 | `HashMap` propio con treeify, comparado con el del JDK | 26 | B3 | listo |
 | 16 | `functional` 🎯 | Librería de Gatherers propios (ventanas, dedupe, rate limit) | 25 | B3 | listo |
-| 17 | `datetime` | Calendario de entregas de la tienda: días hábiles por país con festivos, horario de verano, corte a las 14:00 en la zona del almacén y promesas de entrega calculadas con un `Clock` inyectado, probado en las transiciones de DST | — | B3 | pendiente |
+| 17 | `datetime` | Calendario de entregas de la tienda: días hábiles por país con festivos, horario de verano, corte a las 14:00 en la zona del almacén y promesas de entrega calculadas con un `Clock` inyectado, probado en las transiciones de DST | 25 | B3 | listo |
 | 18 | `io` | `tail -f` y `grep` de los logs de la tienda en Java puro: `WatchService`, `FileChannel` y `MappedByteBuffer` sobre un archivo de 1 GB, con lectura por líneas en UTF-8 sin cargarlo entero y una medición frente a `BufferedReader` | — | B3 | pendiente |
 | 19 | `serialization` | Explotar y blindar: una gadget chain de juguete que ejecuta código al deserializar, el filtro (JEP 290 / 415) que la bloquea y la migración del mismo `Order` a JSON con versionado de esquema | — | B3 | pendiente |
 

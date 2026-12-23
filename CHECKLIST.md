@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 2 · Lenguaje: `02 · datetime`.
-B1 quedó cerrada (tag `phase-b1`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
-abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 2 · Lenguaje: `02 · io`.
+La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -284,7 +283,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 |---|---|---|---|---|---|---|---|---|
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 4/6 | 🟡 4/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B2 | `LISTO` |
-| [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 9/12 | 🟡 9/12 | 🟡 9/12 | ➖ | B2, B3 | `EN CREACIÓN` |
+| [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 10/12 | 🟡 10/12 | 🟡 10/12 | ➖ | B2, B3 | `EN CREACIÓN` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ✅ 7/7 | ✅ 7/7 | ✅ 7/7 | ➖ | B4 | `LISTO` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 2/5 | 🟡 2/5 | 🟡 2/5 | ➖ | B5 | `EN CREACIÓN` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -354,7 +353,7 @@ Lenguaje de 8 a 25.
 | 14 | `exceptions` | ✅ | ✅ 19 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 15 | `collections` | ✅ | ✅ 24 | ✅ 26 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 16 | `functional` | ✅ | ✅ 24 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
-| 17 | `datetime` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
+| 17 | `datetime` | ✅ | ✅ 20 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 18 | `io` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 | 19 | `serialization` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 
@@ -738,3 +737,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 3 · Concurrencia completa: lección `concurrency25` (`RequestContext` con scoped values, `StructuredCheckout`, `PinningGone`; 9 pruebas con JDK 25; 25 ejercicios + ⚡; guía). Tag `ruta-3`.
 - **2026-12-23** · Ruta 2: tutorial `02-clibuild` (README con 9 apartados, ejemplos de una tienda en dos módulos, `check.sh` con 23 comprobaciones, 25 ejercicios + ⚡ construir sin Maven).
 - **2026-12-23** · Ruta 2: tutorial `03-decompile` (README con 6 apartados, `Constructs.java` con diez construcciones, `check.sh` con 20 comprobaciones, 25 ejercicios + ⚡ catálogo; Vineflower 1.12.0 y CFR 0.152 fijados). B1 completa: tag `phase-b1`.
+- **2026-12-23** · Ruta 2: lección `datetime` (`TimeTypes`, `Dst`, `Formats`, `Shipping` con `Clock`, `Legacy`; 20 pruebas; 25 ejercicios + ⚡ calendario de entregas; guía).
