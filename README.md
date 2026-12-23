@@ -70,7 +70,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 890 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 815 de las lecciones); con JDK 25
+Estado actual: 898 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 823 de las lecciones); con JDK 25
 se suman las 39 de `26-java25` (5 de humo, 14 de `language25`, 11 de `apis25` y 9 de `concurrency25`). Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
@@ -103,7 +103,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`18-maven/`](18-maven/) | [Maven](docs/Temario.md#18-maven) | 4 · herramientas | `maven`, `mavenadvanced` | ✅ 2 de 2 (fase B10) |
 | [`19-gradle/`](19-gradle/) | [Gradle](docs/Temario.md#19-gradle) | 4 · Gradle | `gradle`, `gradleadvanced` | ✅ 2 de 2 (fase B10) |
 | [`20-ant/`](20-ant/) | [Apache Ant](docs/Temario.md#20-ant) | 4 · Ant | `ant` | ✅ 1 de 1 (fase B10) |
-| [`21-docs/`](21-docs/) | [Documentación](docs/Temario.md#21-docs) | 4 · herramientas | `javadoc` | ⬜️ fase B10 |
+| [`21-docs/`](21-docs/) | [Documentación](docs/Temario.md#21-docs) | 4 · herramientas | `javadoc` | ✅ 1 de 1 (fase B10) |
 | [`22-cli-labs/`](22-cli-labs/) | [Labs de CLI](docs/Temario.md#22-cli-labs) | 5 · CLI | — (apps víctima y scripts) | 🟡 apps víctima (fase B5) |
 | [`23-legacy-jdks/`](23-legacy-jdks/) | [Versiones y migraciones](docs/Temario.md#23-legacy-jdks) | 5 · CLI | `versions` | ✅ 1 de 1 (fase B11) |
 | [`24-ci/`](24-ci/) | [Integración continua](docs/Temario.md#24-ci) | 5 · Docker | `jenkins` | ⬜️ fase B11 |
@@ -181,6 +181,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 68 | [`gradle`](docs/lessons/19-gradle/01-gradle.md) | Las tres fases, Kotlin frente a Groovy, catálogo de versiones, api frente a implementation, highest wins y strictly, y el espejo de una lección de Maven | 25 | — |
 | 69 | [`gradleadvanced`](docs/lessons/19-gradle/02-gradleadvanced.md) | Un plugin binario en Java con extensión y Provider API, una tarea incremental y cacheable (UP-TO-DATE, FROM-CACHE), configuración perezosa y caché de configuración, probado con TestKit | 25 | — |
 | 70 | [`ant`](docs/lessons/20-ant/01-ant.md) | Targets y `depends`, propiedades inmutables, filesets, `macrodef`, Ivy y antrun, migrar a Maven y Gradle (tutorial con `build.xml`) | 25 | — |
+| 71 | [`javadoc`](docs/lessons/21-docs/01-javadoc.md) | Etiquetas (y las del JDK que no son estándar), {@snippet} validado, -Xdoclint, enlaces al JDK, hoja de estilos, un taglet y un doclet propios | 25 | — |
 | 72 | [`versions`](docs/lessons/23-legacy-jdks/01-versions.md) | Qué rompe en cada salto de 8 a 25 medido en las cinco LTS, `jdeps`, `jdeprscan`, `--release`, Spring y el calendario | 25 | — |
 | 74 | [`livecoding`](docs/lessons/25-interview/01-livecoding.md) | Protocolo de 35 minutos, pruebas sin JUnit, kit de plataforma, top-k, ventanas, streaming y map-reduce, revisión de PRs | 25 | — |
 | 75 | [`language25`](docs/lessons/26-java25/01-language25.md) | `_`, flexible constructors, archivos compactos, varios archivos, `import module`, patrones primitivos, Javadoc en Markdown (JDK 25) | 25 | — |

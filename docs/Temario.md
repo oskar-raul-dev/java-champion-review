@@ -1994,7 +1994,7 @@ Documentación. **Build:** nivel 4 · **Fase:** B10 · 1 lección.
 ### 21 · `javadoc` — Documentación del código y su HTML
 
 **Pregunta:** ¿Cómo documento una API y personalizo el HTML que genera Javadoc?
-**Lección:** 71 de 79 · **Sección:** `21-docs` · **Fase:** B10 · **Estado:** pendiente
+**Lección:** 71 de 79 · **Sección:** `21-docs` · **Fase:** B10 · **Estado:** listo · **Guía:** [`01-javadoc.md`](lessons/21-docs/01-javadoc.md)
 **⚡:** Doclet propio que genera el índice de lecciones en Markdown, más un taglet `@java` que pinta la versión como insignia y una hoja de estilos del repo
 
 - Comentarios de documentación: dónde van (`/** */`), primera oración como resumen, HTML permitido, `{@code}`,
@@ -2456,7 +2456,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 71 | `javadoc` | Doclet propio que genera el índice de lecciones en Markdown, más un taglet `@java` que pinta la versión como insignia y una hoja de estilos del repo | — | B10 | pendiente |
+| 71 | `javadoc` | Doclet propio que genera el índice de lecciones en Markdown, más un taglet `@java` que pinta la versión como insignia y una hoja de estilos del repo | 25 | B10 | listo |
 
 **`23-legacy-jdks`**
 

@@ -52,9 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 6 · Build: `21 · javadoc`.
-`19-gradle` quedó completa. La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no
-bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 6 · Build: `24 · jenkins`, la última de la ruta.
+La fase B10 quedó completa (tag `phase-b10`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle))
+sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -68,7 +68,7 @@ bloquea.
 | B7 · APIs del JDK, sockets y GUI | `08-jdk-apis`, `09-sockets`, `10-gui` | 10 | B4 | OpenJFX | ⬜️ |
 | B8 · Web, datos, logging y librerías | `11-web`, `12-data`, `13-logging`, `14-libraries` | 6 | B6 | Servlet API, Tomcat, Jetty, drivers JDBC, Hibernate, JDBI, MyBatis, jOOQ, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika; PostgreSQL y MySQL en Docker | ⬜️ |
 | B9 · Diseño, testing y calidad | `15-design`, `16-testing`, `17-quality` | 10 | B3 | JUnit 4, Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless | ✅ 2026-12-23 (tag `phase-b9`) |
-| B10 · Build y documentación | `18-maven`, `19-gradle`, `20-ant`, `21-docs` | 6 | B9 | Maven Plugin API, Ant, Ivy | ⬜️ |
+| B10 · Build y documentación | `18-maven`, `19-gradle`, `20-ant`, `21-docs` | 6 | B9 | Maven Plugin API, Ant, Ivy | ✅ 2026-12-23 (tag `phase-b10`) |
 | B11 · Legacy, CI y entrevista | `23-legacy-jdks`, `24-ci`, `25-interview` | 3 | B10 | Toolchains de Maven, imágenes de Jenkins | ⬜️ |
 | B12 · Radar y cierre | `26-java25` y el 🐉 (intérprete de bytecode) | 5 + 🐉 | B5, B11 | — | ⬜️ |
 
@@ -303,7 +303,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`18-maven`](#18-maven) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B10 | `LISTO` |
 | [`19-gradle`](#19-gradle) | ✅ | ✅ Gradle ×3 | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B10 | `LISTO` |
 | [`20-ant`](#20-ant) | ✅ | ✅ Ant | ✅ 1/1 | ➖ | ✅ 1/1 | ✅ tutorial y `check.sh` | B10 | `LISTO` |
-| [`21-docs`](#21-docs) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
+| [`21-docs`](#21-docs) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B10 | `LISTO` |
 | [`22-cli-labs`](#22-cli-labs) | ✅ | ✅ Maven | 🟡 víctimas | ✅ 9 | ➖ | ➖ | B5 | `EN CREACIÓN` |
 | [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
 | [`24-ci`](#24-ci) | ✅ | ⬜️ Docker | ➖ | ➖ | ⬜️ | ➖ | B11 | `PENDIENTE` |
@@ -541,7 +541,7 @@ Documentación.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 71 | `javadoc` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B10 | `PENDIENTE` |
+| 71 | `javadoc` | ✅ | ✅ 8 | ✅ 25 | ✅ enunciado | ✅ | B10 | `LISTO` |
 
 ### 22-cli-labs
 
@@ -766,3 +766,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 6: lección `mavenadvanced` (`18-maven/extensions` con `stamp-maven-plugin` y `guard-extension`, en el agregador antes de `18-maven`; `Consumer`; 5 pruebas que instalan los dos en un repo temporal y los usan; 25 ejercicios + ⚡; guía). `18-maven` completa.
 - **2026-12-23** · Ruta 6: lección `gradle` (`mirror` multiproyecto en DSL de Kotlin con catálogo, `api`/`implementation`, conflicto de SLF4J y `strictly`, y el espejo de `unittesting` que compara pruebas con Maven; `groovy` en DSL de Groovy; `check.sh` con 20 comprobaciones; 25 ejercicios + ⚡; guía).
 - **2026-12-23** · Ruta 6: lección `gradleadvanced` (`19-gradle/extensions` con un plugin binario en Java: `ChecksumExtension`, `ChecksumTask` incremental y cacheable, `ChecksumPlugin`; 8 pruebas con TestKit; 25 ejercicios + ⚡; guía). `19-gradle` completa.
+- **2026-12-23** · Ruta 6: lección `javadoc` (`Catalog` y `Price` documentados con todas las etiquetas y dos `{@snippet}`, `JavaVersionTaglet`, `CoverageDoclet`; 8 pruebas con javadoc en el mismo proceso; 25 ejercicios + ⚡; guía). Fase B10 completa (`18-maven`, `19-gradle`, `20-ant`, `21-docs`). Tag `phase-b10`.

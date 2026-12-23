@@ -197,3 +197,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 |---|---|---|---|
 | 01 | [`gradle` — Gradle con DSL de Groovy y de Kotlin](19-gradle/01-gradle.md) | `check.sh` (20) | 25 |
 | 02 | [`gradleadvanced` — Plugins, caché y extensiones de Gradle](19-gradle/02-gradleadvanced.md) | 8 (TestKit) | 25 |
+
+### `21-docs`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`javadoc` — Documentación del código y su HTML](21-docs/01-javadoc.md) | 8 | 25 |
