@@ -15,5 +15,72 @@
 
     <properties>
         <lesson>pitest</lesson>
+        <!-- Fijadas para pitest (B9); se repiten a propósito, sin parent común entre secciones -->
+        <pitest.version>1.31.1</pitest.version>
+        <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
+        <descartes.version>1.3.4</descartes.version>
     </properties>
+
+    <dependencies>
+        <!-- PitestTest corre PIT desde una prueba (la API de pitest-entry) para comparar dos suites -->
+        <dependency>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-entry</artifactId>
+            <version>${pitest.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-junit5-plugin</artifactId>
+            <version>${pitest-junit5-plugin.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- No se ata a verify (tarda): ./mvnw -f 16-testing/pom.xml -pl mutation test-compile org.pitest:pitest-maven:mutationCoverage -->
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>${pitest.version}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-junit5-plugin</artifactId>
+                        <version>${pitest-junit5-plugin.version}</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <targetClasses>
+                        <param>dev.raul.oskar.learning.java.pitest.*</param>
+                    </targetClasses>
+                    <!-- Solo la suite buena: la débil existe para compararla en PitestTest -->
+                    <targetTests>
+                        <param>dev.raul.oskar.learning.java.pitest.ShippingRulesTest</param>
+                    </targetTests>
+                    <excludedClasses>
+                        <param>dev.raul.oskar.learning.java.pitest.Main</param>
+                    </excludedClasses>
+                    <!-- Explícito: sin esta lista el plugin genera otra mezcla de mutadores; así coincide con PitestTest -->
+                    <mutators>
+                        <mutator>DEFAULTS</mutator>
+                    </mutators>
+                    <threads>4</threads>
+                    <timestampedReports>false</timestampedReports>
+                    <!-- Los tres sobrevivientes son mutantes equivalentes (19 de 22, 86 %; ver la guía) -->
+                    <mutationThreshold>85</mutationThreshold>
+                    <outputFormats>
+                        <param>HTML</param>
+                        <param>XML</param>
+                    </outputFormats>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

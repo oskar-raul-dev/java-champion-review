@@ -141,6 +141,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | 01 | [`junit` — De JUnit 3 a JUnit 6](16-testing/01-junit.md) | 47 | 25 |
 | 02 | [`mockito` — Dobles de prueba y Mockito por dentro](16-testing/02-mockito.md) | 21 | 25 |
 | 03 | [`testingtools` — El resto de la caja de herramientas](16-testing/03-testingtools.md) | 17 | 25 |
+| 04 | [`pitest` — Pruebas de mutación](16-testing/04-pitest.md) | 11 | 25 |
 
 ### `20-ant`
 
