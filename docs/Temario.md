@@ -791,7 +791,7 @@ El lab de GC y las apps víctima viven en `22-cli-labs/`.
 ### 04 · `memory` — Memoria y tamaño de los objetos
 
 **Pregunta:** ¿Dónde vive cada cosa y cuánto pesa un objeto?
-**Lección:** 29 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** pendiente
+**Lección:** 29 de 79 · **Sección:** `04-jvm-internals` · **Fase:** B5 · **Estado:** listo · **Guía:** [`03-memory.md`](lessons/04-jvm-internals/03-memory.md)
 **⚡:** Detector de fugas: analizar un heap dump con la API de `jhsdb` o un parser HPROF propio
 **🎯 Prioritaria** (ruta corta): qué cambió de 8 a 21 en memoria, tamaño de objetos y fugas lentas
 
@@ -2329,7 +2329,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 |---|---|---|---|---|---|
 | 27 | `classloading` | Hot reload de plugins con classloaders aislados | — | B5 | pendiente |
 | 28 | `bytecode` | Ofuscador simple con ASM (y su versión con la ClassFile API en `apis25`) | — | B5 | pendiente |
-| 29 | `memory` 🎯 | Detector de fugas: analizar un heap dump con la API de `jhsdb` o un parser HPROF propio | — | B5 | pendiente |
+| 29 | `memory` 🎯 | Detector de fugas: analizar un heap dump con la API de `jhsdb` o un parser HPROF propio | 25 | B5 | listo |
 | 30 | `gc` 🎯 | **Olimpiadas GC**: misma carga × cada GC × cinco JDKs, parseo de logs y reporte | — | B5 | pendiente |
 | 31 | `jit` | Laboratorio JMH de la JIT: inlining, megamorfismo, escape analysis y eliminación de bounds checks, cada uno con un benchmark, el log de `PrintCompilation`/`PrintInlining` que lo explica y la flag que lo desactiva | — | B5 | pendiente |
 

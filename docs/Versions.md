@@ -47,7 +47,7 @@ se fijan aquí **al empezar su fase**, no antes; la columna dice qué hay que fi
 |---|---|---|
 | `01-unit-testing`, `02-language`, `15-design`, `25-interview` | Base | JMH para el ⚡ de `strings` (B2) y las lecciones que midan (B3) ⚠️ |
 | `03-concurrency` | Base | jcstress (B4) |
-| `04-jvm-internals` | Base | JOL, JMH, ASM (B5) |
+| `04-jvm-internals` | Base + **JOL 0.17** (`jol.version`, `jol-core`; fijada en RC 13 para `memory`) | JMH y ASM (B5) |
 | `05-metaprogramming` | Base, multi-módulo | ByteBuddy, ASM, Lombok, MapStruct, JavaPoet (B6) |
 | `06-packaging`, `07-modules`, `09-sockets` | Base y wrapper propio en `06` y `09` | Plugins de empaquetado: shade, assembly, source, javadoc, gpg, jlink, jpackage (B6, B7) |
 | `08-jdk-apis`, `10-gui` | Base | OpenJFX (B7) |
