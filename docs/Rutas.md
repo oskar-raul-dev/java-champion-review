@@ -42,7 +42,7 @@ La fase en que se completa cada ruta está en [`CHECKLIST.md`](../CHECKLIST.md#r
 | Ruta | Para quién | Secciones | Hoy |
 |---|---|---|---|
 | [1 · Corta](#1--corta) | Quien tiene una entrevista senior en pocos días | `tutorials`, `02`, `03`, `04`, `12`, `15` | ✅ 18 de 18 |
-| [2 · Lenguaje moderno](#2--lenguaje-moderno) | La base de todas las demás: de Java 8 a 21 | `tutorials`, `01`, `02` | ⬜️ (B1–B3) |
+| [2 · Lenguaje moderno](#2--lenguaje-moderno) | La base de todas las demás: de Java 8 a 21 | `tutorials`, `01`, `02` | ✅ |
 | [3 · Concurrencia a fondo](#3--concurrencia-a-fondo) | Quien escribe código concurrente | `02`, `03`, `09`, `26` | ✅ |
 | [4 · JVM y diagnóstico](#4--jvm-y-diagnóstico) | Rendimiento, memoria, GC e incidentes en producción | `tutorials`, `04`, `05`, `22`, `26` | ⬜️ (B1–B12) |
 | [5 · Backend sin framework](#5--backend-sin-framework) | Entender lo que Spring hace por debajo | `03`, `05`, `11`, `12`, `13`, `15` | ⬜️ (B2–B9) |
@@ -86,7 +86,7 @@ El lenguaje de 8 a 21 a fondo, con su bytecode; es la base de todas las demás r
 | 4 | `patterns`, `generics`, `exceptions` | Núcleo + ⚡ |
 | 5 | `collections`, `functional` | Núcleo + ⚡ |
 | 6 | `datetime`, `io`, `serialization` | Núcleo + ⚡ |
-| 7 | `26 · language25` y `apis25` (lo que viene después de 21) **(B12)** | Opcional |
+| 7 | `26 · language25` y `apis25` (lo que viene después de 21) | Opcional |
 
 **Al terminar:** escribes Java 21 idiomático y sabes qué genera javac para cada construcción. **Sigue con:** la ruta
 de tu objetivo (3 a 9).

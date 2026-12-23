@@ -52,8 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 2 · Lenguaje: `26 · apis25` (JDK 25).
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 8 · Legacy: `07 · modules`.
+La ruta 2 quedó completa (tag `ruta-2`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
+abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -234,8 +235,8 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 |---|---|---|---|---|---|
 | 1 | [9 · Entrevista](docs/Rutas.md#9--entrevista) | 1 | `livecoding` | — | ✅ |
 | 2 | [3 · Concurrencia](docs/Rutas.md#3--concurrencia-a-fondo) | 8 | `unittesting`, `immutability`, `patterns`, `generics`, `concurrentcollections`, `resilience`, `sockets`, `concurrency25` | B2, B4 | ✅ |
-| 3 | [2 · Lenguaje](docs/Rutas.md#2--lenguaje-moderno) | 7 | `clibuild`, `decompile`, `datetime`, `io`, `serialization`, `language25`, `apis25` | B1, B3 | 🟡 |
-| 4 | [8 · Legacy](docs/Rutas.md#8--legacy-y-migraciones) | 5 | `modules`, `servlets`, `junit`, `ant`, `versions` | — | ⬜️ |
+| 3 | [2 · Lenguaje](docs/Rutas.md#2--lenguaje-moderno) | 7 | `clibuild`, `decompile`, `datetime`, `io`, `serialization`, `language25`, `apis25` | B1, B3 | ✅ |
+| 4 | [8 · Legacy](docs/Rutas.md#8--legacy-y-migraciones) | 5 | `modules`, `servlets`, `junit`, `ant`, `versions` | — | 🟡 |
 | 5 | [7 · Diseño](docs/Rutas.md#7--diseño-pruebas-y-calidad) | 7 | `peaa`, `architecture`, `mockito`, `testingtools`, `pitest`, `coverage`, `codequality` | B9 | ⬜️ |
 | 6 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework) | 6 | `reflection`, `annotations`, `mapping`, `httpraw`, `dataaccess`, `logging` | — | ⬜️ |
 | 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | ⬜️ |
@@ -307,7 +308,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B11 | `PENDIENTE` |
 | [`24-ci`](#24-ci) | ✅ | ⬜️ Docker | ➖ | ➖ | ⬜️ | ➖ | B11 | `PENDIENTE` |
 | [`25-interview`](#25-interview) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
-| [`26-java25`](#26-java25) | ✅ | ✅ Maven 25 | 🟡 2/5 | 🟡 2/5 | 🟡 2/5 | ➖ | B12 | `EN CREACIÓN` |
+| [`26-java25`](#26-java25) | ✅ | ✅ Maven 25 | 🟡 3/5 | 🟡 3/5 | 🟡 3/5 | ➖ | B12 | `EN CREACIÓN` |
 
 ## Lecciones
 
@@ -584,7 +585,7 @@ Radar de Java 22 a 25.
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | 75 | `language25` | ✅ | ✅ 14 | ✅ 25 | ✅ enunciado | ✅ | B12 | `LISTO` |
-| 76 | `apis25` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
+| 76 | `apis25` | ✅ | ✅ 11 | ✅ 25 | ✅ enunciado | ✅ | B12 | `LISTO` |
 | 77 | `concurrency25` | ✅ | ✅ 9 | ✅ 25 | ✅ enunciado | ✅ | B12 | `LISTO` |
 | 78 | `jvm25` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
 | 79 | `ffm` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
@@ -741,3 +742,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 2: lección `io` (`Encodings`, `Buffers`, `Paths2`, `StreamsApi`, `Watching`; 14 pruebas; 25 ejercicios + ⚡ tail -f y grep; guía).
 - **2026-12-23** · Ruta 2: lección `serialization` (`Streams` con flujos forjados, `Order`, `Ranges`, `Singletons`, `DangerousReadObject`; 13 pruebas; 25 ejercicios + ⚡ explotar y blindar; guía). `02-language` completa: B3 cerrada, tag `phase-b3`.
 - **2026-12-23** · Ruta 2: lección `language25` (`Unnamed`, `FlexibleConstructors`, `PrimitivePatterns`, `ModuleImports` y tres ejemplos de línea de comandos; 14 pruebas con JDK 25; 25 ejercicios + ⚡ parte 1; guía).
+- **2026-12-23** · Ruta 2 · Lenguaje completa: lección `apis25` (`GatherersDemo`, `ClassFiles`, `Stable`, `Crypto25`; 11 pruebas con JDK 25; 25 ejercicios + ⚡ parte 2; guía). Tag `ruta-2`.
