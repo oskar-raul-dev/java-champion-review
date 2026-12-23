@@ -52,8 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), `05 · annotationprocessing` y `codegen` (cierran B6), después la ruta 11 · El JDK a fondo y el 🐉.
-La ruta 4 quedó completa (tag `ruta-4`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 11 · El JDK a fondo, empezando por `14 · apache` (cierra B8); después el 🐉.
+La fase B6 quedó completa (tag `phase-b6`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
 abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
@@ -64,7 +64,7 @@ abierta y no bloquea.
 | B3 · Lenguaje | El resto de `02-language` | 11 | B2 | — | ✅ 2026-12-23 (tag `phase-b3`) |
 | B4 · Concurrencia | `03-concurrency` | 7 | B3 | jcstress (solo para el ⚡ de `locks`, al resolverlo) | ✅ 2026-12-23 (tag `phase-b4`) |
 | B5 · JVM y diagnóstico | `04-jvm-internals`, tutoriales `04-clidiagnostics`, `05-clidebug`, `06-climisc` y las apps víctima de `22-cli-labs` | 8 | B3 | JOL, ASM; herramientas externas (decisión 12) | ✅ 2026-12-23 (tag `phase-b5`) |
-| B6 · Metaprogramación, JAR y módulos | `05-metaprogramming`, `06-packaging`, `07-modules` | 8 | B5 | ByteBuddy, Lombok, MapStruct, JavaPoet, plugins de empaquetado | 🟡 6 de 8: faltan `annotationprocessing` y `codegen` |
+| B6 · Metaprogramación, JAR y módulos | `05-metaprogramming`, `06-packaging`, `07-modules` | 8 | B5 | ByteBuddy, Lombok, MapStruct, JavaPoet, plugins de empaquetado | ✅ 2026-12-23 (tag `phase-b6`) |
 | B7 · APIs del JDK, sockets y GUI | `08-jdk-apis`, `09-sockets`, `10-gui` | 10 | B4 | OpenJFX | ⬜️ |
 | B8 · Web, datos, logging y librerías | `11-web`, `12-data`, `13-logging`, `14-libraries` | 6 | B6 | Servlet API, Tomcat, Jetty, drivers JDBC, Hibernate, JDBI, MyBatis, jOOQ, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika; PostgreSQL y MySQL en Docker | ⬜️ |
 | B9 · Diseño, testing y calidad | `15-design`, `16-testing`, `17-quality` | 10 | B3 | JUnit 4, Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless | ✅ 2026-12-23 (tag `phase-b9`) |
@@ -241,7 +241,7 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 | 6 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework) | 6 | `reflection`, `annotations`, `mapping`, `httpraw`, `dataaccess`, `logging` | — | ✅ |
 | 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | ✅ |
 | 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | ✅ |
-| 9 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework), su paso opcional | 2 | `annotationprocessing`, `codegen` | B6 | ⬜️ |
+| 9 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework), su paso opcional | 2 | `annotationprocessing`, `codegen` | B6 | ✅ |
 | 10 | [11 · El JDK a fondo](docs/Rutas.md#11--el-jdk-a-fondo) | 10 | `apache`, `security`, `networking`, `xmltext`, `platform`, `imaging`, `sound`, `awt`, `swing`, `javafx` | B7, B8 | ⬜️ |
 | 11 | [10 · Completa](docs/Rutas.md#10--completa) | 🐉 | El jefe final: intérprete de bytecode | B12 | ⬜️ |
 
@@ -289,7 +289,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`02-language`](#02-language) | ✅ | ✅ Maven | ✅ 12/12 | ✅ 12/12 | ✅ 12/12 | ➖ | B2, B3 | `LISTO` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ✅ 7/7 | ✅ 7/7 | ✅ 7/7 | ➖ | B4 | `LISTO` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | ✅ 5/5 | ✅ 5/5 | ✅ 5/5 | ➖ | B5 | `LISTO` |
-| [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | 🟡 4/6 | 🟡 4/6 | 🟡 4/6 | ➖ | B6 | `EN CREACIÓN` |
+| [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ✅ 6/6 | ✅ 6/6 | ✅ 6/6 | ➖ | B6 | `LISTO` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
 | [`07-modules`](#07-modules) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
 | [`08-jdk-apis`](#08-jdk-apis) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
@@ -394,9 +394,9 @@ Metaprogramación.
 |---|---|---|---|---|---|---|---|---|
 | 32 | `reflection` | ✅ | ✅ 17 | ✅ 25 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | 33 | `annotations` | ✅ | ✅ 10 | ✅ 25 | ✅ enunciado | ✅ | B6 | `LISTO` |
-| 34 | `annotationprocessing` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
+| 34 | `annotationprocessing` | ✅ | ✅ 18 | ✅ 25 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | 35 | `mapping` | ✅ | ✅ 14 | ✅ 25 | ✅ enunciado | ✅ | B6 | `LISTO` |
-| 36 | `codegen` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
+| 36 | `codegen` | ✅ | ✅ 14 | ✅ 25 | ✅ enunciado | ✅ | B6 | `LISTO` |
 | 37 | `agents` | ✅ | ✅ 7 | ✅ 25 | ✅ enunciado | ✅ | B6 | `LISTO` |
 
 ### 06-packaging
@@ -779,3 +779,5 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 4: lección `jvm25` (`ObjectSizes`, `AotDemo`, `UnsafeMemory`; 7 pruebas con JDK 25 en JVMs hijas: compact headers, caché AOT, GC, JFR method-timing, `Unsafe` y SecurityManager; 25 ejercicios + ⚡; guía).
 - **2026-12-23** · Ruta 4 · JVM completa: lección `ffm` (`OffHeap` con arenas, segmentos y el struct `point`; `Libc` con `strlen` y `qsort` con upcall; 7 pruebas con JDK 25; 25 ejercicios + ⚡ binding a sqlite3 o zlib; guía). Con JDK 25, `26-java25` suma 53 pruebas. Tag `ruta-4`.
 - **2026-12-23** · Revisión de documentos y **decisión 21 resuelta**: ruta 11 · El JDK a fondo (`08-jdk-apis`, `10-gui`, `apache`) y paso opcional de la ruta 5 (`annotationprocessing`, `codegen`). Corregidos los pasos ya hechos de B1 y B2, el estado de B6 y B12, la infraestructura (tags, Ant) y las marcas (B5), (B10) y (B11) de la ruta 10.
+- **2026-12-23** · Ruta 5, paso opcional: lección `annotationprocessing` (`BuilderProcessor` para records y `ServiceProcessor` al estilo AutoService, `MemoryCompilation` para probarlos; `processor-usage` los usa; 18 pruebas: rondas, errores con su línea, `MirroredTypeException`, límites del `Filer`; 25 ejercicios + ⚡; guía). La guía de `mapping` pasa de `03` a `04`, su orden en el temario.
+- **2026-12-23** · Ruta 5, paso opcional completo: lección `codegen` (`SourceGenerators` con cuatro formas de emitir un record, `RuntimeCompiler`, `BytecodeRules` con ByteBuddy, `MoneyPlugin` de javac; 14 pruebas; 25 ejercicios + ⚡; guía). JavaPoet, ByteBuddy, FreeMarker y Velocity fijados. Fase B6 completa. Tag `phase-b6`.

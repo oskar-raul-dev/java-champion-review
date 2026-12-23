@@ -15,5 +15,33 @@
 
     <properties>
         <lesson>reflection</lesson>
+        <!-- Fijadas para codegen (B6) -->
+        <javapoet.version>0.24.0</javapoet.version>
+        <byte-buddy.version>1.18.17</byte-buddy.version>
+        <freemarker.version>2.3.35</freemarker.version>
+        <velocity.version>2.5</velocity.version>
     </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.palantir.javapoet</groupId>
+            <artifactId>javapoet</artifactId>
+            <version>${javapoet.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.bytebuddy</groupId>
+            <artifactId>byte-buddy</artifactId>
+            <version>${byte-buddy.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.freemarker</groupId>
+            <artifactId>freemarker</artifactId>
+            <version>${freemarker.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.velocity</groupId>
+            <artifactId>velocity-engine-core</artifactId>
+            <version>${velocity.version}</version>
+        </dependency>
+    </dependencies>
 </project>

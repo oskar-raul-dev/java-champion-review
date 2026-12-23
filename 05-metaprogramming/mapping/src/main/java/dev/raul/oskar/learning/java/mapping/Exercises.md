@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `mapping` · **Guía:** [`docs/lessons/05-metaprogramming/03-mapping.md`](../../../../../../../../../../../docs/lessons/05-metaprogramming/03-mapping.md) ·
+> **Lección:** `mapping` · **Guía:** [`docs/lessons/05-metaprogramming/04-mapping.md`](../../../../../../../../../../../docs/lessons/05-metaprogramming/04-mapping.md) ·
 > **Dónde se resuelven:** `mapping/src/main/java/.../mapping/practice/ExNN<Nombre>.java` y su prueba en
 > `mapping/src/test/java/.../mapping/practice/ExNN<Nombre>Test.java` · **Correr:**
 > `./mvnw -f 05-metaprogramming/pom.xml -pl mapping test -Dtest='**/practice/*Test'`

@@ -896,7 +896,7 @@ Lombok y MapStruct quedan aislados en `mapping/` para no contaminar al resto.
 ### 05 · `annotationprocessing` — Procesadores de anotaciones
 
 **Pregunta:** ¿Cómo genero código en tiempo de compilación?
-**Lección:** 34 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** pendiente
+**Lección:** 34 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** listo · **Guía:** [`03-annotationprocessing.md`](lessons/05-metaprogramming/03-annotationprocessing.md)
 **⚡:** Generador de builders y mappers con errores de compilación propios
 
 - `AbstractProcessor`, `@SupportedAnnotationTypes`, registro con `META-INF/services` o `-processor`.
@@ -908,7 +908,7 @@ Lombok y MapStruct quedan aislados en `mapping/` para no contaminar al resto.
 ### 05 · `mapping` — Lombok, MapStruct y librerías de mapeo
 
 **Pregunta:** ¿Qué generan Lombok y MapStruct y qué alternativa elijo?
-**Lección:** 35 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** listo · **Guía:** [`03-mapping.md`](lessons/05-metaprogramming/03-mapping.md)
+**Lección:** 35 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** listo · **Guía:** [`04-mapping.md`](lessons/05-metaprogramming/04-mapping.md)
 **⚡:** Mapper propio en tres sabores (reflexión, `MethodHandle`, generado al compilar) medido con JMH contra MapStruct y ModelMapper
 
 Encaja aquí porque casi todas son procesadores de anotaciones o reflexión: se usan y luego se abren para ver cómo
@@ -938,7 +938,7 @@ funcionan.
 ### 05 · `codegen` — Generadores de código
 
 **Pregunta:** ¿Qué otras formas hay de generar código?
-**Lección:** 36 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** pendiente
+**Lección:** 36 de 79 · **Sección:** `05-metaprogramming` · **Fase:** B6 · **Estado:** listo · **Guía:** [`05-codegen.md`](lessons/05-metaprogramming/05-codegen.md)
 **⚡:** Generador de DTOs y mappers para la tienda a partir de un esquema JSON propio, en dos versiones (JavaPoet emitiendo fuentes y ClassFile API emitiendo bytecode), con pruebas que compilan en memoria lo generado
 
 - JavaPoet (Palantir) para emitir Java legible.
@@ -2339,9 +2339,9 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 |---|---|---|---|---|---|
 | 32 | `reflection` | Mini contenedor de DI con scopes, detección de ciclos y proxies | 25 | B6 | listo |
 | 33 | `annotations` | Mini contenedor de DI con scopes, detección de ciclos y proxies | 25 | B6 | listo |
-| 34 | `annotationprocessing` | Generador de builders y mappers con errores de compilación propios | — | B6 | pendiente |
+| 34 | `annotationprocessing` | Generador de builders y mappers con errores de compilación propios | 25 | B6 | listo |
 | 35 | `mapping` | Mapper propio en tres sabores (reflexión, `MethodHandle`, generado al compilar) medido con JMH contra MapStruct y ModelMapper | 25 | B6 | listo |
-| 36 | `codegen` | Generador de DTOs y mappers para la tienda a partir de un esquema JSON propio, en dos versiones (JavaPoet emitiendo fuentes y ClassFile API emitiendo bytecode), con pruebas que compilan en memoria lo generado | — | B6 | pendiente |
+| 36 | `codegen` | Generador de DTOs y mappers para la tienda a partir de un esquema JSON propio, en dos versiones (JavaPoet emitiendo fuentes y ClassFile API emitiendo bytecode), con pruebas que compilan en memoria lo generado | 25 | B6 | listo |
 | 37 | `agents` | Profiler-agente con ASM que inyecta medición de tiempos y escribe un flame graph | 25 | B6 | listo |
 
 **`06-packaging`**

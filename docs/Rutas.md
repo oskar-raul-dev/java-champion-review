@@ -52,7 +52,7 @@ La 11 se completa con B7 y B8.
 | [7 · Diseño, pruebas y calidad](#7--diseño-pruebas-y-calidad) | Revisiones de código y diseño | `15`, `16`, `17`, Effective Java | ✅ |
 | [8 · Legacy y migraciones](#8--legacy-y-migraciones) | Proyectos en 8 u 11, `javax`, JUnit 4, Ant | `07`, `11`, `16`, `20`, `23` | ✅ |
 | [9 · Entrevista](#9--entrevista) | Preparar una entrevista senior completa | Las 🎤 de todo el curso, `25` | ✅ (sus 🎤 crecen con cada lección nueva) |
-| [10 · Completa](#10--completa) | Todo el curso | Todas | 🟡 67 de 79 y falta el 🐉 |
+| [10 · Completa](#10--completa) | Todo el curso | Todas | 🟡 69 de 79 y falta el 🐉 |
 | [11 · El JDK a fondo](#11--el-jdk-a-fondo) | Quien quiere las APIs del JDK que casi nadie repasa: criptografía, redes, XML, JMX, imagen, audio y GUI | `08`, `10`, `14` | ⬜️ (B7, B8) |
 
 Las rutas 3 a 8 comparten el [bloque común](#bloque-común-de-lenguaje); la 2 lo contiene entero.
@@ -140,7 +140,7 @@ logging.
 | 4 | `persistence`, `dataaccess` | Núcleo + ⚡ de `persistence` |
 | 5 | `logging` | Núcleo |
 | 6 | `03 · resilience` y `15 · architecture` | Núcleo + ⚡ de `architecture` |
-| 7 | `05 · annotationprocessing` **(B6)** y `codegen` **(B6)**: generar al compilar lo que el paso 2 hace por reflexión | Opcional |
+| 7 | `05 · annotationprocessing` y `codegen`: generar al compilar lo que el paso 2 hace por reflexión | Opcional |
 
 **Al terminar:** un servicio hexagonal con adaptadores HTTP y JDBC, sin framework, y las respuestas sobre
 `@Transactional`, N+1 y proxies.
@@ -213,7 +213,7 @@ sección).
 | 2 | `01-unit-testing` y las 12 lecciones de `02-language` | Todo |
 | 3 | `03-concurrency` | Todo |
 | 4 | `04-jvm-internals`, tutoriales `04` a `06` y `22-cli-labs` | Todo |
-| 5 | `05-metaprogramming`, `06-packaging`, `07-modules` **(B6)** | Todo |
+| 5 | `05-metaprogramming`, `06-packaging`, `07-modules` | Todo |
 | 6 | `08-jdk-apis`, `09-sockets`, `10-gui` **(B7)** | Todo |
 | 7 | `11-web`, `12-data`, `13-logging`, `14-libraries` **(B8)** | Todo |
 | 8 | `15-design`, `16-testing`, `17-quality` | Todo |

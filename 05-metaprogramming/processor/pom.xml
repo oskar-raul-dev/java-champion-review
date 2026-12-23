@@ -16,4 +16,18 @@
     <properties>
         <lesson>annotationprocessing.processor</lesson>
     </properties>
+
+    <build>
+        <plugins>
+            <!-- Este módulo registra sus procesadores en META-INF/services. Sin proc=none, javac los encontraría en
+                 target/classes e intentaría correrlos para compilarse a sí mismos, cuando todavía no existen -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <proc>none</proc>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

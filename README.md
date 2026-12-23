@@ -70,7 +70,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 933 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 858 de las lecciones); con JDK 25
+Estado actual: 965 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 890 de las lecciones); con JDK 25
 se suman las 53 de `26-java25` (5 de humo, 14 de `language25`, 11 de `apis25`, 9 de `concurrency25`, 7 de `jvm25` y 7 de `ffm`). Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
@@ -87,7 +87,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | ✅ 12 de 12 (fase B2, B3) |
 | [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | ✅ 7 de 7 (fase B4) |
 | [`04-jvm-internals/`](04-jvm-internals/) | [La JVM por dentro](docs/Temario.md#04-jvm-internals) | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | ✅ 5 de 5 (fase B5) |
-| [`05-metaprogramming/`](05-metaprogramming/) | [Metaprogramación](docs/Temario.md#05-metaprogramming) | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | 🟡 4 de 6 (fase B6) |
+| [`05-metaprogramming/`](05-metaprogramming/) | [Metaprogramación](docs/Temario.md#05-metaprogramming) | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | ✅ 6 de 6 (fase B6) |
 | [`06-packaging/`](06-packaging/) | [Empaquetado: el JAR por dentro](docs/Temario.md#06-packaging) | 3 · empaquetado | `jar` | ✅ 1 de 1 (fase B6) |
 | [`07-modules/`](07-modules/) | [Módulos (JPMS)](docs/Temario.md#07-modules) | 3 · multi-módulo | `modules` | ✅ 1 de 1 (fase B6) |
 | [`08-jdk-apis/`](08-jdk-apis/) | [Paqueterías especiales del JDK](docs/Temario.md#08-jdk-apis) | 2 · Maven + deps | `imaging`, `sound`, `networking`, `security`, `xmltext`, `platform` | ⬜️ fase B7 |
@@ -160,7 +160,9 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 31 | [`jit`](docs/lessons/04-jvm-internals/05-jit.md) | Intérprete, C1 y C2 por niveles, OSR, desoptimización, inlining e intrínsecos, escape analysis medido en bytes, y por qué hace falta JMH | 25 | — |
 | 32 | [`reflection`](docs/lessons/05-metaprogramming/01-reflection.md) | Class y miembros, setAccessible frente al encapsulamiento fuerte, genéricos en runtime, records y sellados, MethodHandles y un @Transactional casero con Proxy | 25 | — |
 | 33 | [`annotations`](docs/lessons/05-metaprogramming/02-annotations.md) | Elementos y defaults, retención SOURCE/CLASS/RUNTIME vista en el bytecode, @Inherited, @Repeatable, anotaciones de tipo, records, validador y meta-anotaciones | 25 | — |
-| 35 | [`mapping`](docs/lessons/05-metaprogramming/03-mapping.md) | Lombok por dentro y sus trampas, @Value frente a record, MapStruct generado al compilar, ModelMapper que adivina en runtime, Jackson y el mapeo a mano | 25 | — |
+| 34 | [`annotationprocessing`](docs/lessons/05-metaprogramming/03-annotationprocessing.md) | Procesadores con Filer y Messager, el modelo javax.lang.model, rondas, isolating y aggregating, registro (y el cambio de JDK 23) y pruebas en memoria | 25 | 02, 10, 11, 17, 65 |
+| 35 | [`mapping`](docs/lessons/05-metaprogramming/04-mapping.md) | Lombok por dentro y sus trampas, @Value frente a record, MapStruct generado al compilar, ModelMapper que adivina en runtime, Jackson y el mapeo a mano | 25 | — |
+| 36 | [`codegen`](docs/lessons/05-metaprogramming/05-codegen.md) | Text blocks, JavaPoet, FreeMarker y Velocity, compilar en memoria, JShell, subclases con ByteBuddy, un plugin de javac y generar desde esquemas | 25 | 10 |
 | 37 | [`agents`](docs/lessons/05-metaprogramming/06-agents.md) | premain y agentmain, el manifiesto, un ClassFileTransformer con ASM, getObjectSize, retransformar y redefinir, y la Attach API con JEP 451 | 25 | — |
 | 38 | [`jar`](docs/lessons/06-packaging/01-jar.md) | El ZIP leído a mano, el manifiesto y sus trampas, -jar frente a -cp, clases duplicadas, multi-release, reproducibles, shebang, zip slip | 25 | — |
 | 39 | [`modules`](docs/lessons/07-modules/01-modules.md) | Directivas de `module-info`, servicios con `ServiceLoader`, encapsulamiento fuerte, classpath frente a module path, migrar de 8 a 17 | 25 | — |

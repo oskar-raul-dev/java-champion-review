@@ -1,9 +1,9 @@
-# 03 · `mapping` — Lombok, MapStruct y librerías de mapeo
+# 04 · `mapping` — Lombok, MapStruct y librerías de mapeo
 
 <!-- toc -->
 ## Índice
 
-- [03 · `mapping` — Lombok, MapStruct y librerías de mapeo](#03--mapping--lombok-mapstruct-y-librerías-de-mapeo)
+- [04 · `mapping` — Lombok, MapStruct y librerías de mapeo](#04--mapping--lombok-mapstruct-y-librerías-de-mapeo)
   - [Qué vas a aprender](#qué-vas-a-aprender)
   - [Teoría](#teoría)
     - [1. Lombok: qué genera y cómo](#1-lombok-qué-genera-y-cómo)

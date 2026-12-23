@@ -16,4 +16,42 @@
     <properties>
         <lesson>annotationprocessing.usage</lesson>
     </properties>
+
+    <dependencies>
+        <!-- Solo por las anotaciones, que son de retención SOURCE: provided, no llegan a runtime -->
+        <dependency>
+            <groupId>dev.raul.oskar.learning.java</groupId>
+            <artifactId>metaprogramming-processor</artifactId>
+            <version>${project.version}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Los procesadores se declaran aparte: desde JDK 23, javac ya no corre los que encuentra en el classpath -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>dev.raul.oskar.learning.java</groupId>
+                            <artifactId>metaprogramming-processor</artifactId>
+                            <version>${project.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+                <executions>
+                    <!-- Las pruebas no llevan nuestras anotaciones: sin esto, -Xlint:processing avisa por las de JUnit -->
+                    <execution>
+                        <id>default-testCompile</id>
+                        <configuration>
+                            <proc>none</proc>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>

@@ -174,7 +174,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 |---|---|---|---|
 | 01 | [`reflection` — Reflexión en runtime](05-metaprogramming/01-reflection.md) | 17 | 25 |
 | 02 | [`annotations` — Definir y leer anotaciones](05-metaprogramming/02-annotations.md) | 10 | 25 |
-| 03 | [`mapping` — Lombok, MapStruct y librerías de mapeo](05-metaprogramming/03-mapping.md) | 14 | 25 |
+| 03 | [`annotationprocessing` — Procesadores de anotaciones](05-metaprogramming/03-annotationprocessing.md) | 18 | 25 |
+| 04 | [`mapping` — Lombok, MapStruct y librerías de mapeo](05-metaprogramming/04-mapping.md) | 14 | 25 |
+| 05 | [`codegen` — Generadores de código](05-metaprogramming/05-codegen.md) | 14 | 25 |
 | 06 | [`agents` — Agentes e instrumentación](05-metaprogramming/06-agents.md) | 7 | 25 |
 
 ### `13-logging`

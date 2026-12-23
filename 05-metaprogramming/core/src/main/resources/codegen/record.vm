@@ -1,0 +1,4 @@
+package ${packageName};
+
+public record ${name}(#foreach($f in $fields)${f.type} ${f.name}#if($foreach.hasNext), #end#end) {
+}
