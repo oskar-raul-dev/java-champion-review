@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 8 (`03 · jmm`): las 18 entradas de
+👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 9 (`03 · locks`): las 18 entradas de
 la ruta corta, con `strings` (lista) como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
@@ -214,7 +214,7 @@ ajuste con ella se aplica a las siguientes.
 | 5 | `02 · exceptions` | B3 | — | ✅ |
 | 6 | `02 · collections` | B3 | — | ✅ |
 | 7 | `02 · functional` | B3 | — | ✅ |
-| 8 | `03 · jmm` | B4 | — | ⬜️ |
+| 8 | `03 · jmm` | B4 | — | ✅ |
 | 9 | `03 · locks` | B4 | — | ⬜️ |
 | 10 | `03 · executors` | B4 | — | ⬜️ |
 | 11 | `03 · loom` | B4 | — | ⬜️ |
@@ -262,7 +262,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 1/6 | 🟡 1/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B2 | `PENDIENTE` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 6/12 | 🟡 6/12 | 🟡 6/12 | ➖ | B2, B3 | `EN CREACIÓN` |
-| [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B4 | `PENDIENTE` |
+| [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | 🟡 1/7 | 🟡 1/7 | 🟡 1/7 | ➖ | B4 | `EN CREACIÓN` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B5 | `PENDIENTE` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -341,7 +341,7 @@ Concurrencia.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 20 | `jmm` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
+| 20 | `jmm` | ✅ | ✅ 13 | ✅ 25 | ➡️ `locks` | ✅ | B4 | `LISTO` |
 | 21 | `locks` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
 | 22 | `concurrentcollections` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
 | 23 | `executors` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B4 | `PENDIENTE` |
@@ -670,3 +670,8 @@ Radar de Java 22 a 25.
   hace con `Spliterator` (los Gatherers llegaron en 24) y se porta a `Gatherer` en `26-java25`; guía
   `09-functional.md` (10 apartados, 11 enlaces). Medido: `count()` con fuente `SIZED` no ejecuta el `peek`, y
   `List.of(...).spliterator()` no declara `IMMUTABLE`. 233 pruebas.
+- **2026-12-22** · **RC 8 · `jmm` lista**: `ConcurrencyHarness` (pistoletazo con `CountDownLatch`, plazos,
+  excepciones de hilos, vigilante de deadlocks; lo reusa `locks`), `Counters` (el contador en cinco versiones),
+  `HappensBefore`, `SafePublication` y `VarHandles`; `JmmTest` con 13 pruebas, estables en tres corridas seguidas
+  (las de carreras repiten hasta ver la suma perdida); `Exercises.md` con 25 ejercicios (6 🎯, 6 🎤; el ⚡ de jcstress
+  es compartido y su enunciado va en `locks`); guía `03-concurrency/01-jmm.md` (9 apartados, 11 enlaces). 246 pruebas.

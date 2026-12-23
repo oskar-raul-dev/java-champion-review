@@ -575,7 +575,7 @@ Concurrencia. **Build:** nivel 1 · **Fase:** B4 · 7 lecciones.
 ### 03 · `jmm` — Java Memory Model
 
 **Pregunta:** ¿Qué garantiza el Java Memory Model?
-**Lección:** 20 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** pendiente
+**Lección:** 20 de 79 · **Sección:** `03-concurrency` · **Fase:** B4 · **Estado:** listo · **Guía:** [`01-jmm.md`](lessons/03-concurrency/01-jmm.md)
 **⚡:** Pruebas jcstress que demuestran reordenamientos reales
 **🎯 Prioritaria** (ruta corta): happens-before, `volatile` que no basta para un contador, publicación segura
 
@@ -2315,7 +2315,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 20 | `jmm` 🎯 | Pruebas jcstress que demuestran reordenamientos reales | — | B4 | pendiente |
+| 20 | `jmm` 🎯 | Pruebas jcstress que demuestran reordenamientos reales | 25 | B4 | listo |
 | 21 | `locks` 🎯 | Pruebas jcstress que demuestran reordenamientos reales | — | B4 | pendiente |
 | 22 | `concurrentcollections` | Inventario concurrente de la tienda: reservas y liberaciones de stock con `ConcurrentHashMap.compute`, sin sobreventa bajo 64 hilos, comparado con `synchronizedMap` y con una versión rota de check-then-act que la prueba atrapa | — | B4 | pendiente |
 | 23 | `executors` 🎯 | Thread pool propio con work stealing | — | B4 | pendiente |
