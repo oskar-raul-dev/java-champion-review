@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 3 · Concurrencia: `02 · patterns`.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 3 · Concurrencia: `02 · generics`.
 La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
@@ -283,7 +283,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 |---|---|---|---|---|---|---|---|---|
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 2/6 | 🟡 2/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B2 | `LISTO` |
-| [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 7/12 | 🟡 7/12 | 🟡 7/12 | ➖ | B2, B3 | `EN CREACIÓN` |
+| [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 8/12 | 🟡 8/12 | 🟡 8/12 | ➖ | B2, B3 | `EN CREACIÓN` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | 🟡 5/7 | 🟡 5/7 | 🟡 5/7 | ➖ | B4 | `EN CREACIÓN` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 2/5 | 🟡 2/5 | 🟡 2/5 | ➖ | B5 | `EN CREACIÓN` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -348,7 +348,7 @@ Lenguaje de 8 a 25.
 | 9 | `strings` | ✅ | ✅ 36 | ✅ 30 | ✅ enunciado | ✅ | B2 | `LISTO` |
 | 10 | `oop` | ✅ | ✅ 19 | ✅ 28 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 11 | `immutability` | ✅ | ✅ 11 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
-| 12 | `patterns` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
+| 12 | `patterns` | ✅ | ✅ 19 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 13 | `generics` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 | 14 | `exceptions` | ✅ | ✅ 19 | ✅ 25 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 15 | `collections` | ✅ | ✅ 24 | ✅ 26 | ✅ enunciado | ✅ | B3 | `LISTO` |
@@ -729,3 +729,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 9 · Entrevista completa: lección `livecoding` (`Check`, `FastInput`, `TextMetrics`, `TopK`, `SlidingWindow`, `BigFile`, `DeepRecursion`; 10 pruebas; 25 retos cronometrados + ⚡ cinco simulacros; guía). Tag `ruta-9`.
 - **2026-12-23** · Ruta 3: lección `unittesting` (`Money`, `Cart`, `Discounts`, `ExerciseStub`; 26 pruebas; 25 ejercicios + ⚡ romanos con TDD; guía). B2 queda con todas sus lecciones; falta solo la revisión del piloto para cerrarla.
 - **2026-12-23** · Ruta 3: lección `immutability` (`FakeImmutable`, `Order`, `Views`, `ThisEscape`, `ValueBased`; 11 pruebas; 25 ejercicios + ⚡; guía).
+- **2026-12-23** · Ruta 3: lección `patterns` (`Switches`, `Payments`, `Orders`, `Expr`; 19 pruebas, con javac en memoria para lo que no compila; 25 ejercicios + ⚡ parte 2 del evaluador; guía).
