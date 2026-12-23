@@ -46,7 +46,8 @@ se fijan aquí **al empezar su fase**, no antes; la columna dice qué hay que fi
 | Sección | Hoy | A fijar en su fase |
 |---|---|---|
 | `tutorials` | Las JDK de SDKMAN; **Vineflower 1.12.0** y **CFR 0.152** (JAR de Maven Central, bajados por `03-decompile/check.sh`; fijados para `decompile`) | Herramientas de `04-clidiagnostics` y `06-climisc` (B5) |
-| `01-unit-testing`, `02-language`, `15-design`, `25-interview` | Base | JMH para el ⚡ de `strings` (B2) y las lecciones que midan (B3) ⚠️ |
+| `01-unit-testing`, `02-language`, `25-interview` | Base | JMH para el ⚡ de `strings` y las lecciones que midan, al resolverlos ⚠️ |
+| `15-design` | Base + **H2 2.6.260** (la misma de `12-data`; para `peaa`) | ArchUnit si `architecture` lo usa (B9) |
 | `03-concurrency` | Base | jcstress (B4) |
 | `04-jvm-internals` | Base + **JOL 0.17** (`jol.version`, `jol-core`; fijada en RC 13 para `memory`) | JMH y ASM (B5) |
 | `05-metaprogramming` | Base, multi-módulo | ByteBuddy, ASM, Lombok, MapStruct, JavaPoet (B6) |

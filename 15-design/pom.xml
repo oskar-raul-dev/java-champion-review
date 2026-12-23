@@ -23,6 +23,9 @@
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <exec-maven-plugin.version>3.7.0</exec-maven-plugin.version>
 
+        <!-- La misma versión que 12-data (repetida a propósito): base en memoria para peaa -->
+        <h2.version>2.6.260</h2.version>
+
         <!-- Lección que corre exec:java por defecto; se cambia con -Dlesson=<paquete> -->
         <lesson>solid</lesson>
     </properties>
@@ -40,6 +43,12 @@
     </dependencyManagement>
 
     <dependencies>
+        <!-- H2 en memoria: los patrones de PEAA sobre JDBC puro -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>${h2.version}</version>
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>

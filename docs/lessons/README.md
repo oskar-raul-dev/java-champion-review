@@ -93,6 +93,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 |---|---|---|---|
 | 01 | [`solid` — Principios y código limpio](15-design/01-solid.md) | 23 | 25 |
 | 02 | [`gof` — Patrones de diseño (los 23 del GoF)](15-design/02-gof.md) | 19 | 25 |
+| 03 | [`peaa` — Patrones de aplicaciones empresariales (Fowler)](15-design/03-peaa.md) | 9 | 25 |
 
 ### `25-interview`
 
