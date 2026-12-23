@@ -176,7 +176,7 @@ Para proyectos que siguen en 8 u 11, con `javax`, JUnit 4 o builds de Ant.
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | [Bloque común](#bloque-común-de-lenguaje) y [`LegacyJdks.md`](LegacyJdks.md) | Núcleo y lectura |
-| 2 | `07 · modules` (migración 8 → 11 → 17) **(B6)** | Núcleo |
+| 2 | `07 · modules` (migración 8 → 11 → 17) | Núcleo |
 | 3 | `11 · servlets` (`javax` → `jakarta`) **(B8)** | Núcleo |
 | 4 | `16 · junit` (de JUnit 3/4 a 6) **(B9)** | Núcleo + ⚡ |
 | 5 | `20 · ant` (migrar a Maven y Gradle) **(B10)** | Núcleo + ⚡ |

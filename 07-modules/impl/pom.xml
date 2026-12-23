@@ -16,4 +16,11 @@
     <properties>
         <lesson>modules.impl</lesson>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>dev.raul.oskar.learning.java</groupId>
+            <artifactId>modules-api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
 </project>

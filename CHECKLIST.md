@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 8 · Legacy: `07 · modules`.
-La ruta 2 quedó completa (tag `ruta-2`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
-abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 8 · Legacy: `11 · servlets`.
+La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -289,7 +288,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 2/5 | 🟡 2/5 | 🟡 2/5 | ➖ | B5 | `EN CREACIÓN` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
-| [`07-modules`](#07-modules) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
+| [`07-modules`](#07-modules) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
 | [`08-jdk-apis`](#08-jdk-apis) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
 | [`09-sockets`](#09-sockets) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B7 | `LISTO` |
 | [`10-gui`](#10-gui) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
@@ -411,7 +410,7 @@ Módulos (JPMS).
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 39 | `modules` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B6 | `PENDIENTE` |
+| 39 | `modules` | ✅ | ✅ 10 | ✅ 25 | ✅ enunciado | ✅ | B6 | `LISTO` |
 
 ### 08-jdk-apis
 
@@ -743,3 +742,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 2: lección `serialization` (`Streams` con flujos forjados, `Order`, `Ranges`, `Singletons`, `DangerousReadObject`; 13 pruebas; 25 ejercicios + ⚡ explotar y blindar; guía). `02-language` completa: B3 cerrada, tag `phase-b3`.
 - **2026-12-23** · Ruta 2: lección `language25` (`Unnamed`, `FlexibleConstructors`, `PrimitivePatterns`, `ModuleImports` y tres ejemplos de línea de comandos; 14 pruebas con JDK 25; 25 ejercicios + ⚡ parte 1; guía).
 - **2026-12-23** · Ruta 2 · Lenguaje completa: lección `apis25` (`GatherersDemo`, `ClassFiles`, `Stable`, `Crypto25`; 11 pruebas con JDK 25; 25 ejercicios + ⚡ parte 2; guía). Tag `ruta-2`.
+- **2026-12-23** · Ruta 8: lección `modules` (`module-info` en `api`, `impl` y `app`, `PaymentProvider` por `ServiceLoader`, paquete interno; 10 pruebas en JVMs aparte; 25 ejercicios + ⚡ tienda modularizada; guía).

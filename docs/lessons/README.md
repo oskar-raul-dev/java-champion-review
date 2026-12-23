@@ -119,3 +119,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | 01 | [`language25` — El lenguaje después de 21](26-java25/01-language25.md) | 14 | 25 |
 | 02 | [`apis25` — APIs nuevas de 22 a 25](26-java25/02-apis25.md) | 11 | 25 |
 | 03 | [`concurrency25` — Concurrencia después de 21](26-java25/03-concurrency25.md) | 9 | 25 |
+
+### `07-modules`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`modules` — JPMS](07-modules/01-modules.md) | 10 | 25 |

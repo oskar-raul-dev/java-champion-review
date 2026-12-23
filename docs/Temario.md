@@ -1014,7 +1014,7 @@ Módulos (JPMS). **Build:** nivel 3 + multi-módulo · **Fase:** B6 · 1 lecció
 ### 07 · `modules` — JPMS
 
 **Pregunta:** ¿Qué resolvió JPMS y qué rompió?
-**Lección:** 39 de 79 · **Sección:** `07-modules` · **Fase:** B6 · **Estado:** pendiente
+**Lección:** 39 de 79 · **Sección:** `07-modules` · **Fase:** B6 · **Estado:** listo · **Guía:** [`01-modules.md`](lessons/07-modules/01-modules.md)
 **⚡:** La tienda modularizada: `domain`, `persistence` y `app` con `module-info`, un `ServiceLoader` para los medios de pago, un JAR multi-release y un runtime con `jlink`; prueba de que `app` no puede tocar internos de `domain`
 
 - `module-info.java`: `requires`, `requires transitive`, `requires static`, `exports`, `opens`, `uses`, `provides`.
@@ -2354,7 +2354,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 39 | `modules` | La tienda modularizada: `domain`, `persistence` y `app` con `module-info`, un `ServiceLoader` para los medios de pago, un JAR multi-release y un runtime con `jlink`; prueba de que `app` no puede tocar internos de `domain` | — | B6 | pendiente |
+| 39 | `modules` | La tienda modularizada: `domain`, `persistence` y `app` con `module-info`, un `ServiceLoader` para los medios de pago, un JAR multi-release y un runtime con `jlink`; prueba de que `app` no puede tocar internos de `domain` | 25 | B6 | listo |
 
 **`08-jdk-apis`**
 

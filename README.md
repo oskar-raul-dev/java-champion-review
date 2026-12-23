@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 595 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 520 de las lecciones); con JDK 25
+Estado actual: 605 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 530 de las lecciones); con JDK 25
 se suman las 39 de `26-java25` (5 de humo, 14 de `language25`, 11 de `apis25` y 9 de `concurrency25`). Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
@@ -88,7 +88,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`04-jvm-internals/`](04-jvm-internals/) | [La JVM por dentro](docs/Temario.md#04-jvm-internals) | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | 🟡 2 de 5 (fase B5) |
 | [`05-metaprogramming/`](05-metaprogramming/) | [Metaprogramación](docs/Temario.md#05-metaprogramming) | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | ⬜️ fase B6 |
 | [`06-packaging/`](06-packaging/) | [Empaquetado: el JAR por dentro](docs/Temario.md#06-packaging) | 3 · empaquetado | `jar` | ⬜️ fase B6 |
-| [`07-modules/`](07-modules/) | [Módulos (JPMS)](docs/Temario.md#07-modules) | 3 · multi-módulo | `modules` | ⬜️ fase B6 |
+| [`07-modules/`](07-modules/) | [Módulos (JPMS)](docs/Temario.md#07-modules) | 3 · multi-módulo | `modules` | ✅ 1 de 1 (fase B6) |
 | [`08-jdk-apis/`](08-jdk-apis/) | [Paqueterías especiales del JDK](docs/Temario.md#08-jdk-apis) | 2 · Maven + deps | `imaging`, `sound`, `networking`, `security`, `xmltext`, `platform` | ⬜️ fase B7 |
 | [`09-sockets/`](09-sockets/) | [Sockets: cliente-servidor frente a I/O asíncrono](docs/Temario.md#09-sockets) | 3 · multi-módulo | `sockets` | ✅ 1 de 1 (fase B7) |
 | [`10-gui/`](10-gui/) | [GUI de escritorio](docs/Temario.md#10-gui) | 2 · Maven + deps | `awt`, `swing`, `javafx` | ⬜️ fase B7 |
@@ -154,6 +154,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 26 | [`resilience`](docs/lessons/03-concurrency/07-resilience.md) | Timeouts en todo, retry con backoff y jitter, circuit breaker, bulkhead, fallback y caché con datos viejos | 25 | — |
 | 29 | [`memory`](docs/lessons/04-jvm-internals/03-memory.md) | Áreas de la JVM, tamaño de objetos con JOL, referencias y `Cleaner`, catálogo de fugas, carga frente a fuga, contenedores | 25 | 03, 08, 11, 14, 17, 21 |
 | 30 | [`gc`](docs/lessons/04-jvm-internals/04-gc.md) | Recolectores y versiones, ergonomía, leer logs de 8 y de 21, la misma carga con cada GC, flags de 8 que rompen 17 | 25 | 03, 06, 09, 12, 16, 20 |
+| 39 | [`modules`](docs/lessons/07-modules/01-modules.md) | Directivas de `module-info`, servicios con `ServiceLoader`, encapsulamiento fuerte, classpath frente a module path, migrar de 8 a 17 | 25 | — |
 | 46 | [`sockets`](docs/lessons/09-sockets/01-sockets.md) | TCP desde Java, framing, los seis modelos de servidor (iterativo a hilos virtuales), reactor y proactor, generador de carga | 25 | — |
 | 52 | [`persistence`](docs/lessons/12-data/01-persistence.md) | JDBC a mano, aislamiento y sus anomalías, locking optimista y pesimista, contexto de persistencia, N+1, `@Transactional` por dentro, outbox | 25 | 03, 06, 09, 13, 16, 20 |
 | 56 | [`solid`](docs/lessons/15-design/01-solid.md) | Los cinco principios sobre la revisión de un `OrderService` legado: caracterización con seams, refactor, LSP en el JDK, Demeter | 25 | 02, 06, 09, 12, 16, 20 |
