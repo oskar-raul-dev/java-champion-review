@@ -2108,7 +2108,7 @@ Remate de entrevista. **Build:** nivel 1 · **Fase:** B11 · 1 lección.
 ### 25 · `livecoding` — Entrevista de código en vivo
 
 **Pregunta:** ¿Cómo resuelvo y pruebo código en vivo en 35 minutos?
-**Lección:** 74 de 79 · **Sección:** `25-interview` · **Fase:** B11 · **Estado:** pendiente
+**Lección:** 74 de 79 · **Sección:** `25-interview` · **Fase:** B11 · **Estado:** listo · **Guía:** [`01-livecoding.md`](lessons/25-interview/01-livecoding.md)
 **⚡:** Cinco simulacros cronometrados de 35 minutos con retos tipo entrevista, pruebas sin JUnit y repreguntas
 
 - Protocolo para 35–45 minutos: aclarar, casos borde primero, solución ingenua, mejorar, probar en voz alta.
@@ -2474,7 +2474,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 74 | `livecoding` | Cinco simulacros cronometrados de 35 minutos con retos tipo entrevista, pruebas sin JUnit y repreguntas | — | B11 | pendiente |
+| 74 | `livecoding` | Cinco simulacros cronometrados de 35 minutos con retos tipo entrevista, pruebas sin JUnit y repreguntas | 25 | B11 | listo |
 
 **`26-java25`**
 

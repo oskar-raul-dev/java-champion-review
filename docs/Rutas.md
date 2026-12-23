@@ -49,7 +49,7 @@ La fase en que se completa cada ruta está en [`CHECKLIST.md`](../CHECKLIST.md#r
 | [6 · Build, empaquetado y herramientas](#6--build-empaquetado-y-herramientas) | Quien mantiene builds y pipelines | `tutorials`, `06`, `07`, `17`–`21`, `24` | ⬜️ (B1–B11) |
 | [7 · Diseño, pruebas y calidad](#7--diseño-pruebas-y-calidad) | Revisiones de código y diseño | `15`, `16`, `17`, Effective Java | ⬜️ (B2–B9) |
 | [8 · Legacy y migraciones](#8--legacy-y-migraciones) | Proyectos en 8 u 11, `javax`, JUnit 4, Ant | `07`, `11`, `16`, `20`, `23` | ⬜️ (B2–B11) |
-| [9 · Entrevista](#9--entrevista) | Preparar una entrevista senior completa | Las 🎤 de todo el curso, `25` | ⬜️ (B1–B11) |
+| [9 · Entrevista](#9--entrevista) | Preparar una entrevista senior completa | Las 🎤 de todo el curso, `25` | ✅ (sus 🎤 crecen con cada lección nueva) |
 | [10 · Completa](#10--completa) | Todo el curso | Todas | ⬜️ (B1–B12) |
 
 Las rutas 3 a 8 comparten el [bloque común](#bloque-común-de-lenguaje); la 2 lo contiene entero.
@@ -193,8 +193,8 @@ Las preguntas típicas, el código en vivo y la revisión de PRs.
 | 1 | [Ruta 1](#1--corta) | 🎯 |
 | 2 | Los 🎤 de todas las lecciones (cada `Exercises.md` los lista al inicio) | 🎤 |
 | 3 | Las [preguntas tipo entrevista](Temario.md#preguntas-tipo-entrevista), una por una, con su lección | Lectura |
-| 4 | `03 · concurrencyproblems` (ascensores, fan-out) **(B4)** | 🟠 y ⚡ |
-| 5 | `25 · livecoding` **(B11)** | Todo |
+| 4 | `03 · concurrencyproblems` (ascensores, fan-out) | 🟠 y ⚡ |
+| 5 | `25 · livecoding` | Todo |
 
 **Al terminar:** cinco simulacros cronometrados de 35 minutos y respuestas con código detrás.
 

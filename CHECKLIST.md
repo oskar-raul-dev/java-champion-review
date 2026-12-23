@@ -52,14 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [producción por rutas](#producción-por-rutas)** (decisión 23), ruta 9 · Entrevista: `25 · livecoding`.
-[RC](#rc-en-detalle) quedó completa el 23 de diciembre de 2026 (tag `rc-ruta-corta`). La revisión del piloto con el
-usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea. B0 quedó cerrado el 22 de diciembre de 2026 (tag
-`phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
-cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
-El contenido de cada lección está en [`docs/Temario.md`](docs/Temario.md) (su trazabilidad dice ⚡ y fase de cada
-una) y las rutas que se abren con cada fase, en [`docs/Rutas.md`](docs/Rutas.md) y en
-[Rutas y fases](#rutas-y-fases).
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 3 · Concurrencia: `01 · unittesting`.
+La ruta 9 quedó completa el 23 de diciembre de 2026 (tag `ruta-9`). La revisión del piloto con el usuario
+([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -238,8 +233,8 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 
 | Orden | Ruta | Faltan | Entradas | Fases que cierra | Estado |
 |---|---|---|---|---|---|
-| 1 | [9 · Entrevista](docs/Rutas.md#9--entrevista) | 1 | `livecoding` | — | 🟡 |
-| 2 | [3 · Concurrencia](docs/Rutas.md#3--concurrencia-a-fondo) | 8 | `unittesting`, `immutability`, `patterns`, `generics`, `concurrentcollections`, `resilience`, `sockets`, `concurrency25` | B2, B4 | ⬜️ |
+| 1 | [9 · Entrevista](docs/Rutas.md#9--entrevista) | 1 | `livecoding` | — | ✅ |
+| 2 | [3 · Concurrencia](docs/Rutas.md#3--concurrencia-a-fondo) | 8 | `unittesting`, `immutability`, `patterns`, `generics`, `concurrentcollections`, `resilience`, `sockets`, `concurrency25` | B2, B4 | 🟡 |
 | 3 | [2 · Lenguaje](docs/Rutas.md#2--lenguaje-moderno) | 7 | `clibuild`, `decompile`, `datetime`, `io`, `serialization`, `language25`, `apis25` | B1, B3 | ⬜️ |
 | 4 | [8 · Legacy](docs/Rutas.md#8--legacy-y-migraciones) | 5 | `modules`, `servlets`, `junit`, `ant`, `versions` | — | ⬜️ |
 | 5 | [7 · Diseño](docs/Rutas.md#7--diseño-pruebas-y-calidad) | 7 | `peaa`, `architecture`, `mockito`, `testingtools`, `pitest`, `coverage`, `codequality` | B9 | ⬜️ |
@@ -312,7 +307,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`22-cli-labs`](#22-cli-labs) | ✅ | ✅ Maven | 🟡 víctimas | ✅ 9 | ➖ | ➖ | B5 | `EN CREACIÓN` |
 | [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B11 | `PENDIENTE` |
 | [`24-ci`](#24-ci) | ✅ | ⬜️ Docker | ➖ | ➖ | ⬜️ | ➖ | B11 | `PENDIENTE` |
-| [`25-interview`](#25-interview) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B11 | `PENDIENTE` |
+| [`25-interview`](#25-interview) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
 | [`26-java25`](#26-java25) | ✅ | ✅ Maven 25 | ⬜️ | ⬜️ | ⬜️ | ➖ | B12 | `PENDIENTE` |
 
 ## Lecciones
@@ -581,7 +576,7 @@ Remate de entrevista.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 74 | `livecoding` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B11 | `PENDIENTE` |
+| 74 | `livecoding` | ✅ | ✅ 10 | ✅ 25 | ✅ enunciado | ✅ | B11 | `LISTO` |
 
 ### 26-java25
 
@@ -732,3 +727,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · RC 18: lección `gof` (`Creational`, `Structural`, `Behavioral` con la Tienda y los patrones del JDK; 19 pruebas; 25 ejercicios + ⚡ rescate de legado parte 2; guía). **Ruta corta completa: 18 de 18.**
 - **2026-12-23** · Cierre de RC: `./mvnw verify` en verde con JDK 21 (408 pruebas) y con JDK 25. Con JDK 25, tres pruebas dependen ahora de la versión: `LoomTest` y `VictimsTest` comprueban que el pinning desapareció (JEP 491) y `GcTest` espera los beans de ZGC generacional (por defecto desde 23). `check.sh` de `01-jshell` (38) y `05-clidebug` (34) en verde. Siguiente paso: la revisión del piloto con el usuario.
 - **2026-12-23** · Tag `rc-ruta-corta`. Decisión 23: producción por rutas de la más corta a la más larga (9, 3, 2, 8, 7, 5, 6, 4, 10), con el plan en [Producción por rutas](#producción-por-rutas). Empieza la ruta 9 con `livecoding`.
+- **2026-12-23** · Ruta 9 · Entrevista completa: lección `livecoding` (`Check`, `FastInput`, `TextMetrics`, `TopK`, `SlidingWindow`, `BigFile`, `DeepRecursion`; 10 pruebas; 25 retos cronometrados + ⚡ cinco simulacros; guía). Tag `ruta-9`.
