@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 3 (`02 · basics`): las 18 entradas de
+👉 **Sigue: [RC · Ruta corta primero](#rc-en-detalle)** (decisión 22), entrada 4 (`02 · oop`): las 18 entradas de
 la ruta corta, con `strings` (lista) como piloto, antes que el resto de cada fase. B0 quedó cerrado el 22 de diciembre de 2026 (tag
 `phase-b0`). Las fases B1–B12 siguen siendo el mapa de dependencias de la decisión 9: cada lección de la ruta corta
 cuenta para su fase, y una fase se cierra (con su tag) cuando están todas sus lecciones.
@@ -209,7 +209,7 @@ ajuste con ella se aplica a las siguientes.
 |---|---|---|---|---|
 | 1 | `02 · strings` (piloto) | B2 | — | ✅ |
 | 2 | `T · jshell` | B1 | — | ✅ |
-| 3 | `02 · basics` | B3 | — | ⬜️ |
+| 3 | `02 · basics` | B3 | — | ✅ |
 | 4 | `02 · oop` | B3 | — | ⬜️ |
 | 5 | `02 · exceptions` | B3 | — | ⬜️ |
 | 6 | `02 · collections` | B3 | — | ⬜️ |
@@ -261,7 +261,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 |---|---|---|---|---|---|---|---|---|
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 1/6 | 🟡 1/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B2 | `PENDIENTE` |
-| [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 1/12 | 🟡 1/12 | 🟡 1/12 | ➖ | B2, B3 | `EN CREACIÓN` |
+| [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 2/12 | 🟡 2/12 | 🟡 2/12 | ➖ | B2, B3 | `EN CREACIÓN` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B4 | `PENDIENTE` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B5 | `PENDIENTE` |
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B6 | `PENDIENTE` |
@@ -322,7 +322,7 @@ Lenguaje de 8 a 25.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 8 | `basics` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
+| 8 | `basics` | ✅ | ✅ 36 | ✅ 29 | ✅ enunciado | ✅ | B3 | `LISTO` |
 | 9 | `strings` | ✅ | ✅ 36 | ✅ 30 | ✅ enunciado | ✅ | B2 | `LISTO` |
 | 10 | `oop` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
 | 11 | `immutability` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B3 | `PENDIENTE` |
@@ -643,3 +643,8 @@ Radar de Java 22 a 25.
   3 🎤) y el ⚡ del REPL del curso; `check.sh` con 38 comprobaciones en verde (las de 22 y 25 con la JDK 25). Medido:
   un `.jsh` no recibe la entrada estándar (`total = 0`), las dos JVM (`-R` frente a `-J`), y que `-q` y `--feedback`
   se excluyen.
+- **2026-12-22** · **RC 3 · `basics` lista**: `Integers`, `Floats`, `Decimals`, `Money` (el de `docs/Casos.md`,
+  con escala fija y `allocate` sin perder centavos) y `Boxing`; `BasicsTest` con 36 pruebas; `Exercises.md` con 29
+  ejercicios (6 🎯, 6 🎤) y el ⚡ de la calculadora con `BigDecimal`; guía `01-basics.md` (9 apartados, 12 enlaces
+  comprobados). Medido: el cast escondido de `+=` que avisa `-Xlint:lossy-conversions` (suprimido a propósito), y
+  Poisson ingenuo (`NaN`) frente a logarítmico (`0.0126`) con λ = k = 1000. 147 pruebas en verde con JDK 21.

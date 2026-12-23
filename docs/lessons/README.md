@@ -49,4 +49,5 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
+| 01 | [`basics` — Primitivos, boxing y números](02-language/01-basics.md) | 36 | 29 |
 | 02 | [`strings` — Inmutabilidad, pool, intern y regex](02-language/02-strings.md) | 36 | 30 |

@@ -368,7 +368,7 @@ Lenguaje de 8 a 25. **Build:** nivel 1 · **Fase:** B2 y B3 · 12 lecciones.
 ### 02 · `basics` — Primitivos, boxing y números
 
 **Pregunta:** ¿Qué pasa de verdad con primitivos, boxing y números?
-**Lección:** 8 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** pendiente
+**Lección:** 8 de 79 · **Sección:** `02-language` · **Fase:** B3 · **Estado:** listo · **Guía:** [`01-basics.md`](lessons/02-language/01-basics.md)
 **⚡:** Calculadora de precisión arbitraria con parser de expresiones y `BigDecimal`
 **🎯 Prioritaria** (ruta corta): dinero con `BigDecimal`, caché de `Integer` y `==`, overflow y numérico extremo
 
@@ -2298,7 +2298,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 8 | `basics` 🎯 | Calculadora de precisión arbitraria con parser de expresiones y `BigDecimal` | — | B3 | pendiente |
+| 8 | `basics` 🎯 | Calculadora de precisión arbitraria con parser de expresiones y `BigDecimal` | 29 | B3 | listo |
 | 9 | `strings` 🎯 | Pool de interning propio con `WeakReference`, comparado contra `String.intern` con JMH | 30 | B2 | listo |
 | 10 | `oop` 🎯 | Evaluador de expresiones con records + sealed + switch, sin Visitor | — | B3 | pendiente |
 | 11 | `immutability` | `Money` y `Order` inmutables a prueba de todo: copias defensivas, colecciones no modificables y builders que validan, con una batería de pruebas que intenta romperlos (reflexión excluida) y una prueba de publicación segura entre hilos | — | B3 | pendiente |
