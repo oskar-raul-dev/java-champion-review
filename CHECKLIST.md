@@ -52,8 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 5 · Backend: `11 · httpraw`.
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 5 · Backend: `12 · dataaccess`.
+`11-web` quedó completa. La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no
+bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -292,7 +293,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`08-jdk-apis`](#08-jdk-apis) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
 | [`09-sockets`](#09-sockets) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B7 | `LISTO` |
 | [`10-gui`](#10-gui) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
-| [`11-web`](#11-web) | ✅ | ✅ Maven | 🟡 1/2 | 🟡 1/2 | 🟡 1/2 | ➖ | B8 | `EN CREACIÓN` |
+| [`11-web`](#11-web) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B8 | `LISTO` |
 | [`12-data`](#12-data) | ✅ | ✅ Maven | 🟡 1/2 | 🟡 1/2 | 🟡 1/2 | ➖ | B8 | `EN CREACIÓN` |
 | [`13-logging`](#13-logging) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
 | [`14-libraries`](#14-libraries) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
@@ -449,7 +450,7 @@ Web desde las tripas.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 50 | `httpraw` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
+| 50 | `httpraw` | ✅ | ✅ 9 | ✅ 25 | ✅ enunciado | ✅ | B8 | `LISTO` |
 | 51 | `servlets` | ✅ | ✅ 8 | ✅ 25 | ✅ enunciado | ✅ | B8 | `LISTO` |
 
 ### 12-data
@@ -757,3 +758,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 5: lección `reflection` (`Inspector`, `Generics` con super type token, `Handles`, `Transactions` con el `@Transactional` casero: commit al salir, rollback por tipo, autoinvocación; 17 pruebas; 25 ejercicios + ⚡ mini DI; guía).
 - **2026-12-23** · Ruta 5: lección `annotations` (`Markers` con una anotación por concepto, `Validation` al estilo Jakarta; 10 pruebas, con la retención leída del bytecode y un `@Target` mal puesto compilado en memoria; 25 ejercicios + ⚡; guía).
 - **2026-12-23** · Ruta 5: lección `mapping` (entidad, valor y `@Data` con Lombok; `ProductMapper` de MapStruct con su error de compilación por campo sin mapear; ModelMapper que copia centavos como pesos; Jackson `convertValue`; 14 pruebas; 25 ejercicios + ⚡; guía). Lombok, MapStruct, ModelMapper y Jackson 3 fijados.
+- **2026-12-23** · Ruta 5: lección `httpraw` (`HttpParser` y `HttpResponse` a mano, `RawServer` sobre `ServerSocket` con keep-alive y executor intercambiable, `JdkServers` con `HttpServer` y `SimpleFileServer`; 9 pruebas, con 100 peticiones lentas en pool frente a hilos virtuales; 25 ejercicios + ⚡ mini servlet container; guía). `11-web` completa.

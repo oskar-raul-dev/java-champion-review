@@ -1253,7 +1253,7 @@ Web desde las tripas. **Build:** nivel 2 · **Fase:** B8 · 2 lecciones.
 ### 11 · `httpraw` — HTTP desde un socket
 
 **Pregunta:** ¿Qué es HTTP visto desde un socket?
-**Lección:** 50 de 79 · **Sección:** `11-web` · **Fase:** B8 · **Estado:** pendiente
+**Lección:** 50 de 79 · **Sección:** `11-web` · **Fase:** B8 · **Estado:** listo · **Guía:** [`01-httpraw.md`](lessons/11-web/01-httpraw.md)
 **⚡:** **Mini servlet container**: HTTP/1.1, filtros, sesiones y despacho
 
 - HTTP/1.1 sobre `ServerSocket`: request line, headers, cuerpo, `Content-Length`, chunked, keep-alive.
@@ -2385,7 +2385,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 50 | `httpraw` | **Mini servlet container**: HTTP/1.1, filtros, sesiones y despacho | — | B8 | pendiente |
+| 50 | `httpraw` | **Mini servlet container**: HTTP/1.1, filtros, sesiones y despacho | 25 | B8 | listo |
 | 51 | `servlets` | **Mini servlet container**: HTTP/1.1, filtros, sesiones y despacho | 25 | B8 | listo |
 
 **`12-data`**

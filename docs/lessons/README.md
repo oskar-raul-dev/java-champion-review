@@ -132,6 +132,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
+| 01 | [`httpraw` — HTTP desde un socket](11-web/01-httpraw.md) | 9 | 25 |
 | 02 | [`servlets` — Contenedores de servlets](11-web/02-servlets.md) | 8 | 25 |
 
 ### `16-testing`
