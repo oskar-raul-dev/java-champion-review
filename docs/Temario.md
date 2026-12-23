@@ -337,7 +337,7 @@ Pruebas unitarias desde el día uno. **Build:** nivel 1 · **Fase:** B2 · 1 lec
 ### 01 · `unittesting` — Pruebas unitarias desde el primer día
 
 **Pregunta:** ¿Cómo demuestro con pruebas lo que hace mi código desde el primer día?
-**Lección:** 7 de 79 · **Sección:** `01-unit-testing` · **Fase:** B2 · **Estado:** pendiente
+**Lección:** 7 de 79 · **Sección:** `01-unit-testing` · **Fase:** B2 · **Estado:** listo · **Guía:** [`01-unittesting.md`](lessons/01-unit-testing/01-unittesting.md)
 **⚡:** Conversor entre números romanos y arábigos hecho con TDD estricto, con un commit por cada paso rojo → verde → refactor
 
 Va antes que todo el lenguaje a propósito: desde aquí, cada caso de una lección se demuestra con una prueba y no
@@ -2292,7 +2292,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 7 | `unittesting` | Conversor entre números romanos y arábigos hecho con TDD estricto, con un commit por cada paso rojo → verde → refactor | — | B2 | pendiente |
+| 7 | `unittesting` | Conversor entre números romanos y arábigos hecho con TDD estricto, con un commit por cada paso rojo → verde → refactor | 25 | B2 | listo |
 
 **`02-language`**
 

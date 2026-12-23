@@ -81,7 +81,7 @@ El lenguaje de 8 a 21 a fondo, con su bytecode; es la base de todas las demás r
 | Paso | Qué | Medida |
 |---|---|---|
 | 1 | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` **(B1)** | Todos sus ejercicios |
-| 2 | `01-unit-testing` **(B2)**: desde aquí todo se demuestra con pruebas | Todo |
+| 2 | `01-unit-testing`: desde aquí todo se demuestra con pruebas | Todo |
 | 3 | `strings`, `basics`, `oop`, `immutability` **(B3)** | Núcleo + ⚡ |
 | 4 | `patterns`, `generics`, `exceptions` **(B3)** | Núcleo + ⚡ |
 | 5 | `collections`, `functional` **(B3)** | Núcleo + ⚡ |
@@ -93,7 +93,7 @@ de tu objetivo (3 a 9).
 
 ### Bloque común de lenguaje
 
-Lo mínimo del lenguaje para las rutas 3 a 8, si no hiciste la 2: `01-unit-testing` **(B2)**, `strings`, y `basics`,
+Lo mínimo del lenguaje para las rutas 3 a 8, si no hiciste la 2: `01-unit-testing`, `strings`, y `basics`,
 `oop`, `patterns`, `generics`, `exceptions`, `collections` y `functional` **(B3)**, en **núcleo**. Por eso la columna
 "Hoy" del [mapa](#mapa) de esas rutas empieza en B2.
 

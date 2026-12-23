@@ -69,7 +69,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 418 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 343 de las lecciones); con JDK 25
+Estado actual: 444 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 369 de las lecciones); con JDK 25
 se suman las 5 de humo de `26-java25`. Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
@@ -82,7 +82,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | Sección | Tema | Build | Lecciones | Estado |
 |---|---|---|---|---|
 | [`tutorials/`](tutorials/) | [Tutoriales de herramientas del JDK](docs/Temario.md#tutorials) | 0 · sin build | `01-jshell`, `02-clibuild`, `03-decompile`, `04-clidiagnostics`, `05-clidebug`, `06-climisc` | 🟡 2 de 6 (fase B1, B5) |
-| [`01-unit-testing/`](01-unit-testing/) | [Pruebas unitarias desde el día uno](docs/Temario.md#01-unit-testing) | 1 · Maven simple | `unittesting` | ⬜️ fase B2 |
+| [`01-unit-testing/`](01-unit-testing/) | [Pruebas unitarias desde el día uno](docs/Temario.md#01-unit-testing) | 1 · Maven simple | `unittesting` | ✅ 1 de 1 (fase B2) |
 | [`02-language/`](02-language/) | [Lenguaje de 8 a 25](docs/Temario.md#02-language) | 1 · Maven simple | `basics`, `strings`, `oop`, `immutability`, `patterns`, `generics`, `exceptions`, `collections`, `functional`, `datetime`, `io`, `serialization` | 🟡 6 de 12 (fase B2, B3) |
 | [`03-concurrency/`](03-concurrency/) | [Concurrencia](docs/Temario.md#03-concurrency) | 1 · Maven simple | `jmm`, `locks`, `concurrentcollections`, `executors`, `loom`, `concurrencyproblems`, `resilience` | 🟡 5 de 7 (fase B4) |
 | [`04-jvm-internals/`](04-jvm-internals/) | [La JVM por dentro](docs/Temario.md#04-jvm-internals) | 2 · Maven + deps | `classloading`, `bytecode`, `memory`, `gc`, `jit` | 🟡 2 de 5 (fase B5) |
@@ -132,6 +132,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 
 | # | Subpaquete | Qué repasa | Ejercicios | 🎯 |
 |---|---|---|---|---|
+| 7 | [`unittesting`](docs/lessons/01-unit-testing/01-unittesting.md) | JUnit 6 y AssertJ: anatomía, aserciones, parametrizadas, aislamiento, correr y leer reportes, el ciclo rojo-verde-refactor | 25 | — |
 | 8 | [`basics`](docs/lessons/02-language/01-basics.md) | Primitivos, overflow y aritmética exacta, `double` y numérico extremo, `BigDecimal` y `Money`, autoboxing | 29 | 01, 04, 10, 12, 15, 22 |
 | 9 | [`strings`](docs/lessons/02-language/02-strings.md) | Inmutabilidad, pool e `intern`, Compact Strings, concatenación con `invokedynamic`, regex y Unicode | 30 | 03, 10, 13, 16, 19, 22 |
 | 10 | [`oop`](docs/lessons/02-language/03-oop.md) | Orden de inicialización, clases anidadas, contrato de `equals`/`hashCode`, records, sealed y enums | 28 | 02, 08, 11, 14, 17, 23 |

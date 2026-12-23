@@ -91,3 +91,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`livecoding` — Entrevista de código en vivo](25-interview/01-livecoding.md) | 10 | 25 |
+
+### `01-unit-testing`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`unittesting` — Pruebas unitarias desde el primer día](01-unit-testing/01-unittesting.md) | 26 | 25 |

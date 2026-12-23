@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 3 · Concurrencia: `01 · unittesting`.
-La ruta 9 quedó completa el 23 de diciembre de 2026 (tag `ruta-9`). La revisión del piloto con el usuario
-([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 3 · Concurrencia: `02 · immutability`.
+La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -272,9 +271,9 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | Paso | Qué | Estado |
 |---|---|---|
 | 1 | Fijar JMH en `docs/Versions.md` y en `02-language/pom.xml` | ⬜️ |
-| 2 | `01 · unittesting`: código, pruebas, `Exercises.md`, ⚡ (romanos con TDD) y guía `docs/lessons/01-unit-testing/01-unittesting.md` | ⬜️ |
+| 2 | `01 · unittesting`: código, pruebas, `Exercises.md`, ⚡ (romanos con TDD) y guía `docs/lessons/01-unit-testing/01-unittesting.md` | ✅ (ruta 3) |
 | 3 | `02 · strings` 🎯: código, pruebas, `Exercises.md` con sus 🎯 y 🎤, ⚡ (pool de interning con JMH) y guía `docs/lessons/02-language/02-strings.md` | ✅ (RC 1) |
-| 4 | `scripts/check-guide-links.sh` sin enlaces rotos | ⬜️ |
+| 4 | `scripts/check-guide-links.sh` sin enlaces rotos | ✅ (los 403 de ACM y O'Reilly se revisan a mano) |
 | 5 | **Revisión del piloto con el usuario**: graduación real de los ejercicios, claridad de firmas y casos, largo de la guía, tiempo por ejercicio; los ajustes van a `docs/lessons/_template.md`, `CLAUDE.md` y la definición de "lista" | ⬜️ |
 | 6 | Sincronía, commit y tag `phase-b2` | ⬜️ |
 
@@ -283,7 +282,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | Sección | Estructura | Build base | Código | Pruebas | Ejercicios | Tutorial / docs | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 2/6 | 🟡 2/6 | B1, B5 | `EN CREACIÓN` |
-| [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B2 | `PENDIENTE` |
+| [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B2 | `LISTO` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 6/12 | 🟡 6/12 | 🟡 6/12 | ➖ | B2, B3 | `EN CREACIÓN` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | 🟡 5/7 | 🟡 5/7 | 🟡 5/7 | ➖ | B4 | `EN CREACIÓN` |
 | [`04-jvm-internals`](#04-jvm-internals) | ✅ | ✅ Maven | 🟡 2/5 | 🟡 2/5 | 🟡 2/5 | ➖ | B5 | `EN CREACIÓN` |
@@ -337,7 +336,7 @@ Pruebas unitarias desde el día uno.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 7 | `unittesting` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B2 | `PENDIENTE` |
+| 7 | `unittesting` | ✅ | ✅ 26 | ✅ 25 | ✅ enunciado | ✅ | B2 | `LISTO` |
 
 ### 02-language
 
@@ -728,3 +727,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Cierre de RC: `./mvnw verify` en verde con JDK 21 (408 pruebas) y con JDK 25. Con JDK 25, tres pruebas dependen ahora de la versión: `LoomTest` y `VictimsTest` comprueban que el pinning desapareció (JEP 491) y `GcTest` espera los beans de ZGC generacional (por defecto desde 23). `check.sh` de `01-jshell` (38) y `05-clidebug` (34) en verde. Siguiente paso: la revisión del piloto con el usuario.
 - **2026-12-23** · Tag `rc-ruta-corta`. Decisión 23: producción por rutas de la más corta a la más larga (9, 3, 2, 8, 7, 5, 6, 4, 10), con el plan en [Producción por rutas](#producción-por-rutas). Empieza la ruta 9 con `livecoding`.
 - **2026-12-23** · Ruta 9 · Entrevista completa: lección `livecoding` (`Check`, `FastInput`, `TextMetrics`, `TopK`, `SlidingWindow`, `BigFile`, `DeepRecursion`; 10 pruebas; 25 retos cronometrados + ⚡ cinco simulacros; guía). Tag `ruta-9`.
+- **2026-12-23** · Ruta 3: lección `unittesting` (`Money`, `Cart`, `Discounts`, `ExerciseStub`; 26 pruebas; 25 ejercicios + ⚡ romanos con TDD; guía). B2 queda con todas sus lecciones; falta solo la revisión del piloto para cerrarla.
