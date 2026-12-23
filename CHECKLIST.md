@@ -52,8 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 3 · Concurrencia: `26 · concurrency25`
-(JDK 25). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 2 · Lenguaje: `T · clibuild`.
+La ruta 3 quedó completa (tag `ruta-3`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
+abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -233,8 +234,8 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 | Orden | Ruta | Faltan | Entradas | Fases que cierra | Estado |
 |---|---|---|---|---|---|
 | 1 | [9 · Entrevista](docs/Rutas.md#9--entrevista) | 1 | `livecoding` | — | ✅ |
-| 2 | [3 · Concurrencia](docs/Rutas.md#3--concurrencia-a-fondo) | 8 | `unittesting`, `immutability`, `patterns`, `generics`, `concurrentcollections`, `resilience`, `sockets`, `concurrency25` | B2, B4 | 🟡 |
-| 3 | [2 · Lenguaje](docs/Rutas.md#2--lenguaje-moderno) | 7 | `clibuild`, `decompile`, `datetime`, `io`, `serialization`, `language25`, `apis25` | B1, B3 | ⬜️ |
+| 2 | [3 · Concurrencia](docs/Rutas.md#3--concurrencia-a-fondo) | 8 | `unittesting`, `immutability`, `patterns`, `generics`, `concurrentcollections`, `resilience`, `sockets`, `concurrency25` | B2, B4 | ✅ |
+| 3 | [2 · Lenguaje](docs/Rutas.md#2--lenguaje-moderno) | 7 | `clibuild`, `decompile`, `datetime`, `io`, `serialization`, `language25`, `apis25` | B1, B3 | 🟡 |
 | 4 | [8 · Legacy](docs/Rutas.md#8--legacy-y-migraciones) | 5 | `modules`, `servlets`, `junit`, `ant`, `versions` | — | ⬜️ |
 | 5 | [7 · Diseño](docs/Rutas.md#7--diseño-pruebas-y-calidad) | 7 | `peaa`, `architecture`, `mockito`, `testingtools`, `pitest`, `coverage`, `codequality` | B9 | ⬜️ |
 | 6 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework) | 6 | `reflection`, `annotations`, `mapping`, `httpraw`, `dataaccess`, `logging` | — | ⬜️ |
@@ -307,7 +308,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B11 | `PENDIENTE` |
 | [`24-ci`](#24-ci) | ✅ | ⬜️ Docker | ➖ | ➖ | ⬜️ | ➖ | B11 | `PENDIENTE` |
 | [`25-interview`](#25-interview) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
-| [`26-java25`](#26-java25) | ✅ | ✅ Maven 25 | ⬜️ | ⬜️ | ⬜️ | ➖ | B12 | `PENDIENTE` |
+| [`26-java25`](#26-java25) | ✅ | ✅ Maven 25 | 🟡 1/5 | 🟡 1/5 | 🟡 1/5 | ➖ | B12 | `EN CREACIÓN` |
 
 ## Lecciones
 
@@ -585,7 +586,7 @@ Radar de Java 22 a 25.
 |---|---|---|---|---|---|---|---|---|
 | 75 | `language25` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
 | 76 | `apis25` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
-| 77 | `concurrency25` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
+| 77 | `concurrency25` | ✅ | ✅ 9 | ✅ 25 | ✅ enunciado | ✅ | B12 | `LISTO` |
 | 78 | `jvm25` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
 | 79 | `ffm` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B12 | `PENDIENTE` |
 
@@ -734,3 +735,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 3: lección `concurrentcollections` (`WordCounts`, `ComputeTraps`, `Iteration`, `Queues`; 13 pruebas, estables en tres corridas; 25 ejercicios + ⚡ inventario concurrente; guía).
 - **2026-12-23** · Ruta 3: lección `resilience` (`Timeouts` con un proveedor mudo, `Retry`, `CircuitBreaker`, `Bulkheads`, `StaleCache`; 11 pruebas; 25 ejercicios + ⚡ mini Resilience4j; guía). `03-concurrency` completa: B4 cerrada, tag `phase-b4`.
 - **2026-12-23** · Ruta 3: lección `sockets` (cuatro módulos: `Frames`/`FrameDecoder`, los seis modelos de servidor, `EchoClient`, `LoadGenerator`; 33 pruebas, estables en tres corridas; 25 ejercicios + ⚡ chat en los seis modelos; guía).
+- **2026-12-23** · Ruta 3 · Concurrencia completa: lección `concurrency25` (`RequestContext` con scoped values, `StructuredCheckout`, `PinningGone`; 9 pruebas con JDK 25; 25 ejercicios + ⚡; guía). Tag `ruta-3`.

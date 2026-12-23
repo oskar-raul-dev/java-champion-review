@@ -139,7 +139,8 @@ class ImmutabilityTest {
                     .redirectErrorStream(true).start();
             String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
             assertThat(p.waitFor(60, TimeUnit.SECONDS)).isTrue();
-            assertThat(out).contains("warning: [synchronization]");                            // javac, al compilar
+            // javac, al compilar: la categoría es [synchronization] con JDK 21 y [identity] con JDK 25
+            assertThat(out).contains("attempt to synchronize on an instance of a value-based class");
             assertThat(out).contains("Synchronizing on object").contains("klass java.lang.Integer"); // la JVM, al correr
             assertThat(ValueBased.lockedIncrement(42, new int[1])).isEqualTo(1);
         }

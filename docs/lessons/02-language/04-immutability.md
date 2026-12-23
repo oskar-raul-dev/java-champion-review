@@ -98,7 +98,8 @@ puede compartir instancias (el caché de `Integer` de -128 a 127) y eso puede ca
 
 - Nunca `==` entre ellas; siempre `equals`.
 - **Nunca sincronizar sobre ellas**: dos partes del código que no se conocen pueden bloquear el mismo `Integer` del
-  caché. Desde 16, `javac` avisa (`warning: [synchronization]`) y la JVM lo diagnostica con
+  caché. Desde 16, `javac` avisa (`warning: [synchronization]`; con JDK 25 la categoría es `[identity]`) y la JVM
+  lo diagnostica con
   `-XX:+UnlockDiagnosticVMOptions -XX:DiagnoseSyncOnValueBasedClasses=2`
   (`theJvmFlagsSynchronizationOnValueBasedClasses` lo comprueba en una JVM aparte).
 

@@ -2171,7 +2171,7 @@ Viene de `functional`, `bytecode` y `security`.
 ### 26 · `concurrency25` — Concurrencia después de 21
 
 **Pregunta:** ¿Cómo cambian scoped values y structured concurrency el código concurrente?
-**Lección:** 77 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** pendiente
+**Lección:** 77 de 79 · **Sección:** `26-java25` · **Fase:** B12 · **Estado:** listo · **Guía:** [`03-concurrency25.md`](lessons/26-java25/03-concurrency25.md)
 **⚡:** El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning
 
 Viene de `loom` y `logging`.
@@ -2482,7 +2482,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 |---|---|---|---|---|---|
 | 75 | `language25` | Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana | — | B12 | pendiente |
 | 76 | `apis25` | Reescribir tres lecciones del núcleo con lo nuevo de 22–25 (Gatherers, ClassFile API, flexible constructors) y medir qué se gana | — | B12 | pendiente |
-| 77 | `concurrency25` | El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning | — | B12 | pendiente |
+| 77 | `concurrency25` | El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning | 25 | B12 | listo |
 | 78 | `jvm25` | El servidor de chat de `sockets` con scoped values y structured concurrency, corrido en 21 y en 25 con compact headers y caché AOT: tabla de memoria, arranque y pinning | — | B12 | pendiente |
 | 79 | `ffm` | Binding a una librería C (sqlite3 o zlib) sin JNI | — | B12 | pendiente |
 

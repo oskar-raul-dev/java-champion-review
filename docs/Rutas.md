@@ -43,7 +43,7 @@ La fase en que se completa cada ruta está en [`CHECKLIST.md`](../CHECKLIST.md#r
 |---|---|---|---|
 | [1 · Corta](#1--corta) | Quien tiene una entrevista senior en pocos días | `tutorials`, `02`, `03`, `04`, `12`, `15` | ✅ 18 de 18 |
 | [2 · Lenguaje moderno](#2--lenguaje-moderno) | La base de todas las demás: de Java 8 a 21 | `tutorials`, `01`, `02` | ⬜️ (B1–B3) |
-| [3 · Concurrencia a fondo](#3--concurrencia-a-fondo) | Quien escribe código concurrente | `02`, `03`, `09`, `26` | ⬜️ (B2–B12) |
+| [3 · Concurrencia a fondo](#3--concurrencia-a-fondo) | Quien escribe código concurrente | `02`, `03`, `09`, `26` | ✅ |
 | [4 · JVM y diagnóstico](#4--jvm-y-diagnóstico) | Rendimiento, memoria, GC e incidentes en producción | `tutorials`, `04`, `05`, `22`, `26` | ⬜️ (B1–B12) |
 | [5 · Backend sin framework](#5--backend-sin-framework) | Entender lo que Spring hace por debajo | `03`, `05`, `11`, `12`, `13`, `15` | ⬜️ (B2–B9) |
 | [6 · Build, empaquetado y herramientas](#6--build-empaquetado-y-herramientas) | Quien mantiene builds y pipelines | `tutorials`, `06`, `07`, `17`–`21`, `24` | ⬜️ (B1–B11) |
@@ -106,7 +106,7 @@ El modelo de memoria, las primitivas, los pools, los hilos virtuales y la resili
 | 1 | [Bloque común](#bloque-común-de-lenguaje), más `immutability` | Núcleo |
 | 2 | Las 7 lecciones de `03-concurrency`, en orden | Todo |
 | 3 | `09 · sockets` (los seis modelos de servidor) | Núcleo + ⚡ |
-| 4 | `26 · concurrency25` (scoped values, structured concurrency) **(B12)** | Núcleo |
+| 4 | `26 · concurrency25` (scoped values, structured concurrency) | Núcleo |
 
 **Al terminar:** el ⚡ de `concurrencyproblems` (ascensores) y el de `sockets` (C10K) están a tu alcance.
 

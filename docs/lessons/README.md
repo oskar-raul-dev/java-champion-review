@@ -108,3 +108,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`sockets` — Cliente-servidor bloqueante frente a I/O asíncrono](09-sockets/01-sockets.md) | 33 | 25 |
+
+### `26-java25`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 03 | [`concurrency25` — Concurrencia después de 21](26-java25/03-concurrency25.md) | 9 | 25 |
