@@ -80,7 +80,7 @@ El lenguaje de 8 a 21 a fondo, con su bytecode; es la base de todas las demás r
 
 | Paso | Qué | Medida |
 |---|---|---|
-| 1 | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` **(B1)** | Todos sus ejercicios |
+| 1 | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` | Todos sus ejercicios |
 | 2 | `01-unit-testing`: desde aquí todo se demuestra con pruebas | Todo |
 | 3 | `strings`, `basics`, `oop`, `immutability` **(B3)** | Núcleo + ⚡ |
 | 4 | `patterns`, `generics`, `exceptions` **(B3)** | Núcleo + ⚡ |
@@ -116,7 +116,7 @@ La JVM por dentro y la CLI del JDK para mirar una JVM viva y responder a inciden
 
 | Paso | Qué | Medida |
 |---|---|---|
-| 1 | [Bloque común](#bloque-común-de-lenguaje) y `tutorials/03-decompile` **(B1)** | Núcleo |
+| 1 | [Bloque común](#bloque-común-de-lenguaje) y `tutorials/03-decompile` | Núcleo |
 | 2 | `classloading`, `bytecode`, `memory`, `gc`, `jit` **(B5)** | Núcleo + ⚡ |
 | 3 | `tutorials/04-clidiagnostics`, `05-clidebug`, `06-climisc` con las apps víctima de `22-cli-labs` **(B5)** | Todo |
 | 4 | `05 · agents` **(B6)** | Núcleo |
@@ -147,7 +147,7 @@ Del `javac` a pelo a un pipeline de CI, pasando por JAR, módulos, Maven, Gradle
 
 | Paso | Qué | Medida |
 |---|---|---|
-| 1 | `tutorials/02-clibuild` **(B1)** | Todo |
+| 1 | `tutorials/02-clibuild` | Todo |
 | 2 | `06 · jar`, `07 · modules` **(B6)** | Núcleo + ⚡ de `jar` |
 | 3 | `18 · maven`, `mavenadvanced` **(B10)** | Núcleo + ⚡ |
 | 4 | `19 · gradle`, `gradleadvanced`, `20 · ant` **(B10)** | Núcleo |
@@ -205,7 +205,7 @@ sección).
 
 | Paso | Qué | Medida |
 |---|---|---|
-| 1 | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` **(B1)** | Todo |
+| 1 | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` | Todo |
 | 2 | `01-unit-testing` y las 12 lecciones de `02-language` **(B2, B3)** | Todo |
 | 3 | `03-concurrency` | Todo |
 | 4 | `04-jvm-internals`, tutoriales `04` a `06` y `22-cli-labs` **(B5)** | Todo |

@@ -52,13 +52,14 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 2 · Lenguaje: `T · decompile`.
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 2 · Lenguaje: `02 · datetime`.
+B1 quedó cerrada (tag `phase-b1`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
+abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
 | **B0 · Temario cerrado** | Decisiones 9 a 14 resueltas, 🎯 marcados, las 17 ⚡ que faltan, `docs/Casos.md`, revisión con el usuario | — | A | — | ✅ |
-| B1 · Tutoriales de inicio | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` con README, ejercicios y `check.sh` | 3 | B0 | Decompiladores (Vineflower o CFR) | ⬜️ |
+| B1 · Tutoriales de inicio | `tutorials/01-jshell`, `02-clibuild`, `03-decompile` con README, ejercicios y `check.sh` | 3 | B0 | Vineflower 1.12.0 y CFR 0.152 | ✅ 2026-12-23 (tag `phase-b1`) |
 | B2 · Pruebas y lección piloto | `01-unit-testing` y `02 · strings`: código, pruebas, ejercicios, ⚡ y la primera guía; valida el formato | 2 | B0 | JMH (el ⚡ de `strings`) | ⬜️ |
 | B3 · Lenguaje | El resto de `02-language` | 11 | B2 | — | ⬜️ |
 | B4 · Concurrencia | `03-concurrency` | 7 | B3 | jcstress (solo para el ⚡ de `locks`, al resolverlo) | ✅ 2026-12-23 (tag `phase-b4`) |
@@ -281,7 +282,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 
 | Sección | Estructura | Build base | Código | Pruebas | Ejercicios | Tutorial / docs | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 3/6 | 🟡 3/6 | B1, B5 | `EN CREACIÓN` |
+| [`tutorials`](#tutorials) | ✅ | ➖ | ➖ | ➖ | 🟡 4/6 | 🟡 4/6 | B1, B5 | `EN CREACIÓN` |
 | [`01-unit-testing`](#01-unit-testing) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B2 | `LISTO` |
 | [`02-language`](#02-language) | ✅ | ✅ Maven | 🟡 9/12 | 🟡 9/12 | 🟡 9/12 | ➖ | B2, B3 | `EN CREACIÓN` |
 | [`03-concurrency`](#03-concurrency) | ✅ | ✅ Maven | ✅ 7/7 | ✅ 7/7 | ✅ 7/7 | ➖ | B4 | `LISTO` |
@@ -325,7 +326,7 @@ Tutoriales de herramientas del JDK.
 |---|---|---|---|---|---|---|---|---|
 | 1 | `01-jshell` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B1 | `LISTO` |
 | 2 | `02-clibuild` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B1 | `LISTO` |
-| 3 | `03-decompile` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B1 | `PENDIENTE` |
+| 3 | `03-decompile` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B1 | `LISTO` |
 | 4 | `04-clidiagnostics` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B5 | `PENDIENTE` |
 | 5 | `05-clidebug` | ✅ | ✅ | ✅ 25 | ✅ enunciado | ➖ (su README) | B5 | `LISTO` |
 | 6 | `06-climisc` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ➖ (su README) | B5 | `PENDIENTE` |
@@ -736,3 +737,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 3: lección `sockets` (cuatro módulos: `Frames`/`FrameDecoder`, los seis modelos de servidor, `EchoClient`, `LoadGenerator`; 33 pruebas, estables en tres corridas; 25 ejercicios + ⚡ chat en los seis modelos; guía).
 - **2026-12-23** · Ruta 3 · Concurrencia completa: lección `concurrency25` (`RequestContext` con scoped values, `StructuredCheckout`, `PinningGone`; 9 pruebas con JDK 25; 25 ejercicios + ⚡; guía). Tag `ruta-3`.
 - **2026-12-23** · Ruta 2: tutorial `02-clibuild` (README con 9 apartados, ejemplos de una tienda en dos módulos, `check.sh` con 23 comprobaciones, 25 ejercicios + ⚡ construir sin Maven).
+- **2026-12-23** · Ruta 2: tutorial `03-decompile` (README con 6 apartados, `Constructs.java` con diez construcciones, `check.sh` con 20 comprobaciones, 25 ejercicios + ⚡ catálogo; Vineflower 1.12.0 y CFR 0.152 fijados). B1 completa: tag `phase-b1`.
