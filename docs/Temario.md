@@ -1734,7 +1734,7 @@ corre `-Xlint:all`.
 ### 17 · `coverage` — Cobertura de código
 
 **Pregunta:** ¿Qué mide la cobertura y cómo la obtiene JaCoCo?
-**Lección:** 64 de 79 · **Sección:** `17-quality` · **Fase:** B9 · **Estado:** pendiente
+**Lección:** 64 de 79 · **Sección:** `17-quality` · **Fase:** B9 · **Estado:** listo · **Guía:** [`01-coverage.md`](lessons/17-quality/01-coverage.md)
 **⚡:** La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs
 
 Vive en `17-quality/`, junto con los linters.
@@ -2429,7 +2429,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 64 | `coverage` | La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs | — | B9 | pendiente |
+| 64 | `coverage` | La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs | 25 | B9 | listo |
 | 65 | `codequality` | La regla "prohibido `new BigDecimal(double)`" escrita en Checkstyle, PMD, SpotBugs y Error Prone, y un quality gate en Maven con JaCoCo, PIT y SpotBugs | — | B9 | pendiente |
 
 **`18-maven`**

@@ -154,3 +154,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`versions` — Versiones de 6 a 25 y migraciones](23-legacy-jdks/01-versions.md) | 21 | 25 |
+
+### `17-quality`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`coverage` — Cobertura de código](17-quality/01-coverage.md) | 13 | 25 |

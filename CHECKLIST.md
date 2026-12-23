@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 7 · Diseño: `17 · coverage`.
-`16-testing` quedó completa. La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no
-bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 7 · Diseño: `17 · codequality`, la última de la ruta.
+La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -299,7 +298,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`14-libraries`](#14-libraries) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
 | [`15-design`](#15-design) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
 | [`16-testing`](#16-testing) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
-| [`17-quality`](#17-quality) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B9 | `PENDIENTE` |
+| [`17-quality`](#17-quality) | ✅ | ✅ Maven | 🟡 1/2 | 🟡 1/2 | 🟡 1/2 | ➖ | B9 | `EN CREACIÓN` |
 | [`18-maven`](#18-maven) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
 | [`19-gradle`](#19-gradle) | ✅ | ✅ Gradle ×3 | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
 | [`20-ant`](#20-ant) | ✅ | ✅ Ant | ✅ 1/1 | ➖ | ✅ 1/1 | ✅ tutorial y `check.sh` | B10 | `LISTO` |
@@ -506,7 +505,7 @@ Calidad de código.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 64 | `coverage` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
+| 64 | `coverage` | ✅ | ✅ 13 | ✅ 25 | ✅ enunciado | ✅ | B9 | `LISTO` |
 | 65 | `codequality` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B9 | `PENDIENTE` |
 
 ### 18-maven
@@ -753,3 +752,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 7: lección `mockito` (`Checkout`, dobles a mano en `Doubles`, `Recorder` con `Proxy`; 21 pruebas con la API, el mal uso, inline, `MockedStatic`, `MockedConstruction` y el aviso de JEP 451 en una JVM hija; 25 ejercicios + ⚡ mini Mockito; guía). Mockito 5.25.0 fijado y cargado como `-javaagent` en Surefire.
 - **2026-12-23** · Ruta 7: lección `testingtools` (`Split`, `ExchangeRates`, `StockTable`, `Mailer`; 17 pruebas con jqwik, WireMock, Testcontainers sobre PostgreSQL 17, Awaitility, ArchUnit y AssertJ; 25 ejercicios + ⚡ suite completa del `OrderService`; guía). Seis librerías de prueba fijadas en `junit-modern`.
 - **2026-12-23** · Ruta 7: lección `pitest` (`ShippingRules`, una suite débil con 100 % de líneas y otra buena; `PitestTest` corre PIT con la API de `pitest-entry`; 11 pruebas; tres mutantes equivalentes documentados; 25 ejercicios + ⚡; guía). PIT 1.31.1 fijado; `16-testing` completa.
+- **2026-12-23** · Ruta 7: lección `coverage` (`Discounts` con ramas y bytecode generado; `CoverageLab` instrumenta y analiza con la API de JaCoCo; 13 pruebas sobre sondas en condy, contadores, filtros y el `.exec`; 25 ejercicios + ⚡; guía). JaCoCo 0.8.16 en `17-quality` con `check` del 90 % de ramas.
