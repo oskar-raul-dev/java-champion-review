@@ -1,9 +1,8 @@
 package dev.raul.oskar.learning.java.mavenadvanced;
 
 /**
- * Punto de entrada de la lección {@code mavenadvanced}.
- *
- * <p>Por ahora solo marca el paquete; el recorrido de la lección se agrega al desarrollarla.
+ * Recorrido de la lección {@code mavenadvanced}. El plugin y la extensión viven en {@code 18-maven/extensions};
+ * {@code MavenadvancedTest} los instala en un repositorio temporal y los usa desde el consumidor de {@link Consumer}.
  */
 public final class Main {
 
@@ -11,6 +10,8 @@ public final class Main {
     }
 
     public static void main(String[] args) {
-        System.out.println("Lección mavenadvanced: en construcción");
+        System.out.println("Plugin:    18-maven/extensions/stamp-maven-plugin (goal stamp:stamp)");
+        System.out.println("Extensión: 18-maven/extensions/guard-extension (.mvn/extensions.xml)");
+        System.out.println("Pruébalos: ./mvnw -f 18-maven/pom.xml test -Dtest='MavenadvancedTest'");
     }
 }

@@ -35,6 +35,8 @@
         <module>15-design</module>
         <module>16-testing</module>
         <module>17-quality</module>
+        <!-- Antes de 18-maven: MavenadvancedTest usa estos artefactos y sus dependencias desde ~/.m2 -->
+        <module>18-maven/extensions</module>
         <module>18-maven</module>
         <module>21-docs</module>
         <module>22-cli-labs</module>

@@ -1838,7 +1838,7 @@ Versiones de referencia al 2026-11-10: **Maven 3.10.0** (estable) y **Maven 4.0.
 ### 18 · `mavenadvanced` — Plugins, extensiones y el núcleo de Maven
 
 **Pregunta:** ¿Cómo extiendo Maven con plugins y extensiones?
-**Lección:** 67 de 79 · **Sección:** `18-maven` · **Fase:** B10 · **Estado:** pendiente
+**Lección:** 67 de 79 · **Sección:** `18-maven` · **Fase:** B10 · **Estado:** listo · **Guía:** [`02-mavenadvanced.md`](lessons/18-maven/02-mavenadvanced.md)
 **⚡:** Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo
 
 Vive en `18-maven/extensions/`: un plugin, una core extension y un proyecto consumidor que los usa.
@@ -2437,7 +2437,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
 | 66 | `maven` | Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo | 25 | B10 | listo |
-| 67 | `mavenadvanced` | Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo | — | B10 | pendiente |
+| 67 | `mavenadvanced` | Plugin `champion-maven-plugin` que genera el índice de lecciones y ejercicios del README, más una core extension que mide el tiempo de cada mojo | 25 | B10 | listo |
 
 **`19-gradle`**
 

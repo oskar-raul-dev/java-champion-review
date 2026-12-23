@@ -189,3 +189,4 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`maven` — Maven a fondo](18-maven/01-maven.md) | 11 | 25 |
+| 02 | [`mavenadvanced` — Plugins, extensiones y el núcleo de Maven](18-maven/02-mavenadvanced.md) | 5 | 25 |

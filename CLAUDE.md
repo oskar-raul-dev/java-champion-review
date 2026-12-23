@@ -93,7 +93,8 @@ A monorepo of **independent projects**, one per section, each with the **minimum
 - The root `pom.xml` **aggregates without inheritance**: it only lists `<modules>`. There is no common parent;
   every section `pom.xml` is self-contained and builds alone with `-f`.
 - Multi-module only where the topic requires it: `05-metaprogramming`, `07-modules`, `09-sockets`, `13-logging`,
-  `16-testing`, `26-java25`. Their child modules inherit from the section `pom.xml`.
+  `16-testing`, `26-java25`. Their child modules inherit from the section `pom.xml`. `18-maven/extensions` is its own
+  small aggregator (a Maven plugin and a core extension for `mavenadvanced`), listed in the root before `18-maven`.
 - Outside the Maven aggregator: `tutorials/` (Markdown and scripts), `19-gradle/` (three Gradle builds: `mirror`
   Kotlin DSL, `groovy`, `extensions`), `20-ant/` (`build.xml`), `24-ci/` (Jenkins in Docker). `26-java25/` enters
   only through the `java25` profile (activated by JDK 25).

@@ -52,8 +52,9 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 6 · Build: `18 · mavenadvanced`.
-La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no bloquea.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 6 · Build: `19 · gradle`.
+`18-maven` quedó completa. La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue abierta y no
+bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -299,7 +300,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`15-design`](#15-design) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
 | [`16-testing`](#16-testing) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
 | [`17-quality`](#17-quality) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B9 | `LISTO` |
-| [`18-maven`](#18-maven) | ✅ | ✅ Maven | 🟡 1/2 | 🟡 1/2 | 🟡 1/2 | ➖ | B10 | `EN CREACIÓN` |
+| [`18-maven`](#18-maven) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B10 | `LISTO` |
 | [`19-gradle`](#19-gradle) | ✅ | ✅ Gradle ×3 | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
 | [`20-ant`](#20-ant) | ✅ | ✅ Ant | ✅ 1/1 | ➖ | ✅ 1/1 | ✅ tutorial y `check.sh` | B10 | `LISTO` |
 | [`21-docs`](#21-docs) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B10 | `PENDIENTE` |
@@ -515,7 +516,7 @@ Maven.
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | 66 | `maven` | ✅ | ✅ 11 | ✅ 25 | ✅ enunciado | ✅ | B10 | `LISTO` |
-| 67 | `mavenadvanced` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B10 | `PENDIENTE` |
+| 67 | `mavenadvanced` | ✅ | ✅ 5 | ✅ 25 | ✅ enunciado | ✅ | B10 | `LISTO` |
 
 ### 19-gradle
 
@@ -762,3 +763,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 5 · Backend completa: lección `logging` (cuatro módulos: `jul`, `logback`, `log4j2` y `conflicts` con classpaths rotos en JVMs hijas; 22 pruebas; 25 ejercicios + ⚡ fachada propia; guía). SLF4J, Logback, Log4j 2 y Commons Logging fijados. Con JDK 25 y sin `-q` aparecieron los avisos de preview de `26-java25` (ahora `-Xlint:-preview`) y un `this-escape` intencional en `language25`. Tag `ruta-5`.
 - **2026-12-23** · Ruta 6: lección `jar` (`ZipReader` lee el central directory sin `java.util.zip`, `Jars` escribe JARs reproducibles, `SafeUnzip`; 14 pruebas con JVMs hijas para `-jar` frente a `-cp`, duplicados y el shebang; 25 ejercicios + ⚡ inspector de JARs; guía). `06-packaging` completa.
 - **2026-12-23** · Ruta 6: lección `maven` (`MavenRunner` corre el Maven del wrapper con repositorio temporal y el `~/.m2` como mirror, `FakeRepo` y `Poms`; 11 pruebas sin red; 25 ejercicios + ⚡; guía).
+- **2026-12-23** · Ruta 6: lección `mavenadvanced` (`18-maven/extensions` con `stamp-maven-plugin` y `guard-extension`, en el agregador antes de `18-maven`; `Consumer`; 5 pruebas que instalan los dos en un repo temporal y los usan; 25 ejercicios + ⚡; guía). `18-maven` completa.

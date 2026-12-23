@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 18-maven/extensions: lo que construye mavenadvanced. Un plugin (stamp-maven-plugin) y una core extension
+         (guard-extension); MavenadvancedTest, en 18-maven, los instala en un repositorio temporal y los usa desde un
+         proyecto consumidor. Los módulos heredan de este pom; no hay parent común con las demás secciones. -->
+
+    <groupId>dev.raul.oskar.learning.java</groupId>
+    <artifactId>maven-extensions</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>18-maven · extensions</name>
+
+    <modules>
+        <module>stamp-maven-plugin</module>
+        <module>guard-extension</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <!-- La API de Maven del mismo Maven que corre el wrapper (3.10.0), siempre provided: la pone Maven en runtime -->
+        <maven.version>3.10.0</maven.version>
+        <maven-plugin-tools.version>3.16.0</maven-plugin-tools.version>
+        <javax-inject.version>1</javax-inject.version>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven-compiler-plugin.version}</version>
+                <configuration>
+                    <compilerArgs>
+                        <arg>-Xlint:all</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
