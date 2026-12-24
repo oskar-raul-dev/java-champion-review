@@ -631,7 +631,7 @@ Radar de Java 22 a 25.
   del mapa del temario (son 27: `tutorials` y las 26 numeradas); la columna "Hoy" de las rutas 3 a 8 en
   `docs/Rutas.md`, que no contaba el bloque común (B2–B3) ni todas sus fases; el bloque común sin marcas **(Bn)**; y
   las medidas de las rutas, que suponían 40 ejercicios fijos (aquí son de 25 a 40).
-- **2026-12-12** · Commit `14e2da7` con el cierre de la fase A. **B0, pasos 1 a 6:** decisiones 9 a 14 resueltas con
+- **2026-12-12** · Commit `829ddcc` con el cierre de la fase A. **B0, pasos 1 a 6:** decisiones 9 a 14 resueltas con
   el usuario y pasadas a la tabla de `docs/Decisions.md` (orden de fases confirmado, Spring fuera salvo sus tripas,
   herramientas externas en su fase). 🎯 en 17 lecciones (`basics`, `strings`, `oop`, `collections`, `exceptions`,
   `functional`, `jmm`, `locks`, `executors`, `loom`, `concurrencyproblems`, `memory`, `gc`, `clidebug`,
