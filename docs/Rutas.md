@@ -52,8 +52,8 @@ La 11 se completa con B7 y B8.
 | [7 · Diseño, pruebas y calidad](#7--diseño-pruebas-y-calidad) | Revisiones de código y diseño | `15`, `16`, `17`, Effective Java | ✅ |
 | [8 · Legacy y migraciones](#8--legacy-y-migraciones) | Proyectos en 8 u 11, `javax`, JUnit 4, Ant | `07`, `11`, `16`, `20`, `23` | ✅ |
 | [9 · Entrevista](#9--entrevista) | Preparar una entrevista senior completa | Las 🎤 de todo el curso, `25` | ✅ (sus 🎤 crecen con cada lección nueva) |
-| [10 · Completa](#10--completa) | Todo el curso | Todas | 🟡 78 de 79 y falta el 🐉 |
-| [11 · El JDK a fondo](#11--el-jdk-a-fondo) | Quien quiere las APIs del JDK que casi nadie repasa: criptografía, redes, XML, JMX, imagen, audio y GUI | `08`, `10`, `14` | 🟡 9 de 10 (B7) |
+| [10 · Completa](#10--completa) | Todo el curso | Todas | 🟡 79 de 79 y falta el 🐉 |
+| [11 · El JDK a fondo](#11--el-jdk-a-fondo) | Quien quiere las APIs del JDK que casi nadie repasa: criptografía, redes, XML, JMX, imagen, audio y GUI | `08`, `10`, `14` | ✅ |
 
 Las rutas 3 a 8 comparten el [bloque común](#bloque-común-de-lenguaje); la 2 lo contiene entero.
 
@@ -214,7 +214,7 @@ sección).
 | 3 | `03-concurrency` | Todo |
 | 4 | `04-jvm-internals`, tutoriales `04` a `06` y `22-cli-labs` | Todo |
 | 5 | `05-metaprogramming`, `06-packaging`, `07-modules` | Todo |
-| 6 | `08-jdk-apis`, `09-sockets`, `10-gui` **(B7)** | Todo |
+| 6 | `08-jdk-apis`, `09-sockets`, `10-gui` | Todo |
 | 7 | `11-web`, `12-data`, `13-logging`, `14-libraries` | Todo |
 | 8 | `15-design`, `16-testing`, `17-quality` | Todo |
 | 9 | `18-maven`, `19-gradle`, `20-ant`, `21-docs` | Todo |
@@ -234,6 +234,6 @@ solo estaban en la ruta completa (decisión 21).
 | 2 | `14 · apache` | Núcleo |
 | 3 | `08 · security`, `networking`, `xmltext`, `platform` | Núcleo + ⚡ de `security` |
 | 4 | `08 · imaging`, `sound` | Núcleo |
-| 5 | `10 · awt`, `swing`, `javafx` **(B7)** | Núcleo + ⚡ de `javafx` (mini VisualVM) |
+| 5 | `10 · awt`, `swing`, `javafx` | Núcleo + ⚡ de `javafx` (mini VisualVM) |
 
 **Al terminar:** sabes qué trae ya el JDK antes de agregar una dependencia, y qué librería elegir cuando no alcanza.

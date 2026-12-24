@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- La vista: qué hay y dónde. El controlador lo pone TaskViewerFx, porque necesita su TaskSource. -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="dev.raul.oskar.learning.java.javafx.TaskViewerController">
+    <padding><Insets topRightBottomLeft="8"/></padding>
+    <top>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <TextField fx:id="filter" promptText="Filtro" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="load" text="Cargar" onAction="#load" defaultButton="true"/>
+            <Button fx:id="cancel" text="Cancelar" onAction="#cancel" cancelButton="true"/>
+        </HBox>
+    </top>
+    <center>
+        <TableView fx:id="table">
+            <BorderPane.margin><Insets top="8" bottom="8"/></BorderPane.margin>
+            <columns>
+                <TableColumn fx:id="id" text="#" prefWidth="60"/>
+                <TableColumn fx:id="title" text="Tarea" prefWidth="300"/>
+                <TableColumn fx:id="status" text="Estado" prefWidth="120"/>
+                <TableColumn fx:id="minutes" text="Minutos" prefWidth="100" styleClass="number"/>
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label fx:id="message" text="Sin datos"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="summary"/>
+            <ProgressBar fx:id="progress" progress="0"/>
+        </HBox>
+    </bottom>
+</BorderPane>

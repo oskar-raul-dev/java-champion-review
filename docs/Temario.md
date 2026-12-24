@@ -1209,7 +1209,7 @@ resuelto con cada toolkit. JavaFX llega desde Maven Central (OpenJFX).
 ### 10 · `javafx` — La GUI moderna fuera del JDK
 
 **Pregunta:** ¿Qué cambió con JavaFX y cómo se usa hoy fuera del JDK?
-**Lección:** 49 de 79 · **Sección:** `10-gui` · **Fase:** B7 · **Estado:** pendiente
+**Lección:** 49 de 79 · **Sección:** `10-gui` · **Fase:** B7 · **Estado:** listo · **Guía:** [`03-javafx.md`](lessons/10-gui/03-javafx.md)
 **⚡:** **Mini VisualVM**: se conecta por Attach API + JMX a otra JVM y grafica heap, hilos y GC en vivo
 
 - Historia: JavaFX Script → JavaFX 2 [2011] → incluido en el JDK de Oracle 8 → **fuera desde 11**, ahora como
@@ -2379,7 +2379,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 |---|---|---|---|---|---|
 | 47 | `awt` | Simulación de partículas con render activo (`BufferStrategy`), bucle de juego y FPS medidos | 25 | B7 | listo |
 | 48 | `swing` | Editor de texto con resaltado de sintaxis, deshacer/rehacer y compilación en segundo plano con `SwingWorker` | 25 | B7 | listo |
-| 49 | `javafx` | **Mini VisualVM**: se conecta por Attach API + JMX a otra JVM y grafica heap, hilos y GC en vivo | — | B7 | pendiente |
+| 49 | `javafx` | **Mini VisualVM**: se conecta por Attach API + JMX a otra JVM y grafica heap, hilos y GC en vivo | 25 | B7 | listo |
 
 **`11-web`**
 

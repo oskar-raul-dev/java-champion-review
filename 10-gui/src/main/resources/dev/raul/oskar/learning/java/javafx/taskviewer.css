@@ -1,0 +1,15 @@
+/* Parecido al CSS de la web, con prefijo -fx- y sus propios selectores */
+.table-column.number {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+.stock-badge {
+    -fx-background-color: #d8f3dc;
+    -fx-background-radius: 8;
+    -fx-padding: 2 8 2 8;
+}
+
+/* La pseudoclase que activa StockBadge */
+.stock-badge:low {
+    -fx-background-color: #ffccd5;
+}

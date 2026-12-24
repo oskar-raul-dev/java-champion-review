@@ -71,7 +71,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 1,148 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 1,073 de las lecciones); con JDK 25
+Estado actual: 1,158 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 1,083 de las lecciones); con JDK 25
 se suman las 53 de `26-java25` (5 de humo, 14 de `language25`, 11 de `apis25`, 9 de `concurrency25`, 7 de `jvm25` y 7 de `ffm`). Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
@@ -93,7 +93,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`07-modules/`](07-modules/) | [Módulos (JPMS)](docs/Temario.md#07-modules) | 3 · multi-módulo | `modules` | ✅ 1 de 1 (fase B6) |
 | [`08-jdk-apis/`](08-jdk-apis/) | [Paqueterías especiales del JDK](docs/Temario.md#08-jdk-apis) | 2 · Maven + deps | `imaging`, `sound`, `networking`, `security`, `xmltext`, `platform` | ✅ 6 de 6 (fase B7) |
 | [`09-sockets/`](09-sockets/) | [Sockets: cliente-servidor frente a I/O asíncrono](docs/Temario.md#09-sockets) | 3 · multi-módulo | `sockets` | ✅ 1 de 1 (fase B7) |
-| [`10-gui/`](10-gui/) | [GUI de escritorio](docs/Temario.md#10-gui) | 2 · Maven + deps | `awt`, `swing`, `javafx` | 🟡 2 de 3 (fase B7) |
+| [`10-gui/`](10-gui/) | [GUI de escritorio](docs/Temario.md#10-gui) | 2 · Maven + deps | `awt`, `swing`, `javafx` | ✅ 3 de 3 (fase B7) |
 | [`11-web/`](11-web/) | [Web desde las tripas](docs/Temario.md#11-web) | 2 · Maven + deps | `httpraw`, `servlets` | ✅ 2 de 2 (fase B8) |
 | [`12-data/`](12-data/) | [Persistencia](docs/Temario.md#12-data) | 2 · Maven + deps | `persistence`, `dataaccess` | ✅ 2 de 2 (fase B8) |
 | [`13-logging/`](13-logging/) | [Logging](docs/Temario.md#13-logging) | Multi-módulo | `logging` | ✅ 1 de 1 (fase B8) |
@@ -176,6 +176,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 46 | [`sockets`](docs/lessons/09-sockets/01-sockets.md) | TCP desde Java, framing, los seis modelos de servidor (iterativo a hilos virtuales), reactor y proactor, generador de carga | 25 | — |
 | 47 | [`awt`](docs/lessons/10-gui/01-awt.md) | Componentes pesados, un layout propio, el hilo de eventos y cómo medir lo que tarda, pintado pasivo y activo con `BufferStrategy`, portapapeles, impresión y HiDPI | 25 | — |
 | 48 | [`swing`](docs/lessons/10-gui/02-swing.md) | Modelo y vista, la regla del EDT y un detector de violaciones, `SwingWorker` con progreso y cancelación, `JTable` ordenada y filtrada, `DocumentFilter`, deshacer, acciones y fugas | 25 | — |
+| 49 | [`javafx`](docs/lessons/10-gui/03-javafx.md) | OpenJFX fuera del JDK y su error de arranque, propiedades y enlaces perezosos, referencias débiles, listas observables, MVVM con FXML y CSS, y `Task` | 25 | — |
 | 50 | [`httpraw`](docs/lessons/11-web/01-httpraw.md) | HTTP/1.1 a mano sobre ServerSocket: cabeceras, Content-Length y chunked, keep-alive, pool frente a hilos virtuales, HttpServer y jwebserver | 25 | — |
 | 51 | [`servlets`](docs/lessons/11-web/02-servlets.md) | Tomcat embebido, ciclo de vida y estado compartido, `ServletContainerInitializer`, filtros, sesiones, despacho, async, `javax` → `jakarta` | 25 | — |
 | 52 | [`persistence`](docs/lessons/12-data/01-persistence.md) | JDBC a mano, aislamiento y sus anomalías, locking optimista y pesimista, contexto de persistencia, N+1, `@Transactional` por dentro, outbox | 25 | 03, 06, 09, 13, 16, 20 |

@@ -134,6 +134,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 |---|---|---|---|
 | 01 | [`awt` — El toolkit nativo](10-gui/01-awt.md) | 15 | 25 |
 | 02 | [`swing` — JFC por dentro](10-gui/02-swing.md) | 15 | 25 |
+| 03 | [`javafx` — La GUI moderna fuera del JDK](10-gui/03-javafx.md) | 10 | 25 |
 
 ### `26-java25`
 
