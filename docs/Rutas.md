@@ -52,8 +52,8 @@ La 11 se completa con B7 y B8.
 | [7 · Diseño, pruebas y calidad](#7--diseño-pruebas-y-calidad) | Revisiones de código y diseño | `15`, `16`, `17`, Effective Java | ✅ |
 | [8 · Legacy y migraciones](#8--legacy-y-migraciones) | Proyectos en 8 u 11, `javax`, JUnit 4, Ant | `07`, `11`, `16`, `20`, `23` | ✅ |
 | [9 · Entrevista](#9--entrevista) | Preparar una entrevista senior completa | Las 🎤 de todo el curso, `25` | ✅ (sus 🎤 crecen con cada lección nueva) |
-| [10 · Completa](#10--completa) | Todo el curso | Todas | 🟡 74 de 79 y falta el 🐉 |
-| [11 · El JDK a fondo](#11--el-jdk-a-fondo) | Quien quiere las APIs del JDK que casi nadie repasa: criptografía, redes, XML, JMX, imagen, audio y GUI | `08`, `10`, `14` | 🟡 5 de 10 (B7) |
+| [10 · Completa](#10--completa) | Todo el curso | Todas | 🟡 75 de 79 y falta el 🐉 |
+| [11 · El JDK a fondo](#11--el-jdk-a-fondo) | Quien quiere las APIs del JDK que casi nadie repasa: criptografía, redes, XML, JMX, imagen, audio y GUI | `08`, `10`, `14` | 🟡 6 de 10 (B7) |
 
 Las rutas 3 a 8 comparten el [bloque común](#bloque-común-de-lenguaje); la 2 lo contiene entero.
 
@@ -233,7 +233,7 @@ solo estaban en la ruta completa (decisión 21).
 | 1 | [Bloque común](#bloque-común-de-lenguaje), más `io` | Núcleo |
 | 2 | `14 · apache` | Núcleo |
 | 3 | `08 · security`, `networking`, `xmltext`, `platform` | Núcleo + ⚡ de `security` |
-| 4 | `08 · imaging`, `sound` **(B7)** | Núcleo |
+| 4 | `08 · imaging`; `sound` **(B7)** | Núcleo |
 | 5 | `10 · awt`, `swing`, `javafx` **(B7)** | Núcleo + ⚡ de `javafx` (mini VisualVM) |
 
 **Al terminar:** sabes qué trae ya el JDK antes de agregar una dependencia, y qué librería elegir cuando no alcanza.

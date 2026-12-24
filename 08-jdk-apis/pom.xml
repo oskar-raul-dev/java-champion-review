@@ -69,6 +69,10 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven-surefire-plugin.version}</version>
+                <configuration>
+                    <!-- imaging usa AWT sin pantalla: así corre igual en un servidor y no aparece en el Dock de macOS -->
+                    <argLine>-Djava.awt.headless=true</argLine>
+                </configuration>
             </plugin>
             <!-- Corre el Main de una lección: ./mvnw -f <sección>/pom.xml exec:java -Dlesson=<paquete> -->
             <plugin>

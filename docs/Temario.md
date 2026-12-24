@@ -1034,7 +1034,7 @@ Arranca con `java --list-modules` y no deja módulo sin visitar.
 ### 08 · `imaging` — Imágenes con el JDK
 
 **Pregunta:** ¿Cómo proceso imágenes con el JDK puro?
-**Lección:** 40 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** pendiente
+**Lección:** 40 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** listo · **Guía:** [`01-imaging.md`](lessons/08-jdk-apis/01-imaging.md)
 **⚡:** Pipeline de filtros por CLI (blur, sepia, bordes, ASCII art)
 
 - `BufferedImage`, `Raster`, `WritableRaster`, `ColorModel`, `SampleModel`; tipos de imagen.
@@ -2360,7 +2360,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 40 | `imaging` | Pipeline de filtros por CLI (blur, sepia, bordes, ASCII art) | — | B7 | pendiente |
+| 40 | `imaging` | Pipeline de filtros por CLI (blur, sepia, bordes, ASCII art) | 25 | B7 | listo |
 | 41 | `sound` | Sintetizador: notación de texto a WAV y MIDI | — | B7 | pendiente |
 | 42 | `networking` | Proxy HTTP con NIO | 25 | B7 | listo |
 | 43 | `security` | Bóveda de archivos cifrados con AES-GCM y llaves derivadas de contraseña | 25 | B7 | listo |
