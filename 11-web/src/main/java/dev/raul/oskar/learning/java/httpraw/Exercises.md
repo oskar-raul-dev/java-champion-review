@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `httpraw` · **Guía:** [`docs/lessons/11-web/01-httpraw.md`](../../../../../../../../../docs/lessons/11-web/01-httpraw.md) ·
+> **Lección:** `httpraw` · **Guía:** [`docs/lessons/11-web/01-httpraw.md`](../../../../../../../../../../docs/lessons/11-web/01-httpraw.md) ·
 > **Dónde se resuelven:** `httpraw/practice/ExNN<Nombre>.java` y su prueba en
 > `src/test/java/.../httpraw/practice/ExNN<Nombre>Test.java` · **Correr:**
 > `./mvnw -f 11-web/pom.xml test -Dtest='**/httpraw/practice/*Test'`

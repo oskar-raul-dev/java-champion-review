@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `maven` · **Guía:** [`docs/lessons/18-maven/01-maven.md`](../../../../../../../../../docs/lessons/18-maven/01-maven.md) ·
+> **Lección:** `maven` · **Guía:** [`docs/lessons/18-maven/01-maven.md`](../../../../../../../../../../docs/lessons/18-maven/01-maven.md) ·
 > **Dónde se resuelven:** `maven/practice/ExNN<Nombre>Test.java` en `src/test/java/.../maven/practice/` (la mayoría son
 > pruebas que corren Maven con `MavenRunner` sobre proyectos armados con `FakeRepo` y `Poms`) · **Correr:**
 > `./mvnw -f 18-maven/pom.xml test -Dtest='**/practice/*Test'`

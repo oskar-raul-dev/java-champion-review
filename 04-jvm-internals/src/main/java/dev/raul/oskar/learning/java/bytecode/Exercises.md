@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `bytecode` · **Guía:** [`docs/lessons/04-jvm-internals/02-bytecode.md`](../../../../../../../../../docs/lessons/04-jvm-internals/02-bytecode.md) ·
+> **Lección:** `bytecode` · **Guía:** [`docs/lessons/04-jvm-internals/02-bytecode.md`](../../../../../../../../../../docs/lessons/04-jvm-internals/02-bytecode.md) ·
 > **Dónde se resuelven:** `bytecode/practice/ExNN<Nombre>.java` y su prueba en
 > `src/test/java/.../bytecode/practice/ExNN<Nombre>Test.java` · **Correr:**
 > `./mvnw -f 04-jvm-internals/pom.xml test -Dtest='**/bytecode/practice/*Test'`

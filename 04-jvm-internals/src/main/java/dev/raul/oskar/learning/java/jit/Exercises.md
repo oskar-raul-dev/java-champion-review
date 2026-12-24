@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `jit` · **Guía:** [`docs/lessons/04-jvm-internals/05-jit.md`](../../../../../../../../../docs/lessons/04-jvm-internals/05-jit.md) ·
+> **Lección:** `jit` · **Guía:** [`docs/lessons/04-jvm-internals/05-jit.md`](../../../../../../../../../../docs/lessons/04-jvm-internals/05-jit.md) ·
 > **Dónde se resuelven:** `jit/practice/ExNN<Nombre>.java` (cargas nuevas, como un modo de `JitLab`) y su prueba en
 > `src/test/java/.../jit/practice/ExNN<Nombre>Test.java` con el helper `JitTest.run` · **Correr:**
 > `./mvnw -f 04-jvm-internals/pom.xml test -Dtest='**/jit/practice/*Test'`

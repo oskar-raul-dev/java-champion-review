@@ -3,7 +3,7 @@
 Guía de las versiones de Java que el curso toca además de la base: qué trajo cada LTS, qué JDK hay instaladas y cómo
 se corre cada una, ya sea con `--release`, con toolchains o con `JAVA_HOME`. Es el equivalente de `LegacyKotlin.md`
 en `kotlin-for-java-devs`, pero sin contenedores (decisión 20 de [`Decisions.md`](Decisions.md)). Escrita el
-**12 de diciembre de 2026**; lo marcado con ⚠️ se verifica al desarrollar `22-cli-labs` (B5) y `23-legacy-jdks` (B11).
+**12 de diciembre de 2026** y verificada con `22-cli-labs` y `23-legacy-jdks`.
 
 **Salto rápido:** [Por qué](#por-qué-jdk-reales) · [Qué trajo cada LTS](#qué-trajo-cada-lts) ·
 [JDK instaladas](#jdk-instaladas) · [Cómo se corren](#cómo-se-corren) · [Trampas](#trampas) · [Pendiente](#pendiente)
@@ -55,7 +55,7 @@ Java 6 y 7 entran en el temario solo como lectura y migración: no se instalan.
 | Necesito… | Cómo | Dónde |
 |---|---|---|
 | Que el código **no compile** con APIs nuevas | `javac --release 8` (o `maven.compiler.release`) | Ejercicios de `versions` |
-| Correr las **pruebas en la JVM real** | Toolchains de Maven (`maven-toolchains-plugin` y `~/.m2/toolchains.xml`) ⚠️ | `23-legacy-jdks` (hoy compila con `release 21`; las toolchains se agregan en B11) |
+| Correr las **pruebas en la JVM real** | Toolchains de Maven (`maven-toolchains-plugin` y `~/.m2/toolchains.xml`) | `23-legacy-jdks` (compila con `release 21`; las toolchains son un ejercicio de `versions`) |
 | Ver el **comportamiento de la JVM** (GC, flags, dumps) | `22-cli-labs/scripts/<tema>/compare.sh` corre las cinco | [`22-cli-labs`](../22-cli-labs/README.md): `gc`, `cli`, `debug` y `jar` |
 | Una terminal con otra JDK | `sdk use java <id>` (solo en esa terminal) | Tutoriales |
 | El radar 22–25 | `JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw verify` (profile `java25`) | `26-java25` |
@@ -73,4 +73,4 @@ Java 6 y 7 entran en el temario solo como lectura y migración: no se instalan.
 
 ## Pendiente
 
-- ⚠️ Toolchains de `23-legacy-jdks` y `~/.m2/toolchains.xml` (B11).
+- Toolchains de Maven y `~/.m2/toolchains.xml`: se configuran al resolver el ejercicio 16 de `versions`.

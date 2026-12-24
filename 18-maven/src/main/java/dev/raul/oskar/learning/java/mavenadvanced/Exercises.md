@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `mavenadvanced` · **Guía:** [`docs/lessons/18-maven/02-mavenadvanced.md`](../../../../../../../../../docs/lessons/18-maven/02-mavenadvanced.md) ·
+> **Lección:** `mavenadvanced` · **Guía:** [`docs/lessons/18-maven/02-mavenadvanced.md`](../../../../../../../../../../docs/lessons/18-maven/02-mavenadvanced.md) ·
 > **Dónde se resuelven:** los mojos y extensiones nuevos, como módulos nuevos de `18-maven/extensions/` (o goals nuevos
 > en `stamp-maven-plugin`); sus pruebas, en `18-maven/src/test/java/.../mavenadvanced/practice/` con `MavenRunner` y
 > `Consumer` · **Correr:** `./mvnw -f 18-maven/pom.xml test -Dtest='**/mavenadvanced/practice/*Test'`

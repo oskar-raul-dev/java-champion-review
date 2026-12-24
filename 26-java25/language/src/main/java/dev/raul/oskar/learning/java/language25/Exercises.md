@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `language25` · **Guía:** [`docs/lessons/26-java25/01-language25.md`](../../../../../../../../../../docs/lessons/26-java25/01-language25.md) ·
+> **Lección:** `language25` · **Guía:** [`docs/lessons/26-java25/01-language25.md`](../../../../../../../../../../../docs/lessons/26-java25/01-language25.md) ·
 > **Dónde se resuelven:** `language25/practice/ExNN<Nombre>.java` y su prueba en
 > `src/test/java/.../language25/practice/ExNN<Nombre>Test.java` · **Correr:**
 > `JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw -f 26-java25/pom.xml -pl language test -Dtest='**/practice/*Test'`

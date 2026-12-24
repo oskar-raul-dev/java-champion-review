@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `apis25` · **Guía:** [`docs/lessons/26-java25/02-apis25.md`](../../../../../../../../../../docs/lessons/26-java25/02-apis25.md) ·
+> **Lección:** `apis25` · **Guía:** [`docs/lessons/26-java25/02-apis25.md`](../../../../../../../../../../../docs/lessons/26-java25/02-apis25.md) ·
 > **Dónde se resuelven:** `apis25/practice/ExNN<Nombre>.java` y su prueba en
 > `src/test/java/.../apis25/practice/ExNN<Nombre>Test.java` · **Correr:**
 > `JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw -f 26-java25/pom.xml -pl apis test -Dtest='**/practice/*Test'`

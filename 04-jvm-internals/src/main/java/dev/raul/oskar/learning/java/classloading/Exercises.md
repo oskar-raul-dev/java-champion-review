@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `classloading` · **Guía:** [`docs/lessons/04-jvm-internals/01-classloading.md`](../../../../../../../../../docs/lessons/04-jvm-internals/01-classloading.md) ·
+> **Lección:** `classloading` · **Guía:** [`docs/lessons/04-jvm-internals/01-classloading.md`](../../../../../../../../../../docs/lessons/04-jvm-internals/01-classloading.md) ·
 > **Dónde se resuelven:** `classloading/practice/ExNN<Nombre>.java` y su prueba en
 > `src/test/java/.../classloading/practice/ExNN<Nombre>Test.java` · **Correr:**
 > `./mvnw -f 04-jvm-internals/pom.xml test -Dtest='**/classloading/practice/*Test'`

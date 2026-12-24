@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `concurrency25` · **Guía:** [`docs/lessons/26-java25/03-concurrency25.md`](../../../../../../../../../../docs/lessons/26-java25/03-concurrency25.md) ·
+> **Lección:** `concurrency25` · **Guía:** [`docs/lessons/26-java25/03-concurrency25.md`](../../../../../../../../../../../docs/lessons/26-java25/03-concurrency25.md) ·
 > **Dónde se resuelven:** `concurrency25/practice/ExNN<Nombre>.java` y su prueba en
 > `src/test/java/.../concurrency25/practice/ExNN<Nombre>Test.java` · **Correr:**
 > `JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw -f 26-java25/pom.xml -pl concurrency test -Dtest='**/practice/*Test'`

@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `dataaccess` · **Guía:** [`docs/lessons/12-data/02-dataaccess.md`](../../../../../../../../../docs/lessons/12-data/02-dataaccess.md) ·
+> **Lección:** `dataaccess` · **Guía:** [`docs/lessons/12-data/02-dataaccess.md`](../../../../../../../../../../docs/lessons/12-data/02-dataaccess.md) ·
 > **Dónde se resuelven:** `dataaccess/practice/ExNN<Nombre>.java` y su prueba en
 > `src/test/java/.../dataaccess/practice/ExNN<Nombre>Test.java`; las migraciones nuevas, en
 > `src/main/resources/db/migration/` (V3 en adelante) · **Correr:**

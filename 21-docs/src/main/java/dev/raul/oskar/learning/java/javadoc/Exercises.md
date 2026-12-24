@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `javadoc` · **Guía:** [`docs/lessons/21-docs/01-javadoc.md`](../../../../../../../../../docs/lessons/21-docs/01-javadoc.md) ·
+> **Lección:** `javadoc` · **Guía:** [`docs/lessons/21-docs/01-javadoc.md`](../../../../../../../../../../docs/lessons/21-docs/01-javadoc.md) ·
 > **Dónde se resuelven:** `javadoc/practice/ExNN<Nombre>.java` (fuentes a documentar, taglets y doclets) y su prueba en
 > `src/test/java/.../javadoc/practice/ExNN<Nombre>Test.java`, que corre javadoc con el helper `JavadocTest.javadoc` ·
 > **Correr:** `./mvnw -f 21-docs/pom.xml test -Dtest='**/practice/*Test'`

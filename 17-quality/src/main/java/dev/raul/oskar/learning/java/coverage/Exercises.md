@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `coverage` · **Guía:** [`docs/lessons/17-quality/01-coverage.md`](../../../../../../../../../docs/lessons/17-quality/01-coverage.md) ·
+> **Lección:** `coverage` · **Guía:** [`docs/lessons/17-quality/01-coverage.md`](../../../../../../../../../../docs/lessons/17-quality/01-coverage.md) ·
 > **Dónde se resuelven:** `coverage/practice/ExNN<Nombre>.java` y su prueba en
 > `src/test/java/.../coverage/practice/ExNN<Nombre>Test.java` · **Correr:**
 > `./mvnw -f 17-quality/pom.xml verify` (reporte en `17-quality/target/site/jacoco/index.html`)

@@ -307,7 +307,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`21-docs`](#21-docs) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B10 | `LISTO` |
 | [`22-cli-labs`](#22-cli-labs) | ✅ | ✅ Maven | ✅ víctimas | ✅ 9 | ➖ | ➖ | B5 | `LISTO` |
 | [`23-legacy-jdks`](#23-legacy-jdks) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
-| [`24-ci`](#24-ci) | ✅ | ⬜️ Docker | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
+| [`24-ci`](#24-ci) | ✅ | ✅ Docker | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
 | [`25-interview`](#25-interview) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B11 | `LISTO` |
 | [`26-java25`](#26-java25) | ✅ | ✅ Maven 25 | ✅ 5/5 | ✅ 5/5 | ✅ 5/5 | ➖ | B12 | `LISTO` |
 

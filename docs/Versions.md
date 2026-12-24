@@ -66,7 +66,7 @@ se fijan aquí **al empezar su fase**, no antes; la columna dice qué hay que fi
 | `24-ci` | **jenkins/jenkins:2.580.3-lts-jdk21** y los plugins fijados en `24-ci/jenkins/plugins.txt` (configuration-as-code, job-dsl, workflow-aggregator, git, junit, timestamper, pipeline-stage-view; fijados para `jenkins`) | Agentes por JDK, Warnings NG, JaCoCo, PIT: al resolver sus ejercicios |
 | `26-java25` | Base con `release 25` | Ninguna por ahora (B12) |
 
-Bases de datos en Docker para `12-data`: PostgreSQL y MySQL, versiones a fijar en B8 ⚠️.
+Bases de datos en Docker para `12-data`: PostgreSQL y MySQL, versiones a fijar al resolver el ejercicio 19 de `dataaccess`.
 
 ## Por qué estas versiones
 

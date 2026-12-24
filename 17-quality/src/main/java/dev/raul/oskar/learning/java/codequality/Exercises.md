@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `codequality` · **Guía:** [`docs/lessons/17-quality/02-codequality.md`](../../../../../../../../../docs/lessons/17-quality/02-codequality.md) ·
+> **Lección:** `codequality` · **Guía:** [`docs/lessons/17-quality/02-codequality.md`](../../../../../../../../../../docs/lessons/17-quality/02-codequality.md) ·
 > **Dónde se resuelven:** `codequality/practice/ExNN<Nombre>.java` y su prueba en
 > `src/test/java/.../codequality/practice/ExNN<Nombre>Test.java`; los archivos con olores, en
 > `src/test/resources/codequality/practice/` · **Correr:** `./mvnw -f 17-quality/pom.xml verify`

@@ -11,7 +11,7 @@
   - [⚡ Saiyajin](#-saiyajin)
 <!-- /toc -->
 
-> **Lección:** `jar` · **Guía:** [`docs/lessons/06-packaging/01-jar.md`](../../../../../../../../../docs/lessons/06-packaging/01-jar.md) ·
+> **Lección:** `jar` · **Guía:** [`docs/lessons/06-packaging/01-jar.md`](../../../../../../../../../../docs/lessons/06-packaging/01-jar.md) ·
 > **Dónde se resuelven:** `jar/practice/ExNN<Nombre>.java` y su prueba en
 > `src/test/java/.../jar/practice/ExNN<Nombre>Test.java` · **Correr:**
 > `(cd 06-packaging && ./mvnw test -Dtest='**/practice/*Test')`
