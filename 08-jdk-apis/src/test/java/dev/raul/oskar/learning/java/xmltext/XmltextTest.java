@@ -163,7 +163,7 @@ class XmltextTest {
             String xml = dtd + "]><a>&e9;</a>";
             assertThatThrownBy(() -> DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(stream(xml)))
                     .isInstanceOf(SAXParseException.class)
-                    .hasMessageContaining("64000"); // jdk.xml.entityExpansionLimit
+                    .hasMessageContaining("entity expansions"); // 64,000 en la JDK 21; 2,500 en la 25
         }
     }
 

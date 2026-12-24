@@ -68,7 +68,8 @@ documento ajeno lee archivos del servidor (`theDefaultParserReadsFilesForTheAtta
 | XSD y XSLT | `ACCESS_EXTERNAL_DTD`, `…_SCHEMA` y `…_STYLESHEET` vacíos |
 
 El otro ataque son entidades que se multiplican ("billion laughs"). Ese sí lo detiene el JDK, con un límite de 64,000 expansiones
-(`entitiesThatMultiplyHitALimitOfTheJdk`).
+(`entitiesThatMultiplyHitALimitOfTheJdk`). ➡️ La JDK 25 lo baja a 2,500 y aprieta otros en `conf/jaxp.properties`: un XML legítimo con muchas
+entidades o más de 100 niveles puede dejar de leerse al migrar.
 
 → [OWASP: XXE][xxe] · [Guía de seguridad de JAXP][jaxp]
 
