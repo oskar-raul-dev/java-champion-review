@@ -2037,8 +2037,8 @@ desactualizado (`{@snippet}` externo con pruebas)?
 Labs de CLI. **Build:** nivel 5 · **Fase:** B5 · sin lecciones propias.
 
 Es el material práctico de `tutorials/` y del lab de `gc`. Contiene las apps víctima
-(leak, deadlock, CPU al 100 %, pinning, OOM, descriptores) y scripts por JDK (`gc/`, `cli/`, `debug/`, `jar/`)
-que eligen la versión con `JAVA_HOME`.
+(leak, deadlock, CPU al 100 %, pinning, OOM, descriptores) y scripts que comparan las cinco JDK (`gc/`, `cli/`, `debug/`, `jar/`).
+Resultados medidos en su [`README.md`](../22-cli-labs/README.md).
 
 ---
 
@@ -2490,7 +2490,11 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 ## 🐉 Jefe final
 
-**Intérprete de bytecode: leer `.class` y ejecutar un subconjunto de instrucciones.** Cruza `04-jvm-internals` (`bytecode`, `classloading`) y el tutorial `decompile`. **Fase:** B12 · **Estado:** pendiente.
+**Intérprete de bytecode: leer `.class` y ejecutar un subconjunto de instrucciones.** Cruza `04-jvm-internals` (`bytecode`, `classloading`) y el tutorial `decompile`. **Fase:** B12 · **Estado:** listo (enunciado, stubs y contrato; sin solución) · **Enunciado:** [`Exercises.md`](../04-jvm-internals/src/main/java/dev/raul/oskar/learning/java/interpreter/Exercises.md).
+
+Nueve hitos, cada uno con sus pruebas (58 en total): leer el `.class`, pila y variables, saltos, llamadas, objetos, arreglos y clases del
+JDK, excepciones, `invokedynamic` y programas completos. Vive en el paquete `interpreter` de `04-jvm-internals` y su contrato corre
+con `-Pboss`, fuera de `verify`.
 
 ---
 
@@ -2508,7 +2512,8 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | Shenandoah | según build | backport en 11u | ✓ | ✓ | modo generacional [25] |
 | Epsilon | — | experimental | ✓ | ✓ | ✓ |
 
-> Por verificar en el lab: qué trae exactamente cada build de Zulu y Temurin instalado.
+> Comprobado con los builds instalados en macOS (`22-cli-labs/scripts/gc/compare.sh`): Zulu 8 no trae Shenandoah y Zulu 11 sí; ZGC no
+> está en la 11 de macOS, porque ahí llegó en 14; Temurin 25 trae los dos.
 
 ### Matriz de LTS
 

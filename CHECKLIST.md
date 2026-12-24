@@ -35,7 +35,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | `docs/Rutas.md` | ✅ | `LISTO` | 11 rutas de estudio por objetivo; se actualiza al nacer cada lección (sus marcas **(Bn)**). Revisada el 2026-12-23 ([rutas y fases](#rutas-y-fases)) |
 | `docs/LegacyJdks.md` | ✅ | `LISTO` | Qué trajo cada LTS de 6 a 25, las JDK instaladas y cómo correrlas |
 | `docs/EffectiveJava.md` | ✅ | `LISTO` | Los 90 ítems mapeados a lecciones |
-| `docs/lessons/` (guías de estudio) | 🟡 | `EN CREACIÓN` | Índice, reglas y plantilla; las guías nacen con cada lección (la primera, `strings`); `scripts/check-guide-links.sh` |
+| `docs/lessons/` (guías de estudio) | ✅ | `LISTO` | Índice, reglas, plantilla y una guía por cada lección con código; `scripts/check-guide-links.sh` |
 | `tutorials/README.md` | ✅ | `LISTO` | Índice de los 6 tutoriales numerados, convenciones y `check.sh`; los tutoriales nacen en B1 y B5 |
 
 ## Estructura (fase A)
@@ -52,9 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 10 · Completa: el 🐉.
-Las fases B0, B1 y B3 a B11 están completas. La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
-abierta y no bloquea.
+👉 **Sigue:** la producción terminó: las 79 entradas, el 🐉 y las once rutas. Solo queda abierta la revisión del piloto con el
+usuario ([B2, paso 5](#b2-en-detalle)), que pide haber resuelto algunos ejercicios de `strings`.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
 |---|---|---|---|---|---|
@@ -70,7 +69,7 @@ abierta y no bloquea.
 | B9 · Diseño, testing y calidad | `15-design`, `16-testing`, `17-quality` | 10 | B3 | JUnit 4, Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless | ✅ 2026-12-23 (tag `phase-b9`) |
 | B10 · Build y documentación | `18-maven`, `19-gradle`, `20-ant`, `21-docs` | 6 | B9 | Maven Plugin API, Ant, Ivy | ✅ 2026-12-23 (tag `phase-b10`) |
 | B11 · Legacy, CI y entrevista | `23-legacy-jdks`, `24-ci`, `25-interview` | 3 | B10 | Toolchains de Maven, imágenes de Jenkins | ✅ 2026-12-23 (tag `phase-b11`) |
-| B12 · Radar y cierre | `26-java25` y el 🐉 (intérprete de bytecode) | 5 + 🐉 | B5, B11 | — | 🟡 las 5 lecciones listas; falta el 🐉 |
+| B12 · Radar y cierre | `26-java25` y el 🐉 (intérprete de bytecode) | 5 + 🐉 | B5, B11 | — | ✅ 2026-12-23 (tag `phase-b12`) |
 
 **Total:** 79 entradas (6 tutoriales y 73 lecciones) y el 🐉. Las versiones se fijan en
 [`docs/Versions.md`](docs/Versions.md) al empezar cada fase, sin subir nada que ya esté fijado. Son del orden de
@@ -243,7 +242,7 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 | 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | ✅ |
 | 9 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework), su paso opcional | 2 | `annotationprocessing`, `codegen` | B6 | ✅ |
 | 10 | [11 · El JDK a fondo](docs/Rutas.md#11--el-jdk-a-fondo) | 10 | `apache`, `security`, `networking`, `xmltext`, `platform`, `imaging`, `sound`, `awt`, `swing`, `javafx` | B7, B8 | ✅ |
-| 11 | [10 · Completa](docs/Rutas.md#10--completa) | 🐉 | El jefe final: intérprete de bytecode | B12 | ⬜️ |
+| 11 | [10 · Completa](docs/Rutas.md#10--completa) | 🐉 | El jefe final: intérprete de bytecode | B12 | ✅ |
 
 Notas:
 
@@ -554,7 +553,7 @@ Sin lecciones propias: material práctico de los tutoriales `04` a `06` y del la
 | Pieza | Listo | Fase | Estado |
 |---|---|---|---|
 | Apps víctima (9, con `VictimsTest`; las usa `tutorials/05-clidebug`) | ✅ | B5 | `LISTO` |
-| Scripts por JDK (`gc/`, `cli/`, `debug/`, `jar/`) | ⬜️ | B5 | `PENDIENTE` |
+| Scripts por JDK (`gc/`, `cli/`, `debug/`, `jar/`), con sus resultados en `22-cli-labs/README.md` | ✅ | B5 | `LISTO` |
 
 ### 23-legacy-jdks
 
@@ -596,7 +595,7 @@ Radar de Java 22 a 25.
 
 | Proyecto | Fase | Estado |
 |---|---|---|
-| Intérprete de bytecode: leer `.class` y ejecutar un subconjunto de instrucciones (`04` + `tutorials/03-decompile`) | B12 | `PENDIENTE` |
+| Intérprete de bytecode: leer `.class` y ejecutar un subconjunto de instrucciones (`04` + `tutorials/03-decompile`) | B12 | `LISTO`: enunciado por hitos, stubs y 58 pruebas de contrato (`-Pboss`); la solución es del usuario |
 
 ## Bitácora
 
@@ -792,3 +791,5 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 11: lección `awt` (`TaskViewerAwt`, `ColumnsLayout`, `SlowEvents`, `ActiveCanvas` y `Receipt`; 15 pruebas sin ventanas y 2 con ventanas; 25 ejercicios + ⚡; guía). `10-gui` estrena el profile `windows`: `verify` corre sin pantalla y las pruebas con `@Tag("window")` van aparte. OpenJFX 21.0.13.1 fijado. El paquete `taskviewer` tiene los datos comunes del visor de tareas.
 - **2026-12-23** · Ruta 11: lección `swing` (`TaskViewerSwing`, `TaskTableModel`, `LoadWorker`, `EdtGuard` y `SkuFilter`; 15 pruebas sin ventanas y 1 con ventana: índices de vista y de modelo, un millón de filas que pintan veinte, errores callados de `SwingWorker`, accesos fuera del EDT y vistas retenidas por su modelo; 25 ejercicios + ⚡; guía).
 - **2026-12-23** · Ruta 11: lección `javafx` (`TaskViewerModel`, `TaskViewerController` con FXML y CSS, `LoadTask` y `StockBadge`; 10 pruebas sin arrancar JavaFX y 6 con ventanas; probada con un JDK que trae JavaFX y con otro que no; 25 ejercicios + ⚡; guía). **Cierra B7** (tag `phase-b7`) **y la ruta 11** (tag `ruta-11`).
+- **2026-12-23** · **🐉 Jefe final** en `04-jvm-internals` (paquete `interpreter`): enunciado en nueve hitos, stubs (`ClassFile.parse`, `Interpreter`), ocho clases invitadas y 58 pruebas de contrato con `@Tag("boss")` y el profile `boss`. El contrato se comprobó con una solución temporal que no está en el repo (58 de 58). Scripts de `22-cli-labs` (`gc`, `cli`, `debug`, `jar`) que comparan las cinco JDK, con sus resultados: el *pacing* de Shenandoah, ZGC ausente en la 11 de macOS, y qué clase elige un JAR multi-release. **Cierra B12** (tag `phase-b12`) **y la ruta 10** (tag `ruta-10`).
+- **2026-12-23** · Verificación final: `./mvnw verify` con JDK 21 (1,158 pruebas) y con JDK 25 (1,211), más los `check.sh` de los seis tutoriales, `19-gradle`, `20-ant` y `24-ci`. La JDK 25 encontró una prueba de `xmltext` atada a la 21: el límite de expansión de entidades bajó de 64,000 a 2,500; corregidas la prueba y su guía.

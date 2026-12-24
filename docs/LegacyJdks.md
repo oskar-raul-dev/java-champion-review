@@ -56,7 +56,7 @@ Java 6 y 7 entran en el temario solo como lectura y migración: no se instalan.
 |---|---|---|
 | Que el código **no compile** con APIs nuevas | `javac --release 8` (o `maven.compiler.release`) | Ejercicios de `versions` |
 | Correr las **pruebas en la JVM real** | Toolchains de Maven (`maven-toolchains-plugin` y `~/.m2/toolchains.xml`) ⚠️ | `23-legacy-jdks` (hoy compila con `release 21`; las toolchains se agregan en B11) |
-| Ver el **comportamiento de la JVM** (GC, flags, dumps) | `JAVA_HOME=~/.sdkman/candidates/java/<id> <script>` | `22-cli-labs/scripts/{gc,cli,debug,jar}` (B5) |
+| Ver el **comportamiento de la JVM** (GC, flags, dumps) | `22-cli-labs/scripts/<tema>/compare.sh` corre las cinco | [`22-cli-labs`](../22-cli-labs/README.md): `gc`, `cli`, `debug` y `jar` |
 | Una terminal con otra JDK | `sdk use java <id>` (solo en esa terminal) | Tutoriales |
 | El radar 22–25 | `JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw verify` (profile `java25`) | `26-java25` |
 
@@ -74,4 +74,3 @@ Java 6 y 7 entran en el temario solo como lectura y migración: no se instalan.
 ## Pendiente
 
 - ⚠️ Toolchains de `23-legacy-jdks` y `~/.m2/toolchains.xml` (B11).
-- ⚠️ Scripts de `22-cli-labs` por JDK y qué GC trae cada build instalado de Zulu y Temurin (B5).

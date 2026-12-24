@@ -61,6 +61,7 @@ sdk env                                                   # JDK 21
 ./mvnw -f 02-language/pom.xml exec:java -Dlesson=strings  # el Main de una lección
 JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw verify   # con JDK 25: suma 26-java25 (profile java25)
 (cd 19-gradle/mirror && ./gradlew build)                  # proyectos Gradle (fuera del agregador)
+./mvnw -f 04-jvm-internals/pom.xml test -Pboss            # el contrato del 🐉 (falla hasta que lo resuelvas)
 ./mvnw -f 10-gui/pom.xml test -Pwindows                   # las 9 pruebas de GUI que abren ventanas (verify no las corre)
 19-gradle/check.sh                                        # las comprobaciones de la lección gradle
 ant -f 20-ant/build.xml                                   # Ant (fuera del agregador; sdk install ant)
@@ -105,7 +106,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`19-gradle/`](19-gradle/) | [Gradle](docs/Temario.md#19-gradle) | 4 · Gradle | `gradle`, `gradleadvanced` | ✅ 2 de 2 (fase B10) |
 | [`20-ant/`](20-ant/) | [Apache Ant](docs/Temario.md#20-ant) | 4 · Ant | `ant` | ✅ 1 de 1 (fase B10) |
 | [`21-docs/`](21-docs/) | [Documentación](docs/Temario.md#21-docs) | 4 · herramientas | `javadoc` | ✅ 1 de 1 (fase B10) |
-| [`22-cli-labs/`](22-cli-labs/) | [Labs de CLI](docs/Temario.md#22-cli-labs) | 5 · CLI | — (apps víctima y scripts) | ✅ apps víctima (fase B5) |
+| [`22-cli-labs/`](22-cli-labs/) | [Labs de CLI](docs/Temario.md#22-cli-labs) | 5 · CLI | — (apps víctima y scripts) | ✅ apps víctima y [scripts](22-cli-labs/README.md) (fase B5) |
 | [`23-legacy-jdks/`](23-legacy-jdks/) | [Versiones y migraciones](docs/Temario.md#23-legacy-jdks) | 5 · CLI | `versions` | ✅ 1 de 1 (fase B11) |
 | [`24-ci/`](24-ci/) | [Integración continua](docs/Temario.md#24-ci) | 5 · Docker | `jenkins` | ✅ 1 de 1 (fase B11) |
 | [`25-interview/`](25-interview/) | [Remate de entrevista](docs/Temario.md#25-interview) | 1 · Maven simple | `livecoding` | ✅ 1 de 1 (fase B11) |
@@ -225,7 +226,7 @@ Llegan con cada lección, **de 25 a 40 por lección** (más si el tema lo pide) 
 | 🟠 | Difícil | Diseño, algoritmo no trivial o comportamiento que hay que demostrar. 30–90 min |
 | 🔴 | Muy difícil | Experimento con medición o diseño grande. Una sesión |
 | ⚡ | Saiyajin | Miniproyecto que cierra la lección, con un criterio verificable. Varias sesiones |
-| 🐉 | Jefe final | Proyecto que cruza secciones (el intérprete de bytecode, fase B12) |
+| 🐉 | Jefe final | Un [intérprete de bytecode](04-jvm-internals/src/main/java/dev/raul/oskar/learning/java/interpreter/Exercises.md) en nueve hitos, con sus pruebas |
 | 🎤 | Entrevista | Pregunta típica de una entrevista senior |
 | 🎯 | Prioritario | Ruta recomendada (ver [Ruta prioritaria](#ruta-prioritaria)) |
 

@@ -9,9 +9,9 @@ separate "radar" section. Each lesson has runnable code, tests, 25–40 graded e
 ⚡ "Saiyajin" mini-project. It follows the format of `~/Developer/Learning/Kotlin/kotlin-for-java-devs` (docs layout,
 checklist and plan style, study guides, numbered tutorials).
 
-Phase A (structure, builds, smoke tests, docs) is closed; phase B (lesson content) is written phase by phase,
-B0–B12, in the order of `CHECKLIST.md` ("Fase B"). B0 (closing the syllabus) closed on 2026-12-22 (tag `phase-b0`). Production follows `CHECKLIST.md` "RC en detalle":
-the short route (17 🎯 lessons + `01-jshell`) first, `strings` as the format pilot (decision 22).
+Production is finished: phase A, phases B0–B12, the 11 study routes and the 🐉 final boss are written (`CHECKLIST.md`). The only
+open item is the pilot review with the user (B2, step 5), which needs some solved `strings` exercises. From here on, the
+work is the user's practice, fixes, and version bumps.
 
 ## Documents and what each one owns
 
@@ -80,6 +80,7 @@ JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw verify   # JDK 25: profile
 ./mvnw -f 02-language/pom.xml test -Dtest='MainTest'      # one test class
 ./mvnw -f 02-language/pom.xml test -Dtest='**/strings/**/*Test'   # one lesson, with its practice/
 ./mvnw -f 02-language/pom.xml exec:java -Dlesson=strings  # run a lesson's Main
+./mvnw -f 04-jvm-internals/pom.xml test -Pboss            # final boss contract (tagged "boss"; fails until solved)
 ./mvnw -f 10-gui/pom.xml test -Pwindows                   # GUI tests tagged "window" (verify skips them)
 (cd 19-gradle/mirror && ./gradlew build)                  # Gradle projects are outside the aggregator
 scripts/check-guide-links.sh                              # external links of the study guides
@@ -146,6 +147,11 @@ to the README lesson table, and apply the sync rules above. The definition of do
   cannot reach imports or classes compiled with preview. Every other `-Xlint` check stays on.
 - `12-data` declares `spotbugs-annotations` and `error_prone_annotations` as `provided`: JDBI's classes use them, and
   without the jars javac warns "Cannot find annotation method".
+
+- `10-gui` runs headless in `verify`; tests that open windows carry `@Tag("window")` and run with `-Pwindows`. JavaFX comes
+  from `org.openjfx` (the 21 line), and its lesson must work on JDKs with and without bundled JavaFX.
+- `04-jvm-internals/.../interpreter` is the 🐉 final boss: stubs on purpose. Its tests carry `@Tag("boss")`, outside `verify`.
+  Don't solve it unless asked. It has no `Main` because it is not a lesson.
 
 ## Git
 
