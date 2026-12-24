@@ -11,7 +11,7 @@ image="champion-jenkins:local"
 name="champion-jenkins-check-$$"
 password="champion-$RANDOM$RANDOM"
 jar="$(mktemp)"
-trap 'docker rm -f "$name" >/dev/null 2>&1 || true; rm -f "$jar"' EXIT
+trap 'docker rm -fv "$name" >/dev/null 2>&1 || true; rm -f "$jar"' EXIT
 
 pass=0
 ok()   { pass=$((pass + 1)); echo "  ✓ $1"; }
