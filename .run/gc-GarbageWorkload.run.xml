@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="gc GarbageWorkload (G1, 64 MB, log)" type="Application" factoryName="Application" folderName="04 · JVM">
+    <option name="MAIN_CLASS_NAME" value="dev.raul.oskar.learning.java.gc.GarbageWorkload" />
+    <module name="jvm-internals" />
+    <option name="VM_PARAMETERS" value="-XX:+UseG1GC -Xmx64m -Xlog:gc" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

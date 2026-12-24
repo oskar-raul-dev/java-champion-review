@@ -70,6 +70,8 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - El repo es un **monorepo**: cada sección es un proyecto autocontenido (sin parent común). El `pom.xml` raíz solo
   las agrega; `./mvnw verify` en la raíz corre todas y `-f <sección>/pom.xml` entra a una.
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
+- En IntelliJ, `.run/` trae 17 configuraciones listas, agrupadas por carpeta: las de `26-java25` con preview, y las que
+  necesitan flags o argumentos (`memory`, `gc`, `jit`, `loom`, `sound`, `imaging`, `versions` y las GUI con `--show`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
 Estado actual: 1,158 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 1,083 de las lecciones); con JDK 25
@@ -360,7 +362,8 @@ La arquitectura completa (niveles de build, multi-módulo, qué va fuera del agr
 - **`exec:java` corre dentro de la JVM de Maven**: las lecciones de `26-java25` que usan preview necesitan
   `--enable-preview` en `MAVEN_OPTS` o una run configuration de IntelliJ (`.run/`).
 - **IntelliJ importa `26-java25/pom.xml` como proyecto Maven aparte**; sus módulos necesitan JDK 25 como SDK,
-  elegido a mano en *Project Structure → Modules*.
+  elegido a mano en *Project Structure → Modules*. Las configuraciones de `.run/` ya corren con la JDK 25 de SDKMAN, pero
+  el IDE no compila esos módulos sin ese paso.
 - **`release 21` genera bytecode 65 aunque Maven corra con JDK 25**; `26-java25` genera bytecode 69.
 
 ## Convenciones

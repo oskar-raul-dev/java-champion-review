@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="imaging (deja las imágenes en target)" type="Application" factoryName="Application" folderName="08 · APIs del JDK">
+    <option name="MAIN_CLASS_NAME" value="dev.raul.oskar.learning.java.imaging.Main" />
+    <module name="jdk-apis" />
+    <option name="PROGRAM_PARAMETERS" value="08-jdk-apis/target/imagenes" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -134,7 +134,7 @@ java-champion-review/
   autocontenidos. Las versiones se repiten a propósito, y un ejercicio de `20-ant` revisa que coincidan. Esto mismo
   ilustra la diferencia entre agregación y herencia de la lección `maven`.
 - **Correr**: play en el `main` de cada lección (run configurations compartidas en `.run/` cuando hacen falta
-  flags: `--enable-preview`, `-javaagent`, `-XX:…`, `--add-opens`, JavaFX con una clase `Launcher`); desde la CLI,
+  flags o argumentos: `--enable-preview`, `-XX:…`, `-Xmx`, `--show`); desde la CLI,
   `./mvnw -f 02-language/pom.xml exec:java -Dlesson=strings`.
 - **Probar**: desde `01-unit-testing`, cada caso de una lección se demuestra con una prueba;
   `./mvnw -f 02-language/pom.xml verify` corre todo y deja el reporte en `target/surefire-reports`.

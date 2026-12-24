@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="versions (--matrix)" type="Application" factoryName="Application" folderName="23 · JDK viejas">
+    <option name="MAIN_CLASS_NAME" value="dev.raul.oskar.learning.java.versions.Main" />
+    <module name="legacy-jdks" />
+    <option name="PROGRAM_PARAMETERS" value="--matrix" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

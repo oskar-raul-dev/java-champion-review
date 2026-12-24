@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="loom (tracePinnedThreads)" type="Application" factoryName="Application" folderName="03 · Concurrencia">
+    <option name="MAIN_CLASS_NAME" value="dev.raul.oskar.learning.java.loom.Main" />
+    <module name="concurrency" />
+    <option name="VM_PARAMETERS" value="-Djdk.tracePinnedThreads=full" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

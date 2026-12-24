@@ -24,7 +24,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 | `20-ant/build.xml` base | ✅ | `LISTO` | Completo desde la lección `ant` (ruta 8); Ant 1.10.18 con SDKMAN |
 | Proyecto de IntelliJ (`.idea/`) | ✅ | `LISTO` | Maven (raíz + `26-java25`) + 3 Gradle enlazados + Ant; SDK `zulu-21`; los módulos de `26-java25` necesitan JDK 25 |
 | Workspace de VS Code | ✅ | `LISTO` | `java-champion-review.code-workspace` (ignorado por git: configuración personal) |
-| Run configurations compartidas (`.run/`) | ⬜️ | `PENDIENTE` | Se agregan con cada lección que necesite flags |
+| Run configurations compartidas (`.run/`) | ✅ | `LISTO` | 17, por carpeta: `26-java25` con preview y JDK 25, y las lecciones con flags o argumentos (`memory`, `gc`, `jit`, `loom`, `sound`, `imaging`, GUI con `--show`, `versions`) |
 | `README.md` (índice general) | ✅ | `LISTO` | Documentos, requisitos, cómo se usa, índice de secciones, versiones, estructura, convenciones y cómo agregar una lección; crece con cada fase |
 | `CHECKLIST.md` | ✅ | `LISTO` | Este archivo: infraestructura, fases A y B, secciones, lecciones y bitácora |
 | `CLAUDE.md` | ✅ | `LISTO` | Guía para Claude Code con la estructura del de Kotlin: documentos y qué es dueño de qué, reglas de sincronía, idioma, versiones, comandos, arquitectura, ejercicios, agregar una lección, trampas y git |
@@ -793,3 +793,6 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 11: lección `javafx` (`TaskViewerModel`, `TaskViewerController` con FXML y CSS, `LoadTask` y `StockBadge`; 10 pruebas sin arrancar JavaFX y 6 con ventanas; probada con un JDK que trae JavaFX y con otro que no; 25 ejercicios + ⚡; guía). **Cierra B7** (tag `phase-b7`) **y la ruta 11** (tag `ruta-11`).
 - **2026-12-23** · **🐉 Jefe final** en `04-jvm-internals` (paquete `interpreter`): enunciado en nueve hitos, stubs (`ClassFile.parse`, `Interpreter`), ocho clases invitadas y 58 pruebas de contrato con `@Tag("boss")` y el profile `boss`. El contrato se comprobó con una solución temporal que no está en el repo (58 de 58). Scripts de `22-cli-labs` (`gc`, `cli`, `debug`, `jar`) que comparan las cinco JDK, con sus resultados: el *pacing* de Shenandoah, ZGC ausente en la 11 de macOS, y qué clase elige un JAR multi-release. **Cierra B12** (tag `phase-b12`) **y la ruta 10** (tag `ruta-10`).
 - **2026-12-23** · Verificación final: `./mvnw verify` con JDK 21 (1,158 pruebas) y con JDK 25 (1,211), más los `check.sh` de los seis tutoriales, `19-gradle`, `20-ant` y `24-ci`. La JDK 25 encontró una prueba de `xmltext` atada a la 21: el límite de expansión de entidades bajó de 64,000 a 2,500; corregidas la prueba y su guía.
+- **2026-12-24** · Validación final: builds completos en limpio con JDK 21 y 25, pruebas con ventanas y los nueve `check.sh`, todo en
+  verde; corregidos 14 enlaces de `Exercises.md` a su guía. Creadas las 17 run configurations de `.run/`, probadas desde la terminal con
+  su misma JDK, flags y argumentos.
