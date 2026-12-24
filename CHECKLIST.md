@@ -52,8 +52,8 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 11 · El JDK a fondo, empezando por `14 · apache` (cierra B8); después el 🐉.
-La fase B6 quedó completa (tag `phase-b6`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 11 · El JDK a fondo, `08 · security` (abre B7); después el 🐉.
+La fase B8 quedó completa (tag `phase-b8`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
 abierta y no bloquea.
 
 | Fase | Qué entrega | Lecciones | Depende de | Versiones a fijar antes de empezar | Estado |
@@ -66,7 +66,7 @@ abierta y no bloquea.
 | B5 · JVM y diagnóstico | `04-jvm-internals`, tutoriales `04-clidiagnostics`, `05-clidebug`, `06-climisc` y las apps víctima de `22-cli-labs` | 8 | B3 | JOL, ASM; herramientas externas (decisión 12) | ✅ 2026-12-23 (tag `phase-b5`) |
 | B6 · Metaprogramación, JAR y módulos | `05-metaprogramming`, `06-packaging`, `07-modules` | 8 | B5 | ByteBuddy, Lombok, MapStruct, JavaPoet, plugins de empaquetado | ✅ 2026-12-23 (tag `phase-b6`) |
 | B7 · APIs del JDK, sockets y GUI | `08-jdk-apis`, `09-sockets`, `10-gui` | 10 | B4 | OpenJFX | ⬜️ |
-| B8 · Web, datos, logging y librerías | `11-web`, `12-data`, `13-logging`, `14-libraries` | 6 | B6 | Servlet API, Tomcat, Jetty, drivers JDBC, Hibernate, JDBI, MyBatis, jOOQ, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika; PostgreSQL y MySQL en Docker | ⬜️ |
+| B8 · Web, datos, logging y librerías | `11-web`, `12-data`, `13-logging`, `14-libraries` | 6 | B6 | Servlet API, Tomcat, Jetty, drivers JDBC, Hibernate, JDBI, MyBatis, jOOQ, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika; PostgreSQL y MySQL en Docker | ✅ 2026-12-23 (tag `phase-b8`) |
 | B9 · Diseño, testing y calidad | `15-design`, `16-testing`, `17-quality` | 10 | B3 | JUnit 4, Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless | ✅ 2026-12-23 (tag `phase-b9`) |
 | B10 · Build y documentación | `18-maven`, `19-gradle`, `20-ant`, `21-docs` | 6 | B9 | Maven Plugin API, Ant, Ivy | ✅ 2026-12-23 (tag `phase-b10`) |
 | B11 · Legacy, CI y entrevista | `23-legacy-jdks`, `24-ci`, `25-interview` | 3 | B10 | Toolchains de Maven, imágenes de Jenkins | ✅ 2026-12-23 (tag `phase-b11`) |
@@ -242,7 +242,7 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 | 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | ✅ |
 | 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | ✅ |
 | 9 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework), su paso opcional | 2 | `annotationprocessing`, `codegen` | B6 | ✅ |
-| 10 | [11 · El JDK a fondo](docs/Rutas.md#11--el-jdk-a-fondo) | 10 | `apache`, `security`, `networking`, `xmltext`, `platform`, `imaging`, `sound`, `awt`, `swing`, `javafx` | B7, B8 | ⬜️ |
+| 10 | [11 · El JDK a fondo](docs/Rutas.md#11--el-jdk-a-fondo) | 10 | `apache`, `security`, `networking`, `xmltext`, `platform`, `imaging`, `sound`, `awt`, `swing`, `javafx` | B7, B8 | 🟡 1 de 10 |
 | 11 | [10 · Completa](docs/Rutas.md#10--completa) | 🐉 | El jefe final: intérprete de bytecode | B12 | ⬜️ |
 
 Notas:
@@ -298,7 +298,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`11-web`](#11-web) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B8 | `LISTO` |
 | [`12-data`](#12-data) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B8 | `LISTO` |
 | [`13-logging`](#13-logging) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B8 | `LISTO` |
-| [`14-libraries`](#14-libraries) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B8 | `PENDIENTE` |
+| [`14-libraries`](#14-libraries) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B8 | `LISTO` |
 | [`15-design`](#15-design) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
 | [`16-testing`](#16-testing) | ✅ | ✅ Maven | ✅ 4/4 | ✅ 4/4 | ✅ 4/4 | ➖ | B9 | `LISTO` |
 | [`17-quality`](#17-quality) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B9 | `LISTO` |
@@ -478,7 +478,7 @@ Apache y librerías casi core.
 
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
-| 55 | `apache` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B8 | `PENDIENTE` |
+| 55 | `apache` | ✅ | ✅ 30 | ✅ 25 | ✅ enunciado | ✅ | B8 | `LISTO` |
 
 ### 15-design
 
@@ -782,3 +782,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 5, paso opcional: lección `annotationprocessing` (`BuilderProcessor` para records y `ServiceProcessor` al estilo AutoService, `MemoryCompilation` para probarlos; `processor-usage` los usa; 18 pruebas: rondas, errores con su línea, `MirroredTypeException`, límites del `Filer`; 25 ejercicios + ⚡; guía). La guía de `mapping` pasa de `03` a `04`, su orden en el temario.
 - **2026-12-23** · Ruta 5, paso opcional completo: lección `codegen` (`SourceGenerators` con cuatro formas de emitir un record, `RuntimeCompiler`, `BytecodeRules` con ByteBuddy, `MoneyPlugin` de javac; 14 pruebas; 25 ejercicios + ⚡; guía). JavaPoet, ByteBuddy, FreeMarker y Velocity fijados. Fase B6 completa. Tag `phase-b6`.
 - **2026-12-23** · JDK base: Zulu 21.0.8 → **21.0.12** en `.sdkmanrc` y los documentos (la 21.0.8 ya no estaba instalada y `sdk env` la pedía). El curso ya se verificaba con 21.0.12.
+- **2026-12-23** · Ruta 11: lección `apache` (`Texts`, `Catalog`, `Archives`, `ReportOptions`, `TerminalPool`, `Documents` y `SearchIndex`; 30 pruebas, con Text4Shell, la cadena de gadgets de 2015, fugas en tres pools, un tar que intenta salirse y el `SpanishAnalyzer` que separa «café» de «cafés»; 25 ejercicios + ⚡; guía). Commons, HttpClient 5, POI, PDFBox, Tika, Lucene y Guava fijados; el conflicto de SLF4J, resuelto en `dependencyManagement`. Fase B8 completa. Tag `phase-b8`.

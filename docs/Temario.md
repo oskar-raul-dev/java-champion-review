@@ -1487,7 +1487,7 @@ Apache y librerías casi core. **Build:** nivel 2 · **Fase:** B8 · 1 lección.
 ### 14 · `apache` — Apache Commons y librerías casi core
 
 **Pregunta:** ¿Qué librerías casi core debo dominar?
-**Lección:** 55 de 79 · **Sección:** `14-libraries` · **Fase:** B8 · **Estado:** pendiente
+**Lección:** 55 de 79 · **Sección:** `14-libraries` · **Fase:** B8 · **Estado:** listo · **Guía:** [`01-apache.md`](lessons/14-libraries/01-apache.md)
 **⚡:** Buscador de documentos con Lucene + Tika
 
 | Librería | Qué se practica |
@@ -1495,7 +1495,7 @@ Apache y librerías casi core. **Build:** nivel 2 · **Fase:** B8 · 1 lección.
 | commons-lang3 | `StringUtils`, `ObjectUtils`, builders de `equals`/`hashCode`/`toString` |
 | commons-io | Utilidades de archivos, `Tailer`, `FileAlterationMonitor` |
 | commons-text | `StringSubstitutor`, distancias de edición, escapes |
-| commons-collections4 | `MultiValuedMap`, `Bag`, `BidiMap`; y el caso de la gadget chain |
+| commons-collections4 | `MultiValuedMap`, `MultiSet` (sustituye a `Bag`, en desuso desde 4.6), `BidiMap`; y el caso de la gadget chain |
 | commons-codec | Base64, hex, hashes, Soundex |
 | commons-csv | Lectura y escritura robusta de CSV |
 | commons-compress | ZIP, TAR, GZIP, 7z |
@@ -2405,7 +2405,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 55 | `apache` | Buscador de documentos con Lucene + Tika | — | B8 | pendiente |
+| 55 | `apache` | Buscador de documentos con Lucene + Tika | 25 | B8 | listo |
 
 **`15-design`**
 

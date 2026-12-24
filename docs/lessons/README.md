@@ -216,3 +216,9 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`jenkins` — Integración continua con Jenkins en un contenedor](24-ci/01-jenkins.md) | `check.sh` (13) | 25 |
+
+### `14-libraries`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`apache` — Apache Commons y librerías casi core](14-libraries/01-apache.md) | 30 | 25 |
