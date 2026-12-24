@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 11 · El JDK a fondo, `08 · xmltext`; después el 🐉.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 11 · El JDK a fondo, `08 · platform`; después el 🐉.
 La fase B8 quedó completa (tag `phase-b8`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
 abierta y no bloquea.
 
@@ -65,7 +65,7 @@ abierta y no bloquea.
 | B4 · Concurrencia | `03-concurrency` | 7 | B3 | jcstress (solo para el ⚡ de `locks`, al resolverlo) | ✅ 2026-12-23 (tag `phase-b4`) |
 | B5 · JVM y diagnóstico | `04-jvm-internals`, tutoriales `04-clidiagnostics`, `05-clidebug`, `06-climisc` y las apps víctima de `22-cli-labs` | 8 | B3 | JOL, ASM; herramientas externas (decisión 12) | ✅ 2026-12-23 (tag `phase-b5`) |
 | B6 · Metaprogramación, JAR y módulos | `05-metaprogramming`, `06-packaging`, `07-modules` | 8 | B5 | ByteBuddy, Lombok, MapStruct, JavaPoet, plugins de empaquetado | ✅ 2026-12-23 (tag `phase-b6`) |
-| B7 · APIs del JDK, sockets y GUI | `08-jdk-apis`, `09-sockets`, `10-gui` | 10 | B4 | OpenJFX | 🟡 3 de 10 (`sockets`, `security`, `networking`) |
+| B7 · APIs del JDK, sockets y GUI | `08-jdk-apis`, `09-sockets`, `10-gui` | 10 | B4 | OpenJFX | 🟡 4 de 10 (`sockets`, `security`, `networking`, `xmltext`) |
 | B8 · Web, datos, logging y librerías | `11-web`, `12-data`, `13-logging`, `14-libraries` | 6 | B6 | Servlet API, Tomcat, Jetty, drivers JDBC, Hibernate, JDBI, MyBatis, jOOQ, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika; PostgreSQL y MySQL en Docker | ✅ 2026-12-23 (tag `phase-b8`) |
 | B9 · Diseño, testing y calidad | `15-design`, `16-testing`, `17-quality` | 10 | B3 | JUnit 4, Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless | ✅ 2026-12-23 (tag `phase-b9`) |
 | B10 · Build y documentación | `18-maven`, `19-gradle`, `20-ant`, `21-docs` | 6 | B9 | Maven Plugin API, Ant, Ivy | ✅ 2026-12-23 (tag `phase-b10`) |
@@ -242,7 +242,7 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 | 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | ✅ |
 | 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | ✅ |
 | 9 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework), su paso opcional | 2 | `annotationprocessing`, `codegen` | B6 | ✅ |
-| 10 | [11 · El JDK a fondo](docs/Rutas.md#11--el-jdk-a-fondo) | 10 | `apache`, `security`, `networking`, `xmltext`, `platform`, `imaging`, `sound`, `awt`, `swing`, `javafx` | B7, B8 | 🟡 3 de 10 |
+| 10 | [11 · El JDK a fondo](docs/Rutas.md#11--el-jdk-a-fondo) | 10 | `apache`, `security`, `networking`, `xmltext`, `platform`, `imaging`, `sound`, `awt`, `swing`, `javafx` | B7, B8 | 🟡 4 de 10 |
 | 11 | [10 · Completa](docs/Rutas.md#10--completa) | 🐉 | El jefe final: intérprete de bytecode | B12 | ⬜️ |
 
 Notas:
@@ -292,7 +292,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ✅ 6/6 | ✅ 6/6 | ✅ 6/6 | ➖ | B6 | `LISTO` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
 | [`07-modules`](#07-modules) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
-| [`08-jdk-apis`](#08-jdk-apis) | ✅ | ✅ Maven | 🟡 2/6 | 🟡 2/6 | 🟡 2/6 | ➖ | B7 | `EN CREACIÓN` |
+| [`08-jdk-apis`](#08-jdk-apis) | ✅ | ✅ Maven | 🟡 3/6 | 🟡 3/6 | 🟡 3/6 | ➖ | B7 | `EN CREACIÓN` |
 | [`09-sockets`](#09-sockets) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B7 | `LISTO` |
 | [`10-gui`](#10-gui) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
 | [`11-web`](#11-web) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B8 | `LISTO` |
@@ -425,7 +425,7 @@ Paqueterías especiales del JDK.
 | 41 | `sound` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
 | 42 | `networking` | ✅ | ✅ 20 | ✅ 25 | ✅ enunciado | ✅ | B7 | `LISTO` |
 | 43 | `security` | ✅ | ✅ 22 | ✅ 25 | ✅ enunciado | ✅ | B7 | `LISTO` |
-| 44 | `xmltext` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
+| 44 | `xmltext` | ✅ | ✅ 23 | ✅ 25 | ✅ enunciado | ✅ | B7 | `LISTO` |
 | 45 | `platform` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
 
 ### 09-sockets
@@ -785,3 +785,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 11: lección `apache` (`Texts`, `Catalog`, `Archives`, `ReportOptions`, `TerminalPool`, `Documents` y `SearchIndex`; 30 pruebas, con Text4Shell, la cadena de gadgets de 2015, fugas en tres pools, un tar que intenta salirse y el `SpanishAnalyzer` que separa «café» de «cafés»; 25 ejercicios + ⚡; guía). Commons, HttpClient 5, POI, PDFBox, Tika, Lucene y Guava fijados; el conflicto de SLF4J, resuelto en `dependencyManagement`. Fase B8 completa. Tag `phase-b8`.
 - **2026-12-23** · Ruta 11: lección `security` (`Digests`, `Passwords`, `AesGcm`, `PublicKeys` y `KeyVault`; 22 pruebas: ECB que enseña patrones, CBC alterado sin la clave, el IV repetido en GCM, un `Random` adivinado con dos valores, PKCS12 frente a JKS y JAAS; 25 ejercicios + ⚡; guía). Abre B7. Decisiones con el usuario para el cierre: pruebas que abren ventanas en un profile aparte, scripts de `22-cli-labs` al final y el 🐉 como hitos con stubs y pruebas de contrato, sin solución.
 - **2026-12-23** · Ruta 11: lección `networking` (`Addresses`, `StockBeacon`, `PriceClient`, `EchoWebSocket`, `Tls` y `LocalChannel`; 20 pruebas sin internet: SSRF disfrazado, datagramas cortados, multicast, el 404 en los dos clientes, HTTP/2 rechazado, un proxy que resuelve el nombre, un saludo TLS en memoria y el `SSLSocket` que no comprueba el host; 25 ejercicios + ⚡; guía).
+- **2026-12-23** · Ruta 11: lección `xmltext` (`CatalogXml` con los tres parsers, `ParserLab`, `SafeXml`, `CatalogTools` con XSD, XPath y XSLT, `Invoices` en tres idiomas y `Unicode`; 23 pruebas: XXE contra las fábricas por defecto, DOM sin memoria donde SAX y StAX terminan, el apóstrofo de `MessageFormat`, un emoji de 11 `char` y charsets equivocados; 25 ejercicios + ⚡; guía). Medido: el formato compacto de `es-MX` se queda en miles (`2000 k`) en 21 y 25.
