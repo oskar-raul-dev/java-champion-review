@@ -61,6 +61,7 @@ sdk env                                                   # JDK 21
 ./mvnw -f 02-language/pom.xml exec:java -Dlesson=strings  # el Main de una lección
 JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw verify   # con JDK 25: suma 26-java25 (profile java25)
 (cd 19-gradle/mirror && ./gradlew build)                  # proyectos Gradle (fuera del agregador)
+./mvnw -f 10-gui/pom.xml test -Pwindows                   # las 9 pruebas de GUI que abren ventanas (verify no las corre)
 19-gradle/check.sh                                        # las comprobaciones de la lección gradle
 ant -f 20-ant/build.xml                                   # Ant (fuera del agregador; sdk install ant)
 ```
@@ -70,7 +71,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 1,118 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 1,043 de las lecciones); con JDK 25
+Estado actual: 1,133 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 1,058 de las lecciones); con JDK 25
 se suman las 53 de `26-java25` (5 de humo, 14 de `language25`, 11 de `apis25`, 9 de `concurrency25`, 7 de `jvm25` y 7 de `ffm`). Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
@@ -92,7 +93,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`07-modules/`](07-modules/) | [Módulos (JPMS)](docs/Temario.md#07-modules) | 3 · multi-módulo | `modules` | ✅ 1 de 1 (fase B6) |
 | [`08-jdk-apis/`](08-jdk-apis/) | [Paqueterías especiales del JDK](docs/Temario.md#08-jdk-apis) | 2 · Maven + deps | `imaging`, `sound`, `networking`, `security`, `xmltext`, `platform` | ✅ 6 de 6 (fase B7) |
 | [`09-sockets/`](09-sockets/) | [Sockets: cliente-servidor frente a I/O asíncrono](docs/Temario.md#09-sockets) | 3 · multi-módulo | `sockets` | ✅ 1 de 1 (fase B7) |
-| [`10-gui/`](10-gui/) | [GUI de escritorio](docs/Temario.md#10-gui) | 2 · Maven + deps | `awt`, `swing`, `javafx` | ⬜️ fase B7 |
+| [`10-gui/`](10-gui/) | [GUI de escritorio](docs/Temario.md#10-gui) | 2 · Maven + deps | `awt`, `swing`, `javafx` | 🟡 1 de 3 (fase B7) |
 | [`11-web/`](11-web/) | [Web desde las tripas](docs/Temario.md#11-web) | 2 · Maven + deps | `httpraw`, `servlets` | ✅ 2 de 2 (fase B8) |
 | [`12-data/`](12-data/) | [Persistencia](docs/Temario.md#12-data) | 2 · Maven + deps | `persistence`, `dataaccess` | ✅ 2 de 2 (fase B8) |
 | [`13-logging/`](13-logging/) | [Logging](docs/Temario.md#13-logging) | Multi-módulo | `logging` | ✅ 1 de 1 (fase B8) |
@@ -173,6 +174,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 44 | [`xmltext`](docs/lessons/08-jdk-apis/05-xmltext.md) | DOM, SAX y StAX con su memoria medida, XXE y expansión de entidades, XSD, XPath y XSLT, `ResourceBundle` y `MessageFormat`, números y moneda por país, grafemas, `Normalizer`, `Collator` y charsets | 25 | — |
 | 45 | [`platform`](docs/lessons/08-jdk-apis/06-platform.md) | Los 22 módulos `java.*` y los que quitó Java 11, JMX local y remoto con notificaciones, procesos externos sin sus trampas, `RandomGenerator`, RMI, JNDI, `RowSet` y CRC32C | 25 | — |
 | 46 | [`sockets`](docs/lessons/09-sockets/01-sockets.md) | TCP desde Java, framing, los seis modelos de servidor (iterativo a hilos virtuales), reactor y proactor, generador de carga | 25 | — |
+| 47 | [`awt`](docs/lessons/10-gui/01-awt.md) | Componentes pesados, un layout propio, el hilo de eventos y cómo medir lo que tarda, pintado pasivo y activo con `BufferStrategy`, portapapeles, impresión y HiDPI | 25 | — |
 | 50 | [`httpraw`](docs/lessons/11-web/01-httpraw.md) | HTTP/1.1 a mano sobre ServerSocket: cabeceras, Content-Length y chunked, keep-alive, pool frente a hilos virtuales, HttpServer y jwebserver | 25 | — |
 | 51 | [`servlets`](docs/lessons/11-web/02-servlets.md) | Tomcat embebido, ciclo de vida y estado compartido, `ServletContainerInitializer`, filtros, sesiones, despacho, async, `javax` → `jakarta` | 25 | — |
 | 52 | [`persistence`](docs/lessons/12-data/01-persistence.md) | JDBC a mano, aislamiento y sus anomalías, locking optimista y pesimista, contexto de persistencia, N+1, `@Transactional` por dentro, outbox | 25 | 03, 06, 09, 13, 16, 20 |

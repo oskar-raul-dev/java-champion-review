@@ -22,6 +22,12 @@
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <exec-maven-plugin.version>3.7.0</exec-maven-plugin.version>
+        <openjfx.version>21.0.13.1</openjfx.version>
+
+        <!-- Por defecto no se abre ninguna ventana; las pruebas que sí lo hacen corren con el profile windows -->
+        <gui.headless>true</gui.headless>
+        <gui.groups/>
+        <gui.excludedGroups>window</gui.excludedGroups>
 
         <!-- Lección que corre exec:java por defecto; se cambia con -Dlesson=<paquete> -->
         <lesson>awt</lesson>
@@ -40,6 +46,17 @@
     </dependencyManagement>
 
     <dependencies>
+        <!-- JavaFX salió del JDK en 11: llega como dependencia, con un JAR nativo por sistema operativo -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${openjfx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${openjfx.version}</version>
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -69,6 +86,13 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven-surefire-plugin.version}</version>
+                <configuration>
+                    <argLine>-Djava.awt.headless=${gui.headless}</argLine>
+                    <groups>${gui.groups}</groups>
+                    <excludedGroups>${gui.excludedGroups}</excludedGroups>
+                    <!-- Una JVM por clase: AWT y JavaFX no comparten bien el hilo principal de macOS -->
+                    <reuseForks>false</reuseForks>
+                </configuration>
             </plugin>
             <!-- Corre el Main de una lección: ./mvnw -f <sección>/pom.xml exec:java -Dlesson=<paquete> -->
             <plugin>
@@ -81,4 +105,16 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Solo las pruebas que abren ventanas: ./mvnw -f 10-gui/pom.xml test -Pwindows -->
+        <profile>
+            <id>windows</id>
+            <properties>
+                <gui.headless>false</gui.headless>
+                <gui.groups>window</gui.groups>
+                <gui.excludedGroups/>
+            </properties>
+        </profile>
+    </profiles>
 </project>

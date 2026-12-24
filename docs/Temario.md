@@ -1163,7 +1163,7 @@ resuelto con cada toolkit. JavaFX llega desde Maven Central (OpenJFX).
 ### 10 · `awt` — El toolkit nativo
 
 **Pregunta:** ¿Cómo pinta y despacha eventos el toolkit nativo?
-**Lección:** 47 de 79 · **Sección:** `10-gui` · **Fase:** B7 · **Estado:** pendiente
+**Lección:** 47 de 79 · **Sección:** `10-gui` · **Fase:** B7 · **Estado:** listo · **Guía:** [`01-awt.md`](lessons/10-gui/01-awt.md)
 **⚡:** Simulación de partículas con render activo (`BufferStrategy`), bucle de juego y FPS medidos
 
 - Historia: AWT [1.0] con componentes pesados (*peers* nativos) y por qué nació Swing encima.
@@ -2377,7 +2377,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
-| 47 | `awt` | Simulación de partículas con render activo (`BufferStrategy`), bucle de juego y FPS medidos | — | B7 | pendiente |
+| 47 | `awt` | Simulación de partículas con render activo (`BufferStrategy`), bucle de juego y FPS medidos | 25 | B7 | listo |
 | 48 | `swing` | Editor de texto con resaltado de sintaxis, deshacer/rehacer y compilación en segundo plano con `SwingWorker` | — | B7 | pendiente |
 | 49 | `javafx` | **Mini VisualVM**: se conecta por Attach API + JMX a otra JVM y grafica heap, hilos y GC en vivo | — | B7 | pendiente |
 

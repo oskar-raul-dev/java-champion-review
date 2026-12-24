@@ -80,6 +80,7 @@ JAVA_HOME=~/.sdkman/candidates/java/25.0.4-tem ./mvnw verify   # JDK 25: profile
 ./mvnw -f 02-language/pom.xml test -Dtest='MainTest'      # one test class
 ./mvnw -f 02-language/pom.xml test -Dtest='**/strings/**/*Test'   # one lesson, with its practice/
 ./mvnw -f 02-language/pom.xml exec:java -Dlesson=strings  # run a lesson's Main
+./mvnw -f 10-gui/pom.xml test -Pwindows                   # GUI tests tagged "window" (verify skips them)
 (cd 19-gradle/mirror && ./gradlew build)                  # Gradle projects are outside the aggregator
 scripts/check-guide-links.sh                              # external links of the study guides
 for t in tutorials/0*/check.sh; do "$t" || break; done    # every tutorial's commands (once they exist)

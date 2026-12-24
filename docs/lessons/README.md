@@ -128,6 +128,12 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 |---|---|---|---|
 | 01 | [`sockets` — Cliente-servidor bloqueante frente a I/O asíncrono](09-sockets/01-sockets.md) | 33 | 25 |
 
+### `10-gui`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 01 | [`awt` — El toolkit nativo](10-gui/01-awt.md) | 15 | 25 |
+
 ### `26-java25`
 
 | # | Guía | Pruebas | Ejercicios |
