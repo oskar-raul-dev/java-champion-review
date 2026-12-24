@@ -133,6 +133,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`awt` — El toolkit nativo](10-gui/01-awt.md) | 15 | 25 |
+| 02 | [`swing` — JFC por dentro](10-gui/02-swing.md) | 15 | 25 |
 
 ### `26-java25`
 
