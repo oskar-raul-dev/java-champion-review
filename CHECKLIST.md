@@ -15,7 +15,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 | Pieza | Listo | Estado | Notas |
 |---|---|---|---|
-| Repositorio git | ✅ | `LISTO` | Rama `main`, usuario local `Oskar Raúl Dev`; un commit por tanda y tags al cerrar cada fase (`phase-bN`) y cada ruta (`ruta-N`, `rc-ruta-corta`); sin remoto |
+| Repositorio git | ✅ | `LISTO` | Rama `main`, usuario local `Oskar Raúl Dev`; un commit por tanda y tags al cerrar cada fase (`phase-bN`) y cada ruta (`ruta-N`, `rc-ruta-corta`); remoto `origin` en GitHub (público) |
 | `.gitignore` del ecosistema Java/JVM | ✅ | `LISTO` | Maven, Gradle, Ant, Kotlin, Groovy, Scala, IDEs, dumps de la JVM; `!core/` para el módulo de `05-metaprogramming` |
 | `.sdkmanrc` (JDK 21 Zulu, base del curso) | ✅ | `LISTO` | `sdk env` en la raíz; `26-java25/.sdkmanrc` con JDK 25 |
 | Maven 3.10.0 por Maven Wrapper 3.3.4 (raíz, `06-packaging`, `09-sockets`) | ✅ | `LISTO` | `./mvnw verify` en verde |

@@ -155,6 +155,6 @@ to the README lesson table, and apply the sync rules above. The definition of do
 
 ## Git
 
-- Don't commit or push unless the user asks. There is no remote yet.
+- Don't commit or push unless the user asks. The remote is `origin` (GitHub, public); push tags explicitly (`git push origin main --tags`).
 - No attribution lines: never add `Co-Authored-By` (or "Generated with") to commits, tags or PRs.
 - One commit per batch of work; an annotated tag when a phase closes (`phase-b0`, …), as in `CHECKLIST.md`.
