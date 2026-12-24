@@ -115,6 +115,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
+| 03 | [`networking` — Redes: sockets, NIO y `HttpClient`](08-jdk-apis/03-networking.md) | 20 | 25 |
 | 04 | [`security` — Criptografía con JCA/JCE](08-jdk-apis/04-security.md) | 22 | 25 |
 
 ### `09-sockets`

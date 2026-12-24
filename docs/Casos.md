@@ -118,6 +118,7 @@ Cart ──place──▶ Order(PLACED) ──reserve stock──▶ (RESERVED) 
 | `persistence`, `dataaccess` | Esquema de pedidos, `@Transactional`, N+1 en pedidos con líneas, locking optimista del stock |
 | `mapping`, `codegen` | DTOs y mappers de pedidos |
 | `modules` | La tienda en módulos `domain`, `persistence`, `app` (su ⚡) |
+| `networking` | Existencias por UDP y precios por HTTP |
 | `httpraw`, `servlets` | API HTTP mínima de catálogo y pedidos |
 | `security` | Tarjetas cifradas atadas a su pedido, webhooks de la pasarela firmados con HMAC |
 | `logging` | Logs estructurados con el id de pedido en el MDC |

@@ -1056,7 +1056,7 @@ Arranca con `java --list-modules` y no deja módulo sin visitar.
 ### 08 · `networking` — Redes: sockets, NIO y `HttpClient`
 
 **Pregunta:** ¿Sockets, NIO y `HttpClient` por dentro?
-**Lección:** 42 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** pendiente
+**Lección:** 42 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** listo · **Guía:** [`03-networking.md`](lessons/08-jdk-apis/03-networking.md)
 **⚡:** Proxy HTTP con NIO
 
 - Los modelos cliente-servidor sobre TCP (bloqueante, NIO, AIO, hilos virtuales) van en `sockets`.
@@ -2362,7 +2362,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 |---|---|---|---|---|---|
 | 40 | `imaging` | Pipeline de filtros por CLI (blur, sepia, bordes, ASCII art) | — | B7 | pendiente |
 | 41 | `sound` | Sintetizador: notación de texto a WAV y MIDI | — | B7 | pendiente |
-| 42 | `networking` | Proxy HTTP con NIO | — | B7 | pendiente |
+| 42 | `networking` | Proxy HTTP con NIO | 25 | B7 | listo |
 | 43 | `security` | Bóveda de archivos cifrados con AES-GCM y llaves derivadas de contraseña | 25 | B7 | listo |
 | 44 | `xmltext` | Importador de catálogo XML de 500 MB con StAX validado contra XSD y blindado contra XXE, más facturas en tres idiomas con `MessageFormat`, `NumberFormat` y orden con `Collator` | — | B7 | pendiente |
 | 45 | `platform` | Consola de operación de la tienda por JMX: MBeans propios con métricas y operaciones (vaciar caché, cambiar nivel de log), notificaciones y un cliente JMX remoto que los consulta | — | B7 | pendiente |
