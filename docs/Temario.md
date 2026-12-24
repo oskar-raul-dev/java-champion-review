@@ -1046,7 +1046,7 @@ Arranca con `java --list-modules` y no deja módulo sin visitar.
 ### 08 · `sound` — Audio y MIDI
 
 **Pregunta:** ¿Cómo genero y reproduzco audio y MIDI?
-**Lección:** 41 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** pendiente
+**Lección:** 41 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** listo · **Guía:** [`02-sound.md`](lessons/08-jdk-apis/02-sound.md)
 **⚡:** Sintetizador: notación de texto a WAV y MIDI
 
 - `javax.sound.sampled`: `AudioFormat`, generar ondas (seno, cuadrada, sierra), escribir WAV, `Clip`,
@@ -2361,7 +2361,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | # | Lección | ⚡ | Ejercicios | Fase | Estado |
 |---|---|---|---|---|---|
 | 40 | `imaging` | Pipeline de filtros por CLI (blur, sepia, bordes, ASCII art) | 25 | B7 | listo |
-| 41 | `sound` | Sintetizador: notación de texto a WAV y MIDI | — | B7 | pendiente |
+| 41 | `sound` | Sintetizador: notación de texto a WAV y MIDI | 25 | B7 | listo |
 | 42 | `networking` | Proxy HTTP con NIO | 25 | B7 | listo |
 | 43 | `security` | Bóveda de archivos cifrados con AES-GCM y llaves derivadas de contraseña | 25 | B7 | listo |
 | 44 | `xmltext` | Importador de catálogo XML de 500 MB con StAX validado contra XSD y blindado contra XXE, más facturas en tres idiomas con `MessageFormat`, `NumberFormat` y orden con `Collator` | 25 | B7 | listo |

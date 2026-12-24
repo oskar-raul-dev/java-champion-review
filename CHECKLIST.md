@@ -52,7 +52,7 @@ que se termina algo. El orden de lo que falta está en [Fase B](#fase-b); las de
 
 ## Fase B
 
-👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 11 · El JDK a fondo, `08 · sound`; después el 🐉.
+👉 **Sigue:** [producción por rutas](#producción-por-rutas) (decisión 23), ruta 11 · El JDK a fondo, `10 · awt`; después el 🐉.
 La fase B8 quedó completa (tag `phase-b8`). La revisión del piloto con el usuario ([B2, paso 5](#b2-en-detalle)) sigue
 abierta y no bloquea.
 
@@ -65,7 +65,7 @@ abierta y no bloquea.
 | B4 · Concurrencia | `03-concurrency` | 7 | B3 | jcstress (solo para el ⚡ de `locks`, al resolverlo) | ✅ 2026-12-23 (tag `phase-b4`) |
 | B5 · JVM y diagnóstico | `04-jvm-internals`, tutoriales `04-clidiagnostics`, `05-clidebug`, `06-climisc` y las apps víctima de `22-cli-labs` | 8 | B3 | JOL, ASM; herramientas externas (decisión 12) | ✅ 2026-12-23 (tag `phase-b5`) |
 | B6 · Metaprogramación, JAR y módulos | `05-metaprogramming`, `06-packaging`, `07-modules` | 8 | B5 | ByteBuddy, Lombok, MapStruct, JavaPoet, plugins de empaquetado | ✅ 2026-12-23 (tag `phase-b6`) |
-| B7 · APIs del JDK, sockets y GUI | `08-jdk-apis`, `09-sockets`, `10-gui` | 10 | B4 | OpenJFX | 🟡 6 de 10 (`sockets`, `security`, `networking`, `xmltext`, `platform`, `imaging`) |
+| B7 · APIs del JDK, sockets y GUI | `08-jdk-apis`, `09-sockets`, `10-gui` | 10 | B4 | OpenJFX | 🟡 7 de 10 (falta `10-gui`) |
 | B8 · Web, datos, logging y librerías | `11-web`, `12-data`, `13-logging`, `14-libraries` | 6 | B6 | Servlet API, Tomcat, Jetty, drivers JDBC, Hibernate, JDBI, MyBatis, jOOQ, SLF4J, Logback, Log4j 2, Commons, Lucene, Tika; PostgreSQL y MySQL en Docker | ✅ 2026-12-23 (tag `phase-b8`) |
 | B9 · Diseño, testing y calidad | `15-design`, `16-testing`, `17-quality` | 10 | B3 | JUnit 4, Mockito, PIT, JaCoCo, ArchUnit, Checkstyle, PMD, SpotBugs, Error Prone, NullAway, Spotless | ✅ 2026-12-23 (tag `phase-b9`) |
 | B10 · Build y documentación | `18-maven`, `19-gradle`, `20-ant`, `21-docs` | 6 | B9 | Maven Plugin API, Ant, Ivy | ✅ 2026-12-23 (tag `phase-b10`) |
@@ -242,7 +242,7 @@ lleva su tag `ruta-N`; las fases B se cierran (con su tag `phase-bN`) cuando est
 | 7 | [6 · Build](docs/Rutas.md#6--build-empaquetado-y-herramientas) | 7 | `jar`, `maven`, `mavenadvanced`, `gradle`, `gradleadvanced`, `javadoc`, `jenkins` | B10, B11 | ✅ |
 | 8 | [4 · JVM](docs/Rutas.md#4--jvm-y-diagnóstico) | 8 | `classloading`, `bytecode`, `jit`, `clidiagnostics`, `climisc`, `agents`, `jvm25`, `ffm` | B5 | ✅ |
 | 9 | [5 · Backend](docs/Rutas.md#5--backend-sin-framework), su paso opcional | 2 | `annotationprocessing`, `codegen` | B6 | ✅ |
-| 10 | [11 · El JDK a fondo](docs/Rutas.md#11--el-jdk-a-fondo) | 10 | `apache`, `security`, `networking`, `xmltext`, `platform`, `imaging`, `sound`, `awt`, `swing`, `javafx` | B7, B8 | 🟡 6 de 10 |
+| 10 | [11 · El JDK a fondo](docs/Rutas.md#11--el-jdk-a-fondo) | 10 | `apache`, `security`, `networking`, `xmltext`, `platform`, `imaging`, `sound`, `awt`, `swing`, `javafx` | B7, B8 | 🟡 7 de 10 |
 | 11 | [10 · Completa](docs/Rutas.md#10--completa) | 🐉 | El jefe final: intérprete de bytecode | B12 | ⬜️ |
 
 Notas:
@@ -292,7 +292,7 @@ Las dos primeras lecciones con código y la **compuerta del formato**: lo que se
 | [`05-metaprogramming`](#05-metaprogramming) | ✅ | ✅ Maven | ✅ 6/6 | ✅ 6/6 | ✅ 6/6 | ➖ | B6 | `LISTO` |
 | [`06-packaging`](#06-packaging) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
 | [`07-modules`](#07-modules) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B6 | `LISTO` |
-| [`08-jdk-apis`](#08-jdk-apis) | ✅ | ✅ Maven | 🟡 5/6 | 🟡 5/6 | 🟡 5/6 | ➖ | B7 | `EN CREACIÓN` |
+| [`08-jdk-apis`](#08-jdk-apis) | ✅ | ✅ Maven | ✅ 6/6 | ✅ 6/6 | ✅ 6/6 | ➖ | B7 | `LISTO` |
 | [`09-sockets`](#09-sockets) | ✅ | ✅ Maven | ✅ 1/1 | ✅ 1/1 | ✅ 1/1 | ➖ | B7 | `LISTO` |
 | [`10-gui`](#10-gui) | ✅ | ✅ Maven | ⬜️ | ⬜️ | ⬜️ | ➖ | B7 | `PENDIENTE` |
 | [`11-web`](#11-web) | ✅ | ✅ Maven | ✅ 2/2 | ✅ 2/2 | ✅ 2/2 | ➖ | B8 | `LISTO` |
@@ -422,7 +422,7 @@ Paqueterías especiales del JDK.
 | # | Lección | Código | Pruebas | Ejercicios | ⚡ | Guía | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|
 | 40 | `imaging` | ✅ | ✅ 22 | ✅ 25 | ✅ enunciado | ✅ | B7 | `LISTO` |
-| 41 | `sound` | ⬜️ | ⬜️ | ⬜️ | ⬜️ | ⬜️ | B7 | `PENDIENTE` |
+| 41 | `sound` | ✅ | ✅ 14 | ✅ 25 | ✅ enunciado | ✅ | B7 | `LISTO` |
 | 42 | `networking` | ✅ | ✅ 20 | ✅ 25 | ✅ enunciado | ✅ | B7 | `LISTO` |
 | 43 | `security` | ✅ | ✅ 22 | ✅ 25 | ✅ enunciado | ✅ | B7 | `LISTO` |
 | 44 | `xmltext` | ✅ | ✅ 23 | ✅ 25 | ✅ enunciado | ✅ | B7 | `LISTO` |
@@ -788,3 +788,4 @@ Radar de Java 22 a 25.
 - **2026-12-23** · Ruta 11: lección `xmltext` (`CatalogXml` con los tres parsers, `ParserLab`, `SafeXml`, `CatalogTools` con XSD, XPath y XSLT, `Invoices` en tres idiomas y `Unicode`; 23 pruebas: XXE contra las fábricas por defecto, DOM sin memoria donde SAX y StAX terminan, el apóstrofo de `MessageFormat`, un emoji de 11 `char` y charsets equivocados; 25 ejercicios + ⚡; guía). Medido: el formato compacto de `es-MX` se queda en miles (`2000 k`) en 21 y 25.
 - **2026-12-23** · Ruta 11: lección `platform` (`JdkModules`, `ShopMonitor` con su MXBean, `JmxLink`, `Commands` y `RemotePrices`; 22 pruebas: JMX remoto con contraseña y notificaciones, una tubería llena, nietos que sobreviven al hijo, simulación en paralelo reproducible, RMI que copia argumentos y los módulos removidos en 11; 25 ejercicios + ⚡; guía).
 - **2026-12-23** · Ruta 11: lección `imaging` (`Filters`, `ProductCard`, `ImageFiles`, `AsciiArt` y `PpmReaderSpi`; 22 pruebas sin pantalla: el marco negro de `ConvolveOp`, un JPEG con transparencia que no se escribe y no avisa, 25 megapíxeles en menos de 10 KB y un formato nuevo por SPI; 25 ejercicios + ⚡; guía). `08-jdk-apis` corre sus pruebas con `java.awt.headless=true`. Corregida en el README la columna 🎯 de `apache` y `platform`, que tenía ítems de Effective Java.
+- **2026-12-23** · Ruta 11: lección `sound` (`Waves`, `WavFiles`, `Melody` y `Speaker`; 14 pruebas sin tarjeta de sonido, que miden frecuencias en lugar de oírlas: Nyquist, armónicos, 8 bits, un WAV byte a byte y MIDI que ocupa mil veces menos; 25 ejercicios + ⚡; guía). `08-jdk-apis` completa.

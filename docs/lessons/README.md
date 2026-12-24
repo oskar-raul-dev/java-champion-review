@@ -116,6 +116,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | # | Guía | Pruebas | Ejercicios |
 |---|---|---|---|
 | 01 | [`imaging` — Imágenes con el JDK](08-jdk-apis/01-imaging.md) | 22 | 25 |
+| 02 | [`sound` — Audio y MIDI](08-jdk-apis/02-sound.md) | 14 | 25 |
 | 03 | [`networking` — Redes: sockets, NIO y `HttpClient`](08-jdk-apis/03-networking.md) | 20 | 25 |
 | 04 | [`security` — Criptografía con JCA/JCE](08-jdk-apis/04-security.md) | 22 | 25 |
 | 05 | [`xmltext` — XML, texto e i18n](08-jdk-apis/05-xmltext.md) | 23 | 25 |

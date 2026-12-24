@@ -70,7 +70,7 @@ ant -f 20-ant/build.xml                                   # Ant (fuera del agreg
 - `-Dlesson=<subpaquete>` elige qué `Main` corre `exec:java` (`dev.raul.oskar.learning.java.<lesson>.Main`).
 - `-Dtest` filtra por clase con comodines: `'StringsTest'`, `'**/strings/**/*Test'` (la lección y su `practice/`).
 
-Estado actual: 1,104 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 1,029 de las lecciones); con JDK 25
+Estado actual: 1,118 pruebas en verde con JDK 21 (75 de humo, una por paquete con `Main`, y 1,043 de las lecciones); con JDK 25
 se suman las 53 de `26-java25` (5 de humo, 14 de `language25`, 11 de `apis25`, 9 de `concurrency25`, 7 de `jvm25` y 7 de `ffm`). Verificado con las dos JDKs el 23 de diciembre de 2026.
 
 ## Índice de secciones
@@ -90,7 +90,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 | [`05-metaprogramming/`](05-metaprogramming/) | [Metaprogramación](docs/Temario.md#05-metaprogramming) | Multi-módulo | `reflection`, `annotations`, `annotationprocessing`, `mapping`, `codegen`, `agents` | ✅ 6 de 6 (fase B6) |
 | [`06-packaging/`](06-packaging/) | [Empaquetado: el JAR por dentro](docs/Temario.md#06-packaging) | 3 · empaquetado | `jar` | ✅ 1 de 1 (fase B6) |
 | [`07-modules/`](07-modules/) | [Módulos (JPMS)](docs/Temario.md#07-modules) | 3 · multi-módulo | `modules` | ✅ 1 de 1 (fase B6) |
-| [`08-jdk-apis/`](08-jdk-apis/) | [Paqueterías especiales del JDK](docs/Temario.md#08-jdk-apis) | 2 · Maven + deps | `imaging`, `sound`, `networking`, `security`, `xmltext`, `platform` | 🟡 5 de 6 (fase B7) |
+| [`08-jdk-apis/`](08-jdk-apis/) | [Paqueterías especiales del JDK](docs/Temario.md#08-jdk-apis) | 2 · Maven + deps | `imaging`, `sound`, `networking`, `security`, `xmltext`, `platform` | ✅ 6 de 6 (fase B7) |
 | [`09-sockets/`](09-sockets/) | [Sockets: cliente-servidor frente a I/O asíncrono](docs/Temario.md#09-sockets) | 3 · multi-módulo | `sockets` | ✅ 1 de 1 (fase B7) |
 | [`10-gui/`](10-gui/) | [GUI de escritorio](docs/Temario.md#10-gui) | 2 · Maven + deps | `awt`, `swing`, `javafx` | ⬜️ fase B7 |
 | [`11-web/`](11-web/) | [Web desde las tripas](docs/Temario.md#11-web) | 2 · Maven + deps | `httpraw`, `servlets` | ✅ 2 de 2 (fase B8) |
@@ -167,6 +167,7 @@ la ruta corta ([`CHECKLIST.md`](CHECKLIST.md#rc-en-detalle)), con `strings` como
 | 38 | [`jar`](docs/lessons/06-packaging/01-jar.md) | El ZIP leído a mano, el manifiesto y sus trampas, -jar frente a -cp, clases duplicadas, multi-release, reproducibles, shebang, zip slip | 25 | — |
 | 39 | [`modules`](docs/lessons/07-modules/01-modules.md) | Directivas de `module-info`, servicios con `ServiceLoader`, encapsulamiento fuerte, classpath frente a module path, migrar de 8 a 17 | 25 | — |
 | 40 | [`imaging`](docs/lessons/08-jdk-apis/01-imaging.md) | `BufferedImage` por dentro, filtros con `ConvolveOp` y a mano, Java2D sin pantalla, los silencios de `ImageIO`, límite de píxeles antes de decodificar, ASCII art y un lector PPM por SPI | 25 | — |
+| 41 | [`sound`](docs/lessons/08-jdk-apis/02-sound.md) | Muestras, Nyquist y timbre medidos con Goertzel, WAV byte a byte, saturación y chasquidos, líneas de audio, y una melodía de texto a WAV y a MIDI | 25 | — |
 | 42 | [`networking`](docs/lessons/08-jdk-apis/03-networking.md) | DNS y SSRF, `URI` frente a `URL`, UDP y multicast, `HttpClient` con timeouts, redirecciones, HTTP/2 y proxy, un servidor WebSocket mínimo, TLS con `SSLSocket` y `SSLEngine`, sockets Unix | 25 | — |
 | 43 | [`security`](docs/lessons/08-jdk-apis/04-security.md) | Proveedores, resúmenes y HMAC, contraseñas con PBKDF2, AES-GCM y las formas de usarlo mal, firmas Ed25519, X25519 con HKDF, `KeyStore`, `SecureRandom`, SecurityManager y JAAS | 25 | — |
 | 44 | [`xmltext`](docs/lessons/08-jdk-apis/05-xmltext.md) | DOM, SAX y StAX con su memoria medida, XXE y expansión de entidades, XSD, XPath y XSLT, `ResourceBundle` y `MessageFormat`, números y moneda por país, grafemas, `Normalizer`, `Collator` y charsets | 25 | — |
