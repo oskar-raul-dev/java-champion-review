@@ -11,7 +11,7 @@ desarrollar la sección.
 
 | Pieza | Versión | Notas |
 |---|---|---|
-| JDK base | **21** (Zulu 21.0.8) | `.sdkmanrc` de la raíz (`java=21.0.8-zulu`); `release 21` en el núcleo (`01` a `25`) |
+| JDK base | **21** (Zulu 21.0.12) | `.sdkmanrc` de la raíz (`java=21.0.12-zulu`); `release 21` en el núcleo (`01` a `25`) |
 | JDK del radar | **25** (Temurin 25.0.4) | `26-java25/.sdkmanrc` (`java=25.0.4-tem`); `release 25` con `--enable-preview` |
 | Maven | **3.10.0** | Por Maven Wrapper 3.3.4 (`distributionType=only-script`) en la raíz, `06-packaging` y `09-sockets` |
 | Gradle | **9.9.0** | Un wrapper en cada proyecto de `19-gradle/` (`mirror`, `groovy`, `extensions`), con toolchain 21 |
@@ -35,7 +35,7 @@ toolchains de `23-legacy-jdks` y las comparaciones de los tutoriales. Cómo se c
 | 8 | `8.0.502.fx-zulu` | Lo legacy; con JavaFX incluido (`10-gui`) |
 | 11 | `11.0.32.fx-zulu` | Labs y migraciones; con JavaFX |
 | 17 | `17.0.16-zulu` | Labs y migraciones |
-| 21 | `21.0.8-zulu` | Base del curso |
+| 21 | `21.0.12-zulu` | Base del curso |
 | 25 | `25.0.4-tem` | Radar (`26-java25`) |
 
 ## Por sección

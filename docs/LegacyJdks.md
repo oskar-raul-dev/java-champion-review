@@ -45,7 +45,7 @@ El detalle por lección (con la versión exacta de cada construcción, `[11]`, `
 | 8 | `8.0.502.fx-zulu` | `~/.sdkman/candidates/java/8.0.502.fx-zulu` | Labs de CLI y GC, `versions`, JavaFX histórico |
 | 11 | `11.0.32.fx-zulu` | `~/.sdkman/candidates/java/11.0.32.fx-zulu` | Labs, migración 8 → 11 |
 | 17 | `17.0.16-zulu` | `~/.sdkman/candidates/java/17.0.16-zulu` | Labs, migración 11 → 17 |
-| 21 | `21.0.8-zulu` | `~/.sdkman/candidates/java/21.0.8-zulu` | Base del curso (`.sdkmanrc` de la raíz) |
+| 21 | `21.0.12-zulu` | `~/.sdkman/candidates/java/21.0.12-zulu` | Base del curso (`.sdkmanrc` de la raíz) |
 | 25 | `25.0.4-tem` | `~/.sdkman/candidates/java/25.0.4-tem` | Radar `26-java25` (su `.sdkmanrc`) |
 
 Java 6 y 7 entran en el temario solo como lectura y migración: no se instalan.

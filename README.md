@@ -114,7 +114,7 @@ dependencias · 3 empaquetado · 4 herramientas de build · 5 CLI y operaciones)
 
 | Pieza | Versión |
 |---|---|
-| JDK base / radar | 21 (Zulu 21.0.8) / 25 (Temurin 25.0.4) |
+| JDK base / radar | 21 (Zulu 21.0.12) / 25 (Temurin 25.0.4) |
 | Maven / Gradle | 3.10.0 (Maven Wrapper 3.3.4) / 9.9.0 |
 | JUnit / AssertJ | 6.1.3 / 3.27.7 |
 | maven-compiler / surefire / exec | 3.16.0 / 3.6.1 / 3.7.0 |

@@ -18,7 +18,7 @@
 >
 > **Semáforo:** 🟢 fácil · 🟡 medio · 🟠 difícil · 🔴 muy difícil · **🎤** = pregunta típica de entrevista · **⚡** =
 > miniproyecto que cierra la lección · `[24]`/`[25]` = versión, `[exp]` = experimental. Esta lección no es de la ruta
-> corta: no tiene 🎯. Para comparar con 21 usa la JDK 21 de SDKMAN en una JVM hija (`~/.sdkman/candidates/java/21.0.8-zulu`
+> corta: no tiene 🎯. Para comparar con 21 usa la JDK 21 de SDKMAN en una JVM hija (`~/.sdkman/candidates/java/21.0.12-zulu`
 > o la que tengas).
 
 **Entrevista (🎤):** 01, 05, 09, 13, 17, 21.

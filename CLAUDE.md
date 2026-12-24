@@ -60,13 +60,13 @@ the short route (17 🎯 lessons + `01-jshell`) first, `strings` as the format p
 
 | Where | JDK | Build | Notes |
 |---|---|---|---|
-| Core sections `01`–`25` | 21 (`release 21`; `.sdkmanrc`: `java=21.0.8-zulu`, the default `java` on this machine) | Maven 3.10.0 (Maven Wrapper 3.3.4) at the root, also in `06-packaging/` and `09-sockets/` | JUnit 6.1.3, AssertJ 3.27.7, compiler 3.16.0, surefire 3.6.1, exec 3.7.0 |
+| Core sections `01`–`25` | 21 (`release 21`; `.sdkmanrc`: `java=21.0.12-zulu`; the default `java` on this machine is the same version with JavaFX, `21.0.12.fx-zulu`) | Maven 3.10.0 (Maven Wrapper 3.3.4) at the root, also in `06-packaging/` and `09-sockets/` | JUnit 6.1.3, AssertJ 3.27.7, compiler 3.16.0, surefire 3.6.1, exec 3.7.0 |
 | `26-java25/` | 25 (`release 25`, `--enable-preview`; own `.sdkmanrc`: `java=25.0.4-tem`) | Root wrapper, profile `java25` | Anything that only exists after Java 21 goes here, never into the core; core lessons point to it with ➡️ |
 | `19-gradle/*` | 21 (toolchain) | Gradle Wrapper 9.9.0 in each project | Outside the Maven aggregator |
 | `20-ant/` | 21 | Ant 1.10.18 (SDKMAN: `sdk install ant 1.10.18`) | Outside the aggregator; `20-ant/check.sh` runs its README |
 
 Other JDKs via SDKMAN for labs and comparisons: `~/.sdkman/candidates/java/{8.0.502.fx-zulu,11.0.32.fx-zulu,
-17.0.16-zulu,21.0.8-zulu,25.0.4-tem}`. They run natively, not in containers (decision 20).
+17.0.16-zulu,21.0.12-zulu,25.0.4-tem}`. They run natively, not in containers (decision 20).
 
 Versions are repeated on purpose in each section `pom.xml` (no common parent); keep them in sync and in
 `docs/Versions.md`. Never upgrade a version ad hoc; new libraries are pinned at the start of their phase.
