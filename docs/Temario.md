@@ -1093,7 +1093,7 @@ Arranca con `java --list-modules` y no deja módulo sin visitar.
 ### 08 · `platform` — El resto del JDK
 
 **Pregunta:** ¿Qué otros módulos del JDK existen y sirven?
-**Lección:** 45 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** pendiente
+**Lección:** 45 de 79 · **Sección:** `08-jdk-apis` · **Fase:** B7 · **Estado:** listo · **Guía:** [`06-platform.md`](lessons/08-jdk-apis/06-platform.md)
 **⚡:** Consola de operación de la tienda por JMX: MBeans propios con métricas y operaciones (vaciar caché, cambiar nivel de log), notificaciones y un cliente JMX remoto que los consulta
 
 - JMX: MBeans propios, `ManagementFactory`, JMX remoto.
@@ -2365,7 +2365,7 @@ Una fila por entrada del temario, agrupada por sección: su número global, su �
 | 42 | `networking` | Proxy HTTP con NIO | 25 | B7 | listo |
 | 43 | `security` | Bóveda de archivos cifrados con AES-GCM y llaves derivadas de contraseña | 25 | B7 | listo |
 | 44 | `xmltext` | Importador de catálogo XML de 500 MB con StAX validado contra XSD y blindado contra XXE, más facturas en tres idiomas con `MessageFormat`, `NumberFormat` y orden con `Collator` | 25 | B7 | listo |
-| 45 | `platform` | Consola de operación de la tienda por JMX: MBeans propios con métricas y operaciones (vaciar caché, cambiar nivel de log), notificaciones y un cliente JMX remoto que los consulta | — | B7 | pendiente |
+| 45 | `platform` | Consola de operación de la tienda por JMX: MBeans propios con métricas y operaciones (vaciar caché, cambiar nivel de log), notificaciones y un cliente JMX remoto que los consulta | 25 | B7 | listo |
 
 **`09-sockets`**
 

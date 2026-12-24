@@ -118,6 +118,7 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 | 03 | [`networking` — Redes: sockets, NIO y `HttpClient`](08-jdk-apis/03-networking.md) | 20 | 25 |
 | 04 | [`security` — Criptografía con JCA/JCE](08-jdk-apis/04-security.md) | 22 | 25 |
 | 05 | [`xmltext` — XML, texto e i18n](08-jdk-apis/05-xmltext.md) | 23 | 25 |
+| 06 | [`platform` — El resto del JDK](08-jdk-apis/06-platform.md) | 22 | 25 |
 
 ### `09-sockets`
 
