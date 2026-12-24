@@ -119,6 +119,7 @@ Cart ──place──▶ Order(PLACED) ──reserve stock──▶ (RESERVED) 
 | `mapping`, `codegen` | DTOs y mappers de pedidos |
 | `modules` | La tienda en módulos `domain`, `persistence`, `app` (su ⚡) |
 | `httpraw`, `servlets` | API HTTP mínima de catálogo y pedidos |
+| `security` | Tarjetas cifradas atadas a su pedido, webhooks de la pasarela firmados con HMAC |
 | `logging` | Logs estructurados con el id de pedido en el MDC |
 | `solid`, `gof`, `peaa`, `architecture` | Revisión del `OrderService`, patrones en descuentos y pagos, hexagonal |
 | `junit`, `mockito`, `testingtools` | La suite del `OrderService` (⚡ de `testingtools`) |

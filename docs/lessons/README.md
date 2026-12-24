@@ -111,6 +111,12 @@ nombre del archivo). La producción va primero por la ruta corta ([`CHECKLIST.md
 |---|---|---|---|
 | 01 | [`unittesting` — Pruebas unitarias desde el primer día](01-unit-testing/01-unittesting.md) | 26 | 25 |
 
+### `08-jdk-apis`
+
+| # | Guía | Pruebas | Ejercicios |
+|---|---|---|---|
+| 04 | [`security` — Criptografía con JCA/JCE](08-jdk-apis/04-security.md) | 22 | 25 |
+
 ### `09-sockets`
 
 | # | Guía | Pruebas | Ejercicios |

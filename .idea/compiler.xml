@@ -25,7 +25,6 @@
         <module name="modules-app" />
         <module name="sockets-protocol" />
         <module name="cli-labs" />
-        <module name="metaprogramming-processor" />
         <module name="jdk-apis" />
         <module name="sockets-load-generator" />
         <module name="unit-testing" />
@@ -35,7 +34,6 @@
         <module name="logging-log4j2" />
         <module name="libraries" />
         <module name="packaging" />
-        <module name="metaprogramming-processor-usage" />
         <module name="concurrency" />
         <module name="sockets-client" />
         <module name="java25-apis" />
@@ -47,17 +45,6 @@
         <module name="gui" />
         <module name="interview" />
         <module name="testing-mutation" />
-      </profile>
-      <profile name="Annotation profile for Java Champion Review" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok-mapstruct-binding/0.2.0/lombok-mapstruct-binding-0.2.0.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct-processor/1.6.3/mapstruct-processor-1.6.3.jar" />
-        </processorPath>
-        <module name="metaprogramming-mapping" />
       </profile>
       <profile name="Annotation profile for quality.main" enabled="true">
         <sourceOutputDir name="../generated-sources/annotations" />
@@ -126,6 +113,27 @@
           <entry name="$MAVEN_REPOSITORY$/org/checkerframework/checker-qual/4.3.1/checker-qual-4.3.1.jar" />
         </processorPath>
         <module name="quality.test" />
+      </profile>
+      <profile name="Annotation profile for metaprogramming-processor-usage" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$PROJECT_DIR$/05-metaprogramming/processor/target/classes" />
+          <entry name="$PROJECT_DIR$/05-metaprogramming/processor/target/classes" />
+        </processorPath>
+        <module name="metaprogramming-processor-usage" />
+      </profile>
+      <profile name="Annotation profile for Java Champion Review" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok-mapstruct-binding/0.2.0/lombok-mapstruct-binding-0.2.0.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/mapstruct/mapstruct-processor/1.6.3/mapstruct-processor-1.6.3.jar" />
+        </processorPath>
+        <module name="metaprogramming-mapping" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
